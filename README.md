@@ -1,5 +1,7 @@
 # Skill Cabinet
 
+[![여섯 도구와 Whet 회귀 테스트](https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml/badge.svg)](https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml)
+
 **Royce의 에이전트 스킬 작업실** · 대표 프로젝트 **Whet**과 다섯 가지 스킬을 한 저장소에서 읽고, 써 보고, 검증할 수 있습니다.
 
 [Whet부터 보기](projects/whet/) · [스킬 고르기](#스킬-고르기) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
