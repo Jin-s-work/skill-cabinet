@@ -4,11 +4,17 @@
 
 **Royce의 에이전트 스킬 작업실** · 대표 프로젝트 **Whet**과 다섯 가지 스킬을 한 저장소에서 읽고, 써 보고, 검증할 수 있습니다.
 
-[Whet부터 보기](projects/whet/) · [스킬 고르기](#스킬-고르기) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
+[설치 없이 작업실 체험](https://royces.space/play/skills/) · [Whet부터 보기](projects/whet/) · [스킬 고르기](#스킬-고르기) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
 
 ![로컬 작업실의 실제 화면. Whet에서 같은 요청의 두 선택을 비교하고 아래 목록에서 다섯 스킬을 실행할 수 있다.](docs/cabinet.png)
 
-## 바로 시작하기
+## 브라우저에서 체험하기
+
+[공개 작업실 열기](https://royces.space/play/skills/) · [Whet 비교](https://royces.space/play/skills/cabinet.html#skill/whet) · [HunchRun 연습](https://royces.space/play/skills/practice/index.html#skill/hunchrun)
+
+Whet에서 합성 요청의 전후 선택을 비교하고, HunchRun에서 첫 예측을 제출해 보세요. 안목의 낭독회 예시는 날짜 선택부터 대기 신청까지 조작할 수 있습니다. Dint·Seme·제출 꾸러미는 브라우저 안에서 저장소의 Python 검사 코드를 실행합니다. Dint에서는 원문과 수정문을 바꿔 비교하고, Seme에서는 같은 동아리 기록에 다른 질문을 던지고, 제출 꾸러미에서는 안내문을 직접 고칠 수 있습니다. 처음 실행할 때 같은 도메인에서 Python 런타임을 받습니다. 입력한 본문은 탭 안에서만 처리됩니다. [브라우저 실행 코드](gallery/workshop/) · [자동 검증 기록](https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml)
+
+## 내 컴퓨터에서 실행하기
 
 macOS 또는 Linux에서 Git과 Python 3.14를 준비합니다. 아래 체험은 Python 표준 라이브러리와 저장소에 들어 있는 합성 예제를 사용합니다. 패키지 설치나 API 키 입력 단계가 없습니다.
 
@@ -91,3 +97,10 @@ python3 -B skills/submission-bundle/scripts/requirements.py propose --input exam
 | [scripts/verify.py](scripts/verify.py) | CLI를 별도 프로세스로 실행해 실제 출력과 종료코드를 검사하는 통합 진입점 |
 
 브라우저 연습 기록은 해당 브라우저에, 서버로 실행한 합성 예제 기록은 로컬 `gallery/runtime/`에 남습니다. 폰트 배포 고지는 [갤러리 에셋](gallery/dist/assets/)에서 확인할 수 있습니다.
+
+공개판 정적 파일은 빈 출력 폴더를 지정해 재현할 수 있습니다. 빌더는 공식 Pyodide 0.27.7 배포본의 SHA-512를 확인하고, 예제와 Python 소스를 저장소에서 복사합니다. [정적 빌더](scripts/build_workshop.py) · [런타임 원본](https://github.com/pyodide/pyodide/tree/0.27.7)
+
+```sh
+python3 -B scripts/build_workshop.py --output .local/site
+python3 -m http.server 8765 --bind 127.0.0.1 --directory .local/site
+```

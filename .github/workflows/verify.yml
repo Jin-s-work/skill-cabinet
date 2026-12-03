@@ -12,3 +12,12 @@ jobs:
         with:
           python-version: '3.14'
       - run: python3 -B scripts/verify.py --whet-tests
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build the static workshop
+        run: python3 -B scripts/build_workshop.py --output "$RUNNER_TEMP/site/play/skills"
+      - name: Try all six tools in Chromium
+        run: python3 -B scripts/check_workshop.py "$RUNNER_TEMP/site"

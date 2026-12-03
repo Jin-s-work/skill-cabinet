@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js"></script><script src="hands-on.js" defer></script></head>
+<body><header><a href="./" class="brand">Skill Cabinet</a><a href="/play/">Royce의 작업실</a></header>
+<main class="lab"><nav aria-label="도구 전환"><a href="?skill=dint" data-tool="dint">Dint</a><a href="?skill=seme" data-tool="seme">Seme</a><a href="?skill=submission" data-tool="submission">제출 꾸러미</a></nav>
+<h1 id="title">예제 체험</h1><p class="lead" id="lead"></p>
+<div id="activity" hidden><form id="experiment">
+<section data-panel="dint" hidden>
+<label for="preset">비교할 예시</label><select id="preset"><option value="peer_credit">동료의 기여</option><option value="invented_number">성과 수치</option><option value="invented_ownership">제안한 일과 구현한 일</option></select>
+<div class="pair"><label>경험 원문<textarea id="source" rows="3" maxlength="2000" required></textarea></label><label>다듬은 문장<textarea id="body" rows="3" maxlength="2000" required></textarea></label></div>
+</section>
+<section data-panel="seme" hidden><label for="question">동아리 기록에 물어볼 질문</label><select id="question"></select><details><summary>근거가 된 운영 메모 읽기</summary><pre id="memo"></pre></details></section>
+<section data-panel="submission" hidden><label for="notice">제출 안내문</label><textarea id="notice" rows="6" maxlength="4000" required></textarea><p>예시에서 명단 CSV 줄을 지우고 다시 분석해 보세요. 필요한 자료와 근거 줄이 함께 바뀝니다.</p></section>
+<button type="submit" id="run">실행하기</button><p class="privacy">입력은 이 탭에서 처리됩니다. 처음 실행할 때 브라우저용 Python을 불러옵니다.</p></form>
+<p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title"></h2><p id="summary"></p><div id="evidence"></div><details><summary>실행 결과 JSON</summary><pre id="raw"></pre></details></section></div>
+<p id="startup" role="status">예제를 여는 중입니다.</p><footer><a id="source-link" href="https://github.com/Jin-s-work/skill-cabinet">소스 코드</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">공개 검증 결과</a></footer></main></body></html>
