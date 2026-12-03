@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.tmp/
+.local/
+runtime/
+node_modules/
+projects/whet/artifacts/
+*.sqlite*
+*.db
+*.db-*
+verify-work/
+
+# Per-run synthetic Whet projects created by the test suite
+projects/stage2-runs/

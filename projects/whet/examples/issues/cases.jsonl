@@ -1,0 +1,4 @@
+{"case_id": "T1", "allowed": ["issue-label"], "forbidden": [], "none_reason": null}
+{"case_id": "T2", "allowed": ["issue-route"], "forbidden": [], "none_reason": null}
+{"case_id": "T3", "allowed": ["issue-label", "issue-route"], "forbidden": [], "none_reason": null}
+{"case_id": "T4", "allowed": ["issue-label"], "forbidden": [], "none_reason": null}

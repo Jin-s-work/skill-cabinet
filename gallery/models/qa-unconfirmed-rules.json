@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "revision": 2,
+  "provenance": "agent-authored synthetic model; no automatic parser; actual user approvals 0",
+  "types": {
+    "Group": null,
+    "Person": null,
+    "Round": null,
+    "Place": null,
+    "Context": null,
+    "Cleanup": null,
+    "Record": null,
+    "Object": null
+  },
+  "entities": {
+    "pine": {
+      "type": "Group",
+      "labels": [
+        "소나무조",
+        "솔"
+      ]
+    },
+    "maple": {
+      "type": "Group",
+      "labels": [
+        "단풍조"
+      ]
+    },
+    "yuna": {
+      "type": "Person",
+      "labels": [
+        "유나"
+      ]
+    },
+    "r1": {
+      "type": "Round",
+      "labels": [
+        "1회차"
+      ]
+    },
+    "r2": {
+      "type": "Round",
+      "labels": [
+        "2회차"
+      ]
+    },
+    "roomA": {
+      "type": "Place",
+      "labels": [
+        "A실"
+      ]
+    },
+    "roomB": {
+      "type": "Place",
+      "labels": [
+        "B실"
+      ]
+    },
+    "ctx_1A": {
+      "type": "Context",
+      "labels": [
+        "1회차 A실"
+      ]
+    },
+    "ctx_2A": {
+      "type": "Context",
+      "labels": [
+        "2회차 A실"
+      ]
+    },
+    "ctx_1B": {
+      "type": "Context",
+      "labels": [
+        "1회차 B실"
+      ]
+    },
+    "cleanup_1A": {
+      "type": "Cleanup",
+      "labels": [
+        "1회차 A실 정리"
+      ]
+    },
+    "cleanup_2A": {
+      "type": "Cleanup",
+      "labels": [
+        "2회차 A실 정리"
+      ]
+    },
+    "cleanup_1B": {
+      "type": "Cleanup",
+      "labels": [
+        "1회차 B실 정리"
+      ]
+    },
+    "record_1A": {
+      "type": "Record",
+      "labels": [
+        "1회차 A실 정리 확인서"
+      ]
+    },
+    "box": {
+      "type": "Object",
+      "labels": [
+        "솔",
+        "보관함"
+      ]
+    }
+  },
+  "predicates": {
+    "runs": [
+      "Group",
+      "Context"
+    ],
+    "needsCleanup": [
+      "Context",
+      "Cleanup"
+    ],
+    "responsible": [
+      "Group",
+      "Cleanup"
+    ],
+    "registered": [
+      "Person",
+      "Context"
+    ],
+    "submitted": [
+      "Person",
+      "Record"
+    ],
+    "round": [
+      "Context",
+      "Round"
+    ],
+    "place": [
+      "Context",
+      "Place"
+    ],
+    "movedTo": [
+      "Object",
+      "Place"
+    ]
+  },
+  "sources": {
+    "C1": {
+      "locator": "inputs/club.txt#C1",
+      "quote": "이번 소나무조는 1회차 A실 진행을 맡았고, 단풍조는 2회차 A실 진행을 맡았어요. 1회차에는 B실 모임도 따로 있어요.",
+      "confirmed": true
+    },
+    "C2": {
+      "locator": "inputs/club.txt#C2",
+      "quote": "유나는 1회차 A실 모임에 등록했어요. 그 회차 정리 확인서를 제출했는지는 기록이 없어요.",
+      "confirmed": true
+    },
+    "C3": {
+      "locator": "inputs/club.txt#C3",
+      "quote": "단풍조는 1회차 A실 정리 담당이 아니에요.",
+      "confirmed": true
+    },
+    "C4": {
+      "locator": "inputs/club.txt#C4",
+      "quote": "운영 메모에는 ‘진행조가 정리도 해요’라고만 적었어요. 정리가 진행을 맡은 바로 그 회차와 장소에만 붙는지, 같은 장소의 다른 회차까지 붙는지는 이 메모로는 확정하지 않았어요.",
+      "confirmed": false
+    },
+    "C6": {
+      "locator": "inputs/club.txt#C6",
+      "quote": "1회차 A실, 2회차 A실, 1회차 B실은 서로 다른 운영 단위예요. 정리 업무와 확인서도 운영 단위마다 따로 구분해요.",
+      "confirmed": true
+    },
+    "C7": {
+      "locator": "inputs/club.txt#C7",
+      "quote": "소나무조의 줄임말도 ‘솔’이고 보관함 이름도 ‘솔’이에요. 물품 목록에서 ‘솔’은 보관함을 가리켜요. 보관함을 어디로 옮겼다는 기록은 없어요.",
+      "confirmed": true,
+      "mentions": [
+        "box"
+      ]
+    },
+    "C5": {
+      "locator": "inputs/synthetic-confirmation.json#response",
+      "quote": "네. 이 합성 설정에서는 진행을 맡은 그 회차·그 장소의 정리만 맡아요. 같은 장소라도 다른 회차에는 적용하지 않고, 같은 회차라도 다른 장소에는 적용하지 않아요.",
+      "confirmed": true
+    }
+  },
+  "facts": {
+    "F1": {
+      "s": "pine",
+      "p": "runs",
+      "o": "ctx_1A",
+      "source": "C1",
+      "confirmed": true,
+      "value": true
+    },
+    "F2": {
+      "s": "maple",
+      "p": "runs",
+      "o": "ctx_2A",
+      "source": "C1",
+      "confirmed": true,
+      "value": true
+    },
+    "F3": {
+      "s": "maple",
+      "p": "responsible",
+      "o": "cleanup_1A",
+      "source": "C3",
+      "confirmed": true,
+      "value": false
+    },
+    "F4": {
+      "s": "ctx_1A",
+      "p": "needsCleanup",
+      "o": "cleanup_1A",
+      "source": "C5",
+      "confirmed": true,
+      "value": true
+    },
+    "F5": {
+      "s": "ctx_2A",
+      "p": "needsCleanup",
+      "o": "cleanup_2A",
+      "source": "C5",
+      "confirmed": true,
+      "value": true
+    },
+    "F6": {
+      "s": "ctx_1B",
+      "p": "needsCleanup",
+      "o": "cleanup_1B",
+      "source": "C5",
+      "confirmed": true,
+      "value": true
+    },
+    "F7": {
+      "s": "yuna",
+      "p": "registered",
+      "o": "ctx_1A",
+      "source": "C2",
+      "confirmed": true,
+      "value": true
+    },
+    "K1": {
+      "s": "ctx_1A",
+      "p": "round",
+      "o": "r1",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    },
+    "K2": {
+      "s": "ctx_1A",
+      "p": "place",
+      "o": "roomA",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    },
+    "K3": {
+      "s": "ctx_2A",
+      "p": "round",
+      "o": "r2",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    },
+    "K4": {
+      "s": "ctx_2A",
+      "p": "place",
+      "o": "roomA",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    },
+    "K5": {
+      "s": "ctx_1B",
+      "p": "round",
+      "o": "r1",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    },
+    "K6": {
+      "s": "ctx_1B",
+      "p": "place",
+      "o": "roomB",
+      "source": "C6",
+      "confirmed": true,
+      "value": true
+    }
+  },
+  "rules": {
+    "R1": {
+      "left": "runs",
+      "right": "needsCleanup",
+      "then": "responsible",
+      "source": "C5",
+      "confirmed": false
+    }
+  }
+}

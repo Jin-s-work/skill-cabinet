@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "config": {
+    "model": "example-router",
+    "version": "v1",
+    "settings": {
+      "temperature": 0
+    }
+  },
+  "state": "complete",
+  "rows": [
+    {
+      "case_id": "T1",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "issue-route"
+    },
+    {
+      "case_id": "T2",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "issue-label"
+    },
+    {
+      "case_id": "T3",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "issue-label"
+    },
+    {
+      "case_id": "T4",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "issue-label"
+    }
+  ]
+}

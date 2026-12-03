@@ -1,0 +1,132 @@
+"""Repeat the independent, synthetic check against the frozen Step 4 bundle."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+BASE = Path(__file__).resolve().parent
+ROOT = BASE.parent
+SKILLS = ROOT / "skills"
+D, S = BASE / "dint", BASE / "seme"
+
+
+def load(p):
+    return json.loads(p.read_text())
+
+
+def write(p, obj):
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+
+
+def run(*args):
+    process = subprocess.run([sys.executable, "-B", *map(str,args)], capture_output=True)
+    return process.returncode, process.stdout, process.stderr
+
+
+def check(source, candidate):
+    code,out,err=run(SKILLS/"dint/tests/check.py",source,candidate)
+    data=json.loads(out)
+    assert data["exit"]==code and not err, (source,candidate)
+    return {"exit": code, "failures": data["failures"], "undecided": data["unknown"]}
+
+
+def writing(tmp):
+    result={}
+    for name in ("unchanged","edited","peer_credit","invented_number","invented_outcome","invented_ownership"):
+        result[name]=check(D/"source.txt",D/(name+".json"))
+    original=(D/"source.txt").read_text()
+    for change in load(D/"packet.json")["changes"]:
+        standalone=original.replace(change["before"],change["after"],1)
+        write(tmp/"one-edit.json",{"body":standalone,"mode":"minimal"})
+        result["only_"+change["id"]]=check(D/"source.txt",tmp/"one-edit.json")
+    pairs=load(D/"pairs.json")
+    for name,(before,after) in pairs.items():
+        (tmp/"clause.txt").write_text(before)
+        for key,clause in [("literal",before),("mutation",after)]:
+            write(tmp/"clause.json",{"body":clause,"mode":"minimal"})
+            result[name+"_"+key]=check(tmp/"clause.txt",tmp/"clause.json")
+    code,out,err=run(SKILLS/"dint/tools/polish.py",D/"packet.json")
+    details=json.loads(out)
+    bodycode,body,bodyerr=run(SKILLS/"dint/tools/polish.py",D/"packet.json","--body-only")
+    assert code==bodycode==details["exit"]
+    if code:
+        assert not body and bodyerr
+    else:
+        assert body==(D/"edited.txt").read_bytes()
+    result["packet"]={"exit":code, "body_bytes":len(body),"failures":details["failures"],
+                      "unknown":details["unknown"],"checker":details["preservation"]["exit"]}
+    clean_packet=D/"conservative-packet.json"
+    code,out,err=run(SKILLS/"dint/tools/polish.py",clean_packet,"--body-only")
+    matches=out==load(clean_packet)["body"].encode()
+    result["conservative_packet"]={"exit":code,"body_bytes":len(out),"matches_body":matches}
+    if code==0 and matches:
+        assert (D/"cli-approved.txt").read_bytes() == out
+    source=(D/"source.txt").read_text();edited=(D/"edited.txt").read_text()
+    pack=load(D/"packet.json")
+    result["text"]={"source_chars":len(source),"edited_chars":len(edited),"changes":len(pack["changes"]),
+                    "anchors":{anchor:(anchor in edited and anchor in source) for anchor in pack["protected_terms"]},
+                    "peer_sentence_preserved":"동료가 장부 양식을 수정했습니다." in edited,
+                    "style_sample_only_terms_excluded":all(w not in edited for w in ("악보","월요일","젖어"))}
+    return result
+
+
+def knowledge(tmp):
+    model=load(S/"model.json")
+    raw=dict(line.split(" | ",1) for line in (S/"source.txt").read_text().splitlines()[1:])
+    raw["X1"]="추가 기록에서는 짧은 편집본을 봄 청음회 재생 후보에서 제외했다고 명시했다."
+    versions={"main":model,"draft":copy.deepcopy(model),"conflict":copy.deepcopy(model)}
+    versions["draft"]["rules"]["R1"]["confirmed"]=False
+    versions["conflict"]["sources"]["X1"]={"quote":raw["X1"],"locator":"대조 자료 X1","confirmed":True}
+    versions["conflict"]["facts"]["N1"]=dict(s="short",p="eligible",o="spring",value=False,source="X1",confirmed=True)
+    for version,m in versions.items():
+        path=tmp/(version+".json")
+        write(path,m)
+        code,stdout,_=run(SKILLS/"seme/scripts/model.py",path,"validate")
+        assert code==0 and json.loads(stdout)["status"]=="valid"
+    results=[]
+    for label,cmd,expected,value,expected_sources in load(S/"expect.json"):
+        version,_,command=cmd.partition(":") if ":" in cmd else ("main",":",cmd)
+        args=command.split()
+        code,out,err=run(SKILLS/"seme/scripts/model.py",tmp/(version+".json"),*args)
+        assert code==0 and not err
+        data=json.loads(out)
+        citations=data.get("evidence",[])+[c for p in data.get("proofs",[]) for c in p["sources"]]
+        actual=data["value"] if args[0]=="ask" else data["candidates"]
+        matches=(
+            expected==data["status"] and actual==value
+            and set(c["source"] for c in citations)==set(expected_sources)
+            and all(c["quote"]==raw[c["source"]] and c["locator"]==(
+                "대조 자료 X1" if c["source"]=="X1" else "운영 메모 "+c["source"]) for c in citations)
+        )
+        results.append({"label":label,"command":cmd,"matches":matches,"result":data})
+    corrupt=copy.deepcopy(model)
+    corrupt["facts"]["F4"]["o"]="fall"
+    path=tmp/"contradicts-the-source.json"
+    write(path,corrupt)
+    v,vo,_=run(SKILLS/"seme/scripts/model.py",path,"validate")
+    c,out,_=run(SKILLS/"seme/scripts/model.py",path,"ask","short","eligible","fall")
+    return {"cases":results,"source_mismatch_probe":{"changed":"F4.o: spring -> fall (L7 unchanged)",
+            "validate_exit":v,"validation":json.loads(vo),"query_exit":c,"answer":json.loads(out)}}
+
+
+if __name__=="__main__":
+    with tempfile.TemporaryDirectory() as folder:
+        tmp=Path(folder)
+        results={
+                 "dint":writing(tmp),"seme":knowledge(tmp)}
+
+    print("Dint", {key:val["exit"] for key,val in results["dint"].items() if "exit" in val})
+    print("Dint text",results["dint"]["text"])
+    print("Seme",sum(c["matches"] for c in results["seme"]["cases"]),"/",len(results["seme"]["cases"]))
+    probe=results["seme"]["source_mismatch_probe"]
+    print("Seme wrong mapping:",probe["validation"]["status"],probe["answer"]["status"],probe["answer"]["value"])
+    expected = {"unchanged":0, "edited":2, "peer_credit":1, "invented_number":1,
+                "invented_outcome":1, "invented_ownership":2, "only_C1":2, "only_C2":0,
+                "packet":2, "conservative_packet":0}
+    passed = all(results["dint"][key]["exit"] == code for key, code in expected.items())
+    passed &= results["dint"]["packet"]["body_bytes"] == 0
+    passed &= results["dint"]["conservative_packet"]["matches_body"]
+    passed &= len(results["seme"]["cases"]) == 12 and all(c["matches"] for c in results["seme"]["cases"])
+    sys.exit(0 if passed else 1)

@@ -1,0 +1,10 @@
+{
+  "version": "synthetic-usd-2026-11-v1",
+  "currency": "USD",
+  "per_tokens": 1000000,
+  "models": {
+    "local-a": {"input": "1", "output": "2"},
+    "local-b": {"input": "3", "output": "4"},
+    "local-unpriced": null
+  }
+}

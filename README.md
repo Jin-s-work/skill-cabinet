@@ -1,0 +1,91 @@
+# Skill Cabinet
+
+**Royce의 에이전트 스킬 작업실** · 대표 프로젝트 **Whet**과 다섯 가지 스킬을 한 저장소에서 읽고, 써 보고, 검증할 수 있습니다.
+
+[Whet부터 보기](projects/whet/) · [스킬 고르기](#스킬-고르기) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
+
+![로컬 작업실의 실제 화면. Whet에서 같은 요청의 두 선택을 비교하고 아래 목록에서 다섯 스킬을 실행할 수 있다.](docs/cabinet.png)
+
+## 바로 시작하기
+
+macOS 또는 Linux에서 Git과 Python 3.14를 준비합니다. 아래 체험은 Python 표준 라이브러리와 저장소에 들어 있는 합성 예제를 사용합니다. 패키지 설치나 API 키 입력 단계가 없습니다.
+
+```sh
+git clone https://github.com/Jin-s-work/skill-cabinet.git
+cd skill-cabinet
+python3 -B gallery/server.py --port 8765
+```
+
+브라우저에서 **[내 컴퓨터의 작업실](http://127.0.0.1:8765/)** 을 엽니다. Whet의 **변경 사례 비교하기**부터 시작하거나 목록에서 스킬을 고르세요. 종료는 터미널에서 `Ctrl+C`입니다. Dint·Seme·제출 꾸러미의 실행 버튼은 이 로컬 서버를 통해 해당 Python CLI를 호출합니다.
+
+## 대표 프로젝트 · Whet
+
+**스킬 설명을 바꾼 사람이 변경의 영향을 요청 단위로 확인하는 도구입니다.** 평가할 사례마다 허용하는 선택을 적고, 같은 요청의 변경 전후 기록을 대조합니다.
+
+| 직접 볼 장면 | 확인할 점 |
+| --- | --- |
+| **10번 · 새 오답** | 문서 요약만 허용한 요청에서 선택이 문서 요약 → 할 일 추출로 바뀝니다. 전체 정답이 늘어도 Whet은 이 요청을 찾아 보류합니다. |
+| **03번 · 정답 유지** | 같은 두 스킬 사이에서 선택이 바뀌지만 이 요청은 둘 다 허용합니다. 개선 예제에서 정답 유지로 표시됩니다. |
+| **내 결과 열기** | 작업실에서 제공하는 T4 예제를 열고 공식 판정에 쓴 사례와 공통 점수의 분모를 비교할 수 있습니다. |
+| **사용 지표** | 합성 호출 이벤트를 SQLite에 모아 본문 없이 성공률·지연·토큰·추정 비용을 집계합니다. 실행에 성공한 스킬이라도 사용자 요청에서는 오답일 수 있습니다. |
+
+저장소 루트에서 두 명령을 **각각** 실행해 보세요.
+
+```sh
+./projects/whet/whet-skills demo                      # 보류 · exit 1
+./projects/whet/whet-skills demo --scenario improved  # 제안 가능 · exit 0
+```
+
+기본 데모는 12건에서 두 건을 고치고 한 건을 새로 틀립니다. 이때 종료코드 1은 판정 결과입니다. 설정 불일치·예산 초과·불완전 기록은 별도 종료코드를 사용합니다. [Whet 명령 안내](projects/whet/README.md) · [판정 코드](projects/whet/whet/evaluation.py)
+
+## 스킬 고르기
+
+| 이런 순간에 | 스킬 | 직접 확인할 결과 |
+| --- | --- | --- |
+| AI가 만든 기능을 인계받고 내 판단을 시험할 때 | [HunchRun](skills/hunchrun/SKILL.md) | 03번을 예측하고 근거를 적습니다. 다시 제출하거나 세션을 열어도 첫 답이 남습니다. |
+| 일정 탐색과 좌석 신청 화면에서 어디를 눌러야 할지 불명확할 때 | [안목 · Anmok](skills/anmok/SKILL.md) | 날짜 탐색과 대기 신청 예시를 직접 조작하고, 시각 수정이 버튼·상태·탐색 구조를 보존했는지 대조합니다. |
+| 자기소개서를 다듬다가 팀원의 성과를 내 것으로 썼을 때 | [Dint](skills/dint/SKILL.md) | 경험 메모와 수정문을 대조해 역할 변경과 지어낸 성과를 찾습니다. 근거가 모호한 편집은 사람이 검토합니다. |
+| 동아리 운영 메모만 보고 누가 어떤 일을 맡는지 설명해야 할 때 | [Seme](skills/seme/SKILL.md) | 사람·과업·규칙을 관계 모델로 표현하고, 질문의 답에 쓰인 사실·규칙·원문 인용을 확인합니다. |
+| 제출 공지를 보고 필수 자료와 선택 자료를 구분할 때 | [제출 꾸러미](skills/submission-bundle/SKILL.md) | 안내문에서 파일명과 원문 줄 번호를 뽑습니다. CLI는 후보를 점검하고 필수 자료가 없으면 생성을 보류합니다. |
+
+각 링크의 `SKILL.md`에는 에이전트가 이 스킬을 언제 호출하고 무엇을 돌려줘야 하는지 적혀 있습니다. 스킬의 `scripts`, `tools`, `references`는 같은 디렉터리에 둡니다. HunchRun CLI에는 함께 제공한 Whet의 위치를 `--whet-root`로 전달합니다.
+
+## 검증 실행
+
+저장소 루트에서 실행합니다. 제출 꾸러미가 숨김 경로를 검사하므로 저장소는 일반 폴더에 클론하세요.
+
+```sh
+python3 -B scripts/verify.py               # 여섯 도구의 핵심 동작
+python3 -B scripts/verify.py --whet-tests  # 위 검사와 이 배포본의 Whet 회귀 테스트
+```
+
+| 검사 | 재현하는 조건 |
+| --- | --- |
+| Whet | 10번 새 오답, 03번 정답 유지, 오류 시나리오의 종료코드 2·3·4와 빈 표준 출력 |
+| HunchRun | QA 세션에서 첫 예측 제출 → 다른 답으로 재제출 → 재개 후 원래 이유 일치 |
+| 안목 | 화면 구조·상태·스타일 변형 대조 26건 |
+| Dint | 620자 합성 자기소개서에 동료 기여 가로채기와 허구 성과를 주입한 경우, 보수적으로 한 문장만 고친 경우 |
+| Seme | 처음 보는 청음 동아리 예제의 12가지 질의 결과와 각 인용을 원문과 대조 |
+| 제출 꾸러미 | 공지에서 제출 요건 4개 추출 → 빈 작업 폴더 스캔 → 필수 파일 누락으로 생성 보류 |
+
+개별 명령도 실행할 수 있습니다.
+
+```sh
+python3 -B skills/dint/tools/polish.py examples/dint/conservative-packet.json --body-only
+python3 -B skills/seme/scripts/model.py examples/seme/model.json ask short eligible spring
+python3 -B skills/submission-bundle/scripts/requirements.py propose --input examples/submission/notice.txt
+```
+
+**검증 범위.** 예제의 선택·호출·제출물은 합성 데이터입니다. Whet의 실제 모델 성능, 실제 PR 발행, 사람의 독립 검수는 이 실행에서 측정하지 않습니다. Dint는 사람이 쓴 느낌을 수치화하지 않으며 문장을 나누는 편집도 검토 대상으로 남길 수 있습니다. Seme는 입력한 관계로부터 근거를 추적합니다. 모델 작성자가 원문 속 ‘봄’을 ‘가을’로 잘못 연결한 반례는 구조 검사에서도 유효하게 나옵니다. [반례 재현 코드](examples/verify_field.py)
+
+## 소스와 예제
+
+| 위치 | 내용 |
+| --- | --- |
+| [projects/whet](projects/whet/) | Whet CLI, 평가·집계·공유 카드·승인 코드, 합성 데이터, 배포본 회귀 테스트 |
+| [skills](skills/) | 독립적으로 읽을 수 있는 스킬 다섯 개와 실행 보조 도구 |
+| [gallery](gallery/) | 브라우저 작업실과 루프백 전용 Python 서버 |
+| [examples](examples/) | Dint 자기소개서, Seme 동아리 모델, 제출 안내 원문 및 대조 자료 |
+| [scripts/verify.py](scripts/verify.py) | CLI를 별도 프로세스로 실행해 실제 출력과 종료코드를 검사하는 통합 진입점 |
+
+브라우저 연습 기록은 해당 브라우저에, 서버로 실행한 합성 예제 기록은 로컬 `gallery/runtime/`에 남습니다. 폰트 배포 고지는 [갤러리 에셋](gallery/dist/assets/)에서 확인할 수 있습니다.

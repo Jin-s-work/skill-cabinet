@@ -1,0 +1,41 @@
+{
+  "schema": "whet.workshop.v1",
+  "source": "synthetic",
+  "official": {
+    "verdict": "보류",
+    "total": 4,
+    "before": 2,
+    "after": 3,
+    "regressed": 1,
+    "forbidden": 0,
+    "reasons": [
+      "새 오답"
+    ],
+    "cases": [
+      {
+        "alias": "T4",
+        "round": 1,
+        "regressed": true,
+        "forbidden": false
+      }
+    ]
+  },
+  "common": {
+    "total": 3,
+    "current": 3,
+    "original": 3,
+    "excluded_current": 1,
+    "excluded_root": 1,
+    "differences": [
+      {
+        "alias": "T4",
+        "round": 1,
+        "reason": "버전 동일·본문 변경"
+      }
+    ]
+  },
+  "measurement": {
+    "state": "same",
+    "changed": []
+  }
+}

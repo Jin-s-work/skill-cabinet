@@ -1,0 +1,16 @@
+Whet · 같은 설명의 선택 흔들림 (고정된 합성 기록)
+같은 48건에 스킬 설명과 모델·설정을 고정한 두 기록을 비교합니다.
+
+$ python3 -B -m whet synthetic aa --scenario pass
+종료코드 0
+표준 출력
+합성 A/A · selection changes 4/48 · description SHA256 2900f1c1b63188afc51155f9f6ee7157dcddb56a92e4afcc613a7ffaa8b6e81d · fixed-synthetic/v1 · temperature=0 · 실측 아님
+표준 오류
+(비어 있음)
+
+$ python3 -B -m whet synthetic aa --scenario unstable
+종료코드 5
+표준 출력
+(비어 있음)
+표준 오류
+진단 · 합성 A/A unstable · selection changes 5/48 · exit 5

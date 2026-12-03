@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "team_alias": "team-03",
+  "recruitment": "not_recruited",
+  "first_use": {
+    "change_id": null,
+    "measurement": null,
+    "started_at": null,
+    "finished_at": null,
+    "preparation_minutes": null,
+    "help_received": null,
+    "outcome": null,
+    "activity_kind": null,
+    "stop_reason_code": null,
+    "stop_evidence_case_ids": [],
+    "stop_evidence_note": null
+  },
+  "decision": {
+    "initial_intent": null,
+    "after_card": null,
+    "evidence_case_ids": [],
+    "confirmed": null
+  },
+  "reuse": {
+    "opportunity": null,
+    "window_state": null,
+    "second_change_id": null,
+    "voluntary": null,
+    "reused_at": null,
+    "activity_kind": null,
+    "opportunity_at": null,
+    "observed_until_at": null
+  }
+}

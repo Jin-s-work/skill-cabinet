@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "types": {
+    "Audio": null,
+    "Cut": "Audio",
+    "Original": "Audio",
+    "RoomObject": null,
+    "Slot": null,
+    "Event": null
+  },
+  "entities": {
+    "short": {
+      "type": "Cut",
+      "labels": [
+        "새벽 종 짧은 편집본"
+      ]
+    },
+    "long": {
+      "type": "Cut",
+      "labels": [
+        "새벽 종 긴 편집본"
+      ]
+    },
+    "recording": {
+      "type": "Original",
+      "labels": [
+        "새벽 종 원본",
+        "종"
+      ]
+    },
+    "bell": {
+      "type": "RoomObject",
+      "labels": [
+        "방의 종",
+        "종"
+      ]
+    },
+    "lane": {
+      "type": "Slot",
+      "labels": [
+        "골목"
+      ]
+    },
+    "spring": {
+      "type": "Event",
+      "labels": [
+        "봄 청음회"
+      ]
+    },
+    "fall": {
+      "type": "Event",
+      "labels": [
+        "가을 청음회"
+      ]
+    }
+  },
+  "predicates": {
+    "from": [
+      "Cut",
+      "Original"
+    ],
+    "listed": [
+      "Audio",
+      "Slot"
+    ],
+    "partOf": [
+      "Slot",
+      "Event"
+    ],
+    "eligible": [
+      "Audio",
+      "Event"
+    ],
+    "played": [
+      "Audio",
+      "Event"
+    ]
+  },
+  "sources": {
+    "L1": {
+      "quote": "‘새벽 종’의 짧은 편집본과 긴 편집본은 서로 다른 파일이고, 둘 다 같은 원본 녹음에서 만들었다.",
+      "locator": "운영 메모 L1",
+      "confirmed": true
+    },
+    "L2": {
+      "quote": "‘골목’ 순서에는 ‘새벽 종’ 짧은 편집본을 넣었다. 가을 청음회에는 아직 어느 파일을 넣을지 적지 않았다.",
+      "locator": "운영 메모 L2",
+      "confirmed": true
+    },
+    "L3": {
+      "quote": "우리 모임은 어느 순서에 넣은 편집본을 그 순서가 속한 행사의 재생 후보로 친다. 재생 후보에 들어갔다고 실제 재생했다는 뜻은 아니다.",
+      "locator": "운영 메모 L3",
+      "confirmed": true
+    },
+    "L4": {
+      "quote": "긴 편집본은 봄 청음회 재생 후보에서 제외했다.",
+      "locator": "운영 메모 L4",
+      "confirmed": true
+    },
+    "L5": {
+      "quote": "‘종’은 이 모임에서는 원본 녹음의 별명이기도 하고 동아리 방의 종을 뜻하기도 한다.",
+      "locator": "운영 메모 L5",
+      "confirmed": true
+    },
+    "L6": {
+      "quote": "소리 목록의 ‘종’은 원본 녹음이다. 그 목록에는 재생 이력을 적지 않는다.",
+      "locator": "운영 메모 L6",
+      "confirmed": true,
+      "mentions": [
+        "recording"
+      ]
+    },
+    "L7": {
+      "quote": "‘골목’은 봄 청음회의 순서다.",
+      "locator": "운영 메모 L7",
+      "confirmed": true
+    }
+  },
+  "facts": {
+    "F1": {
+      "s": "short",
+      "p": "from",
+      "o": "recording",
+      "source": "L1",
+      "value": true,
+      "confirmed": true
+    },
+    "F2": {
+      "s": "long",
+      "p": "from",
+      "o": "recording",
+      "source": "L1",
+      "value": true,
+      "confirmed": true
+    },
+    "F3": {
+      "s": "short",
+      "p": "listed",
+      "o": "lane",
+      "source": "L2",
+      "value": true,
+      "confirmed": true
+    },
+    "F4": {
+      "s": "lane",
+      "p": "partOf",
+      "o": "spring",
+      "source": "L7",
+      "value": true,
+      "confirmed": true
+    },
+    "F5": {
+      "s": "long",
+      "p": "eligible",
+      "o": "spring",
+      "source": "L4",
+      "value": false,
+      "confirmed": true
+    }
+  },
+  "rules": {
+    "R1": {
+      "left": "listed",
+      "right": "partOf",
+      "then": "eligible",
+      "source": "L3",
+      "confirmed": true
+    }
+  }
+}

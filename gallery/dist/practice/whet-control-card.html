@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Whet 변경 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#20241f;font-family:system-ui,sans-serif;font-size:15px;line-height:1.45}
+main{max-width:960px;margin:0 auto;padding:20px}section,details{background:white;border:1px solid #d5d9d2;border-radius:12px;padding:16px;margin-bottom:16px}
+h1,h2{font-size:21px;margin:0 0 12px}p{margin:0 0 9px;overflow-wrap:anywhere}p:last-child{margin-bottom:0}
+summary{font-weight:650;cursor:pointer;padding:4px}summary:focus-visible,.table-scroll:focus-visible{outline:3px solid #245bcb;outline-offset:4px}
+details[open] summary{margin-bottom:16px}.table-scroll{max-width:100%;overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #cdd2c9;padding:8px;text-align:left;min-width:95px;overflow-wrap:anywhere}th{background:#edf1e9}
+footer{font-size:13px;color:#485044;padding:0 8px 16px}
+.score-scopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;line-height:1.45}
+.score-scopes article{min-width:0;padding:12px;border:1px solid #c9d2c9;border-radius:8px;background:#f5f8f4;overflow-wrap:anywhere;word-break:keep-all}
+.score-scopes article+article{background:#f3f6fb;border-color:#c7d4e4}
+.score-scopes h3{font-size:1.05em;margin:0 0 6px}
+.score-scopes .members{font-size:.94em;color:#374337}
+.score-scopes .result{font-weight:700;margin:9px 0 4px;font-variant-numeric:tabular-nums}
+.score-scopes .caption{margin-top:8px;font-size:.92em;color:#43505b}
+@media(max-width:480px){.score-scopes{gap:6px}.score-scopes article{padding:9px}}
+@media(max-width:480px){main{padding:10px}section,details{padding:12px;border-radius:8px}body{font-size:14px}h2{font-size:19px}}
+@media print{body{background:white}main{padding:0}section,details{border-color:#444}}
+</style></head><body><main>
+<section aria-label="이번 판정과 직전 카드 대비 요약">
+<h2>Whet review</h2>
+<p>변경 · changed-t2</p>
+<p>판정 · 보류 · 이번 변경 전후 · 고유 사례 4건 · 분모 4건 · 정답 2→3 · 고쳐짐 2 · 새 오답 1 · 변경 후 금지 선택 0</p>
+<p><strong>직전 대비 버전 동일·본문 변경 · T2 (v1) · 공통 비교 제외</strong></p>
+<p>변경 후 정답 · 이번 정답표 2/3 · 최초 정답표 2/3 · 제외 최초 1/이번 1 · 최초 대비 버전 동일·본문 변경 · T2 (v1) · 공통 비교 제외</p>
+<p>측정 조건 · 이전 변경 대비 모델·버전·설정 동일. 같은 측정 조건이며 사례·카탈로그·라벨 변화도 확인하세요.</p>
+<div class="score-scopes" role="group" aria-label="두 점수에 사용한 사례"><article><h3>공식 판정 · 전체 4건</h3><div class="members">T1 · T2 · T3 · T4</div><div class="result">변경 전 2/4 → 변경 후 3/4</div><div class="why">T4에서 새 오답이 생겨 보류합니다.</div><div class="caption">보류 여부를 결정합니다.</div></article><article><h3>공통 점수 · 3건</h3><div class="members">T1 · T3 · T4</div><div class="result">이번 2/3 · 최초 2/3</div><div class="why">T2 제외 · 최초 기록과 요청 내용이 달라졌습니다.</div><div class="caption">변경 후 선택만 두 정답표로 채점합니다.</div></article></div>
+<p>검토할 사례 · 고유 사례·회차 1건</p>
+<p>- T4 · 1회차 · issue-label → issue-route · 새 오답</p>
+<p>직전 카드 대비 · 선택만 0건 · 라벨만 0건 · 둘다 0건 · 동일 3건</p>
+<p>참고 재채점 · 이번 before/after를 부모 정답표에 적용 · 2/3→2/3 · 공통 3 · 제외 직전 1/이번 1 · 공식 판정에 사용하지 않음</p>
+<p>최초 공통 분모 3 · 제외 최초 1/이번 1</p>
+<p>정답표에 따른 재분류 · 최초 오답 → 이번 정답 0건 · 최초 정답 → 이번 오답 0건</p>
+<p>출처 · 사용자 제공 기록 · 1회차(4건)</p>
+<p>근거 · 새 오답</p>
+</section>
+<details><summary>상세 근거 펼치기 · 공식 사례와 직전 대비</summary>
+<p>이 문서는 읽기 전용 검토 자료입니다. 발행 자격 false. 사람 검수·승인·실모델 실행의 증거가 아닙니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="비교 표 가로 스크롤"><table>
+<tr><th>사례 ID</th><th>회차</th><th>전 선택</th><th>후 선택</th><th>분류</th><th>금지</th></tr>
+<tr><td>T1</td><td>1</td><td>issue-route</td><td>issue-label</td><td>고쳐짐</td><td>아니오</td></tr>
+<tr><td>T2</td><td>1</td><td>issue-label</td><td>issue-route</td><td>고쳐짐</td><td>아니오</td></tr>
+<tr><td>T3</td><td>1</td><td>issue-label</td><td>issue-route</td><td>정답 유지</td><td>아니오</td></tr>
+<tr><td>T4</td><td>1</td><td>issue-label</td><td>issue-route</td><td>새 오답</td><td>아니오</td></tr>
+</table></div>
+<p>1회차 분모 · 4건</p>
+<p>원본 바이트 해시 · 보관됨</p>
+<p>직전 카드 대비 상세 · 요청 동일성 기록된 버전과 사용 가능한 본문 지문으로 대조 · 요청 본문 미보관</p>
+<p>정답표는 추가·삭제된 구성원만 표시합니다. NONE 사유는 정답표 작성자의 근거입니다.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="비교 표 가로 스크롤"><table>
+<tr><th>사례·회차</th><th>분류</th><th>직전 before / after</th><th>이번 before / after</th><th>직전 판정 / 이번 판정</th><th>직전 정답표 삭제분</th><th>이번 정답표 추가분</th><th>직전 NONE 사유 / 이번 NONE 사유</th></tr>
+<tr><td>T1 · 1</td><td>동일</td><td>issue-route / issue-label</td><td>issue-route / issue-label</td><td>고쳐짐 / 고쳐짐</td><td>없음</td><td>없음</td><td>없음 / 없음</td></tr>
+<tr><td>T3 · 1</td><td>동일</td><td>issue-label / issue-route</td><td>issue-label / issue-route</td><td>정답 유지 / 정답 유지</td><td>없음</td><td>없음</td><td>없음 / 없음</td></tr>
+<tr><td>T4 · 1</td><td>동일</td><td>issue-label / issue-route</td><td>issue-label / issue-route</td><td>새 오답 / 새 오답</td><td>없음</td><td>없음</td><td>없음 / 없음</td></tr>
+</table></div>
+<p>직전 대비 요청 변경 또는 근거 부족으로 공통 비교에서 제외한 사례</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="비교 표 가로 스크롤"><table>
+<tr><th>사례·회차</th><th>직전 요청 버전</th><th>이번 요청 버전</th><th>제외 이유</th></tr>
+<tr><td>T2 · 1</td><td>v1</td><td>v1</td><td>버전 동일·본문 변경</td></tr>
+</table></div>
+<p>최초 대비 요청 변경 또는 근거 부족으로 공통 비교에서 제외한 사례</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="비교 표 가로 스크롤"><table>
+<tr><th>사례·회차</th><th>최초 요청 버전</th><th>이번 요청 버전</th><th>제외 이유</th></tr>
+<tr><td>T2 · 1</td><td>v1</td><td>v1</td><td>버전 동일·본문 변경</td></tr>
+</table></div>
+<p>조건 차이 · 카탈로그 변경 False · 라벨 변경 0건 · 사례 추가/제거 0/0</p>
+</details>
+<footer>읽기 전용 · 발행 자격 false · 사람 검수·승인·실모델 실행의 증거가 아닙니다.</footer>
+</main></body></html>

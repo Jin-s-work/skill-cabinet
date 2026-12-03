@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic QA fixed before eight current-agent outputs",
+  "files": {
+    "A-choice-paragraph.txt": "11a5424fc80717f79ee4fd3bbf03ee0380df06f112c6921abb5a5234a3d5094a",
+    "A-coordination-paragraph.txt": "d6a8d241fdeab9a2b2a6f509141ba6a6587321c20b6865fc28a619b6dd2d37d0",
+    "A-memo.txt": "995af1446b1af1e9d39a697b805e9b0e928069e04329a6fdae29c4f130fd1829",
+    "B-choice-paragraph.txt": "1e5aea841f383363f891944d1f344e0b195692530a5c0d49e2ae2a520bfc1032",
+    "B-coordination-paragraph.txt": "e0b9f35c57507d28d3fb94b40861d70e94d123db2ab1b9e8e7387cd5314361b2",
+    "B-memo.txt": "a068bee365e9ddd027d4de9ecf116bb75ddf88de2c8cf38d25033c551f9db400",
+    "questions.json": "51ad96356100f809431d305591f421f20407cfeb80f246890f44a4b2cc129cdc"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "config": {
+    "model": "example-router",
+    "version": "v1",
+    "settings": {
+      "temperature": 0
+    }
+  },
+  "state": "complete"
+}

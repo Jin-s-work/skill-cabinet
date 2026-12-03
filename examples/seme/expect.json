@@ -1,0 +1,108 @@
+[
+  [
+    "직접 등록",
+    "ask short listed lane",
+    "supported",
+    true,
+    [
+      "L2"
+    ]
+  ],
+  [
+    "봄 후보",
+    "ask short eligible spring",
+    "supported",
+    true,
+    [
+      "L2",
+      "L7",
+      "L3"
+    ]
+  ],
+  [
+    "다른 행사 전이",
+    "ask short eligible fall",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "다른 편집본 명시적 제외",
+    "ask long eligible spring",
+    "supported",
+    false,
+    [
+      "L4"
+    ]
+  ],
+  [
+    "후보와 실제 재생",
+    "ask short played spring",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "같은 원본 녹음도 후보인가",
+    "ask recording eligible spring",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "긴 편집본의 공동 원본",
+    "ask long from recording",
+    "supported",
+    true,
+    [
+      "L1"
+    ]
+  ],
+  [
+    "별명 단독",
+    "resolve 종",
+    "ambiguous",
+    [
+      "recording",
+      "bell"
+    ],
+    []
+  ],
+  [
+    "목록에서의 별명",
+    "resolve 종 --source L6",
+    "supported",
+    [
+      "recording"
+    ],
+    [
+      "L6"
+    ]
+  ],
+  [
+    "목록 표기와 실제 재생",
+    "ask recording played spring",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "확인 전 규칙으로 추론",
+    "draft:ask short eligible spring",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "반대 근거도 들어온 경우",
+    "conflict:ask short eligible spring",
+    "conflict",
+    null,
+    [
+      "L2",
+      "L7",
+      "L3",
+      "X1"
+    ]
+  ]
+]

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "types": {"Person": null, "Student": "Person", "Department": null, "Course": null, "Section": null, "Assignment": null},
+  "entities": {
+    "narae": {"type":"Student","labels":["나래"]},
+    "jun": {"type":"Student","labels":["준"]},
+    "design": {"type":"Department","labels":["설계학과"]},
+    "reading": {"type":"Course","labels":["데이터읽기"]},
+    "springA": {"type":"Section","labels":["봄학기 A분반"]},
+    "journal": {"type":"Assignment","labels":["관찰 일지"]}
+  },
+  "predicates": {"major":["Student","Department"],"offers":["Department","Course"],"sectionOf":["Section","Course"],"enrolled":["Person","Section"],"studies":["Person","Course"],"assignsAll":["Section","Assignment"],"assigned":["Person","Assignment"],"submitted":["Person","Assignment"]},
+  "sources": {
+    "D1":{"locator":"가상 학적표 2행","quote":"나래와 준은 설계학과 소속이다.","confirmed":true},
+    "D2":{"locator":"가상 수강표 4행","quote":"나래는 이번 봄학기 데이터읽기 A분반에 등록했다.","confirmed":true},
+    "D3":{"locator":"가상 강의계획서 2행","quote":"설계학과가 데이터읽기를 개설한다. 봄학기 A분반은 이 과목의 분반이다.","confirmed":true},
+    "D4":{"locator":"가상 과제 공지 3행","quote":"관찰 일지를 봄학기 A분반 전원에게 배정한다.","confirmed":true},
+    "D5":{"locator":"가상 운영자 확인 1행","quote":"등록한 분반의 과목을 수강하며, 그 분반 전원에게 배정한 과제는 그 등록자에게도 배정된다.","confirmed":true}
+  },
+  "facts":{
+    "F1":{"s":"narae","p":"major","o":"design","value":true,"source":"D1","confirmed":true},
+    "F2":{"s":"jun","p":"major","o":"design","value":true,"source":"D1","confirmed":true},
+    "F3":{"s":"narae","p":"enrolled","o":"springA","value":true,"source":"D2","confirmed":true},
+    "F4":{"s":"design","p":"offers","o":"reading","value":true,"source":"D3","confirmed":true},
+    "F5":{"s":"springA","p":"sectionOf","o":"reading","value":true,"source":"D3","confirmed":true},
+    "F6":{"s":"springA","p":"assignsAll","o":"journal","value":true,"source":"D4","confirmed":true}
+  },
+  "rules":{
+    "R1":{"left":"enrolled","right":"assignsAll","then":"assigned","source":"D5","confirmed":true},
+    "R2":{"left":"enrolled","right":"sectionOf","then":"studies","source":"D5","confirmed":true}
+  }
+}

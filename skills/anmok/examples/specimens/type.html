@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 조판 견본 · 같은 원문, 같은 폭</title>
+<style>
+@font-face{font-family:"Suit Project";src:url(../../assets/suit-portfolio.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#232d28;--muted:#48534a;--paper:#f8f6ef;--error:#a34721}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+h1{word-break:keep-all}main{max-width:76rem;margin:0 auto;padding:1.5rem 1rem}
+.note{color:var(--muted);max-width:44rem}
+.pair{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start;margin-top:1.5rem}
+.specimen{width:22.375rem;max-width:100%} /* 358px = 390px 화면의 본문 폭 */
+.specimen h2{font:600 .8rem/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 .75rem;letter-spacing:.02em}
+.a{font-family:"Suit Project",sans-serif}
+.b{font-family:"Nanum Myeongjo","AppleMyungjo",serif}
+.publisher{font-size:.9rem;color:var(--muted);margin:0}
+.list-title{font-size:1.05rem;font-weight:700;margin:.2rem 0 1rem}
+.work{font-size:2rem;line-height:1.25;font-weight:800;margin:0 0 .5rem;word-break:keep-all}
+.when{font-size:1.1rem;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.times{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-variant-numeric:tabular-nums;margin:.5rem 0}
+.long{font-size:1.25rem;line-height:1.4;font-weight:700;margin:1rem 0;word-break:keep-all}
+.result{font-size:1.35rem;font-weight:800;margin:1rem 0 .2rem}
+.error{font-size:.8rem;color:var(--error);margin:.2rem 0}
+.a .work,.a .long,.a .result{letter-spacing:-.02em}
+</style></head>
+<body><main>
+<h1 style="font-size:1.4rem">같은 원문 · 같은 폭(358px) · 서체 두 후보</h1>
+<p class="note">A는 프로젝트가 이미 번들한 SUIT(OFL, <code>assets/suit-portfolio.woff2</code>)다. B는 원본 행사 화면의 명조 의도를 이어받은 시스템 명조 스택(Nanum Myeongjo → AppleMyungjo → serif)이다. 글자는 모두 합성 행사 원문이다. 실제로 그려진 글꼴은 이 페이지만으로 단정하지 않고, 렌더링 기록(<code>platform-fonts</code>)을 함께 본다.</p>
+<div class="pair">
+<section class="specimen a" aria-labelledby="a-label" data-candidate="A">
+<h2 id="a-label">A · SUIT (프로젝트 번들)</h2>
+<p class="publisher" data-sample="publisher">물결서점</p>
+<p class="list-title" data-sample="list">12월 낭독회</p>
+<p class="work" data-sample="work">겨울 창가에서 읽는 짧은 소설</p>
+<p class="when" data-sample="when">12월 4일 (금) 19:30 · 10,000원</p>
+<div class="times" data-sample="times"><span>11:00</span><span>물결서점 1층 그림책 서가</span><span>16:00</span><span>물결서점 2층 창가 자리</span></div>
+<p class="long" data-sample="long">겨울 창가에서 읽는 아주 짧은 소설과 편지들 · 낭독과 필사 모임</p>
+<p class="result" data-sample="result">대기 4번</p>
+<p class="error" data-sample="error">이메일을 확인해 주세요</p>
+</section>
+<section class="specimen b" aria-labelledby="b-label" data-candidate="B">
+<h2 id="b-label">B · 시스템 명조 (Nanum Myeongjo 우선)</h2>
+<p class="publisher" data-sample="publisher">물결서점</p>
+<p class="list-title" data-sample="list">12월 낭독회</p>
+<p class="work" data-sample="work">겨울 창가에서 읽는 짧은 소설</p>
+<p class="when" data-sample="when">12월 4일 (금) 19:30 · 10,000원</p>
+<div class="times" data-sample="times"><span>11:00</span><span>물결서점 1층 그림책 서가</span><span>16:00</span><span>물결서점 2층 창가 자리</span></div>
+<p class="long" data-sample="long">겨울 창가에서 읽는 아주 짧은 소설과 편지들 · 낭독과 필사 모임</p>
+<p class="result" data-sample="result">대기 4번</p>
+<p class="error" data-sample="error">이메일을 확인해 주세요</p>
+</section>
+</div>
+</main></body></html>

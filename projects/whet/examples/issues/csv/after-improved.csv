@@ -1,0 +1,5 @@
+case_id,allowed,forbidden,none_reason,before,after
+T1,issue-label,,,issue-route,issue-label
+T2,issue-route,,,issue-label,issue-route
+T3,issue-label|issue-route,,,issue-label,issue-route
+T4,issue-label,,,issue-label,issue-label

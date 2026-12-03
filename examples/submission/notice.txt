@@ -1,0 +1,6 @@
+대상 팀은 Pine입니다.
+발표 PDF 1개를 파일명 presentation.pdf로 제출하세요.
+명단 CSV 1개를 파일명 members.csv로 제출하세요.
+보충 설명 Markdown은 선택이며 기본적으로 제외합니다.
+결과 링크 https://results.example.invalid/pine 제출.
+꾸러미: ZIP archive.zip; 내부경로: final/

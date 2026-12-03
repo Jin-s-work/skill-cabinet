@@ -1,0 +1,4 @@
+[
+ {"source":"mock","skill_id":"doc-summary","version":"v1","calls":2,"successes":1,"p50":10,"p95":30,"tokens_in":300,"tokens_out":60},
+ {"source":"ops","skill_id":"doc-summary","version":"v1","calls":2,"successes":2,"p50":50,"p95":70,"tokens_in":120,"tokens_out":60}
+]

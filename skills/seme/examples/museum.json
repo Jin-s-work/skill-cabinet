@@ -1,0 +1,22 @@
+{
+ "version":1,
+ "types":{"Exhibit":null,"Container":"Exhibit","Miniature":"Exhibit","Event":null,"Place":null},
+ "entities":{
+   "vessel":{"type":"Container","labels":["탱크","전시 수조"]},
+   "mini":{"type":"Miniature","labels":["탱크","전차 모형"]},
+   "move":{"type":"Event","labels":["전시물 이동"]},
+   "gallery":{"type":"Place","labels":["물 전시실"]}
+ },
+ "predicates":{"participantIn":["Exhibit","Event"],"endsAt":["Event","Place"],"movedTo":["Exhibit","Place"]},
+ "sources":{
+   "S0":{"locator":"가상 메모 1행","quote":"탱크가 움직인다.","mentions":[],"confirmed":true},
+   "S1":{"locator":"가상 전시 기록 2행","quote":"여기서 탱크는 전시 수조다. 수조를 물 전시실로 옮겼다.","mentions":["vessel"],"confirmed":true},
+   "S2":{"locator":"가상 소품 목록 3행","quote":"이 목록에서 탱크는 전차 모형을 뜻한다.","mentions":["mini"],"confirmed":true},
+   "S3":{"locator":"가상 기록자 확인 1행","quote":"이동에 참여한 전시물의 도착지는 그 이동 사건의 도착지다.","confirmed":true}
+ },
+ "facts":{
+   "M1":{"s":"vessel","p":"participantIn","o":"move","value":true,"source":"S1","confirmed":true},
+   "M2":{"s":"move","p":"endsAt","o":"gallery","value":true,"source":"S1","confirmed":true}
+ },
+ "rules":{"R1":{"left":"participantIn","right":"endsAt","then":"movedTo","source":"S3","confirmed":true}}
+}
