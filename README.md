@@ -4,7 +4,7 @@
 
 **Royce의 에이전트 스킬 작업실** · 대표 프로젝트 **Whet**과 다섯 가지 스킬을 한 저장소에서 읽고, 써 보고, 검증할 수 있습니다.
 
-[설치 없이 작업실 체험](https://royces.space/play/skills/) · [Whet부터 보기](projects/whet/) · [스킬 고르기](#스킬-고르기) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
+[설치 없이 작업실 체험](https://royces.space/play/skills/) · [Whet부터 보기](projects/whet/) · [스킬 고르기](#함께-써-보는-다섯-가지-스킬) · [검증 실행](#검증-실행) · [소스와 예제](#소스와-예제)
 
 ![로컬 작업실의 실제 화면. Whet에서 같은 요청의 두 선택을 비교하고 아래 목록에서 다섯 스킬을 실행할 수 있다.](docs/cabinet.png)
 
@@ -46,15 +46,17 @@ python3 -B gallery/server.py --port 8765
 
 기본 데모는 12건에서 두 건을 고치고 한 건을 새로 틀립니다. 이때 종료코드 1은 판정 결과입니다. 설정 불일치·예산 초과·불완전 기록은 별도 종료코드를 사용합니다. [Whet 명령 안내](projects/whet/README.md) · [판정 코드](projects/whet/whet/evaluation.py)
 
-## 스킬 고르기
+## 함께 써 보는 다섯 가지 스킬
 
-| 이런 순간에 | 스킬 | 직접 확인할 결과 |
+스킬 이름을 누르면 내 프로젝트에서 에이전트에게 맡길 수 있는 일을 읽을 수 있습니다. 오른쪽 링크에서는 설치 없이 공개 예제를 직접 실행할 수 있습니다.
+
+| 스킬 | 이럴 때 씁니다 | 작업실에서 해보기 |
 | --- | --- | --- |
-| AI가 만든 기능을 인계받고 내 판단을 시험할 때 | [HunchRun](skills/hunchrun/SKILL.md) | 03번을 예측하고 근거를 적습니다. 다시 제출하거나 세션을 열어도 첫 답이 남습니다. |
-| 일정 탐색과 좌석 신청 화면에서 어디를 눌러야 할지 불명확할 때 | [안목 · Anmok](skills/anmok/SKILL.md) | 날짜 탐색과 대기 신청 예시를 직접 조작하고, 시각 수정이 버튼·상태·탐색 구조를 보존했는지 대조합니다. |
-| 자기소개서를 다듬다가 팀원의 성과를 내 것으로 썼을 때 | [Dint](skills/dint/SKILL.md) | 경험 메모와 수정문을 대조해 역할 변경과 지어낸 성과를 찾습니다. 근거가 모호한 편집은 사람이 검토합니다. |
-| 동아리 운영 메모만 보고 누가 어떤 일을 맡는지 설명해야 할 때 | [Seme](skills/seme/SKILL.md) | 사람·과업·규칙을 관계 모델로 표현하고, 질문의 답에 쓰인 사실·규칙·원문 인용을 확인합니다. |
-| 제출 공지를 보고 필수 자료와 선택 자료를 구분할 때 | [제출 꾸러미](skills/submission-bundle/SKILL.md) | 안내문에서 파일명과 원문 줄 번호를 뽑습니다. CLI는 후보를 점검하고 필수 자료가 없으면 생성을 보류합니다. |
+| [HunchRun](skills/hunchrun/SKILL.md) | AI가 만든 기능을 넘겨받을 때, 실행 결과를 먼저 예측하고 실제 판정과 대조합니다. 무엇이 결과를 바꿨는지 내 말로 설명하는 연습을 합니다. | [Whet 사례 예측하기](https://royces.space/play/skills/practice/index.html#skill/hunchrun) |
+| [안목 · Anmok](skills/anmok/SKILL.md) | 만드는 서비스의 콘텐츠와 사용 흐름에 맞춰 여러 디자인 시스템의 강점을 골라 씁니다. 한글 글꼴과 여백, 버튼 배치까지 실제 화면으로 옮깁니다. | [서점 화면 써 보기](https://royces.space/play/skills/anmok-reading.html) |
+| [Dint](skills/dint/SKILL.md) | 내가 쓴 초안이나 경험 메모에서 딱딱한 표현과 번역투를 덜어냅니다. 내가 한 일과 평소 말투를 살려 자기소개서나 메일을 자연스럽게 다듬습니다. | [원문과 수정문 대조](https://royces.space/play/skills/lab.html?skill=dint) |
+| [Seme](skills/seme/SKILL.md) | 팀에서 쓰는 용어와 업무 규칙을 서로 연결해 지식 모델로 만듭니다. 질문하면 어떤 관계와 원문을 근거로 답했는지 따라갈 수 있습니다. | [운영 기록에 질문하기](https://royces.space/play/skills/lab.html?skill=seme) |
+| [제출 꾸러미](skills/submission-bundle/SKILL.md) | 제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다. | [제출 안내 분석하기](https://royces.space/play/skills/lab.html?skill=submission) |
 
 각 링크의 `SKILL.md`에는 에이전트가 이 스킬을 언제 호출하고 무엇을 돌려줘야 하는지 적혀 있습니다. 스킬의 `scripts`, `tools`, `references`는 같은 디렉터리에 둡니다. HunchRun CLI에는 함께 제공한 Whet의 위치를 `--whet-root`로 전달합니다.
 
