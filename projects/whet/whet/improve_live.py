@@ -146,6 +146,8 @@ class OpenAIProvider:
     def body(self, role, payload, limit):
         if role not in ('select', 'generate') or self.model != MODEL:
             raise BudgetError('unsupported live role/model')
+        from .improve_payload import provider_payload
+        payload = provider_payload(role, payload)
         body = dict(model=self.model, messages=[dict(role='user', content=encoded(payload))],
                     max_completion_tokens=limit, temperature=0, n=1,
                     store=False, stream=False, service_tier='default')

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "relations": [
+    {
+      "kind": "invariance",
+      "left": "docs-0",
+      "right": "docs-1"
+    },
+    {
+      "kind": "direction",
+      "left": "docs-1",
+      "right": "docs-2"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "stock-example",
+      "workspace": "inputs/stock",
+      "records": "inputs/records/index.json"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "original_sources": [
+    {
+      "id": "public-engine-v4",
+      "status": "verified",
+      "manifest": "docs/whet/engine-manifest.json",
+      "manifest_sha256": "439563cc5f25497f5534d5ff37bd4227792fcb03c3746b37435035b51c5222f7",
+      "manifest_mode": "0o644",
+      "checked_files": 55,
+      "files": [
+        {
+          "path": "projects/whet/whet-skills",
+          "sha256": "7106a6880cda8db4e4da2bc16fe275eebd7822064efd293c8822fd9090bd637c",
+          "mode": "0o755"
+        },
+        {
+          "path": "projects/whet/whet/__init__.py",
+          "sha256": "9ebd34163a7d4ff5975ded04665c9f8552443814b18bb2a67ec5b01367f2f319",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/__main__.py",
+          "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/behavior.py",
+          "sha256": "23f44d497a769b00bfffe8987f9b491864d206130abc85390368265899ae34cb",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/catalog.py",
+          "sha256": "bf3cf8b04fec86ddd425752ebfc8be9296246425d25a3b25a7e08c808e073f8a",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/checkout_evaluation.py",
+          "sha256": "176ae2d0496127475a64e4891ac2a044542211a45b45342f401f52c650a47811",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/cli.py",
+          "sha256": "cb816b854ef5b3532dcd2dfbb5e1a66c5c7cd42fbea6087e49ad586288311786",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/coverage.py",
+          "sha256": "74fc13a9054e2c86b10f703298ae39836f2605b02900511064b3cf253f90c559",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/dashboard.py",
+          "sha256": "2ba8f5a2cca09f5acc9c86310b0f3dc3cc13fb881c9d2dfb541b58a6ffda7c41",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/dashboard_checkout.py",
+          "sha256": "cea38ed88c25be1655c874e49900cce1d1613a1b932572005b1b3a6cf89042a1",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/dashboard_ledger.py",
+          "sha256": "94a03f3dd6009263903a700dbe24dc6d65bb15b000cadf81d36c9124365ac95b",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/dashboard_refs.py",
+          "sha256": "f0fb0b94af83cdc4e4d902ed04a18d5db57750a2676de61bd4212f894ca17b91",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/decision.py",
+          "sha256": "210edd99b5d611b5aba7fbf1112039485403cb0c18e46310bfecce979bce2588",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/description.py",
+          "sha256": "72eeae68189c2f612f123fc9de52a4781f282e45fb51629e0bcd8a126f7eb5cd",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/eval_formal.py",
+          "sha256": "26872c063b0049f4f81bfa7f5cc51036540e8d9473031f418df13217973f1891",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/eval_simulation.py",
+          "sha256": "12209d45376469c07ebd495406f35bc120c99eaad718d5c18fe109bd794c56b6",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/eval_stage2.py",
+          "sha256": "414ada9b3f231134e6092476624792c48a48348931240343bef92897734ab6b5",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/evaluation.py",
+          "sha256": "07920e2403b2151379445df4d605a78d3c2aa02f7ff3cf490aca412b773ba04b",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/evidence_contract.py",
+          "sha256": "2de7482d8a45060b43a87c2cb3b3b6cf5dfe9ebf47b1af858856c18de707d2bc",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/execution.py",
+          "sha256": "abf63a69ec7e05683d8af237d217c7b6c4707fbcb942dcd0832f3368a8750b68",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/experiment_store.py",
+          "sha256": "15b560363aad90d71d8494ab58ae3ec9c93c32668b12233176176bafc1c097ef",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/file_identity.py",
+          "sha256": "6a73d31ea93357385fa4d26570e8d8d70b16363d3d707459dda7d976e61cf187",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/fixtures.py",
+          "sha256": "e0f22231d8bd526ddc4a7688dc98d4f115dca20430471618d2ddd16e2a017e34",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/frozen_intake.py",
+          "sha256": "3c625218e029142c836850f6b113cddc006c3268ebd4507c7c77f6ffd78b241a",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/host_events.py",
+          "sha256": "12703c790570020fdc62eed23c59921df262cc1e905ee09706629f243559b65d",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve.py",
+          "sha256": "48f5e78154ffc9144724390fcf69cb5e2ff3d02fb7a10dbfe8ff647d12ec297c",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_contracts.py",
+          "sha256": "1056db6bdce9f8d57183e60fa46c9bb8b183279e28c1eaee35cb292e61cb8c24",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_eval.py",
+          "sha256": "f61759054fe78cb0b673052a999485ca46e780608c19302fc117d8aa29f70fbe",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_experiment.py",
+          "sha256": "339cc3c3f825ae12a551f9e3c6b63b660bd6271aa71f26a7eb363bb012185128",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_live.py",
+          "sha256": "b5f9c0db14102ea7b054c3ba80c522a4269f7b2fe8a388699a21459ab2785bea",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_payload.py",
+          "sha256": "e090049570957435162f9def217a226dbcc20497051f6e36eecf04a299447609",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/improve_safety.py",
+          "sha256": "126789204ece4d7915e054ff1ff9353276263b8e8f5d8b52e1cc7b23e1f2f393",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/integration.py",
+          "sha256": "7662859376b89ac599f6d5fb8563251f37eb58a68d20e1821878efbe5c6866fc",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/live_consent.py",
+          "sha256": "7006b934cf87289228249dd08030588d97e1eaae78e4c71cea6ccb2f69a7badf",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/maintenance.py",
+          "sha256": "ce0a65dcc6c7c7df9643ac57c17439486acf09249fa854b24d32967dd686b87d",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/phase4.py",
+          "sha256": "5228e74aaa5fb0b04758fcf40e2764880f35288776f816e4e16d687fc5696ed9",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/pilot_check.py",
+          "sha256": "ffcaefb388792d7c691bdc309080bad894244fa8149efdcc7f5f1148f61c605e",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/pilot_status.py",
+          "sha256": "eea8c8d6c9328b0fa079b1114996d7338d41000d4237f06ad33c53dcef476b4d",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/project.py",
+          "sha256": "8782134ffbe41582f32460d8c91e55d19fbe7366c34699b3a2ec242357621f4f",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/project_repeat.py",
+          "sha256": "dd068875757b6281f637f1db4d3d9455275d4c1db51eec479be5ae3919830410",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/public_projection.py",
+          "sha256": "c4e00c04e45621ea76deb443af157d3e288d58ff5210f5207003b44fcf14abe6",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/publish.py",
+          "sha256": "a324158515d3d3f67962be5a28eb79a14be6da1a0bb39d79add87c83bd1f57ad",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/recorded.py",
+          "sha256": "9cd1fcff1255fe296a2f488cf22de0da6b65077a28a61b9e75796da0fd88d116",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/report_snapshots.py",
+          "sha256": "14e34337a596b8ccdff10e4859f85061f22db8364023eadacbc1f3aac7c762b0",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/request_content.py",
+          "sha256": "6faebbdc0ddb11d94b4027496f2cc639a4509bd819a3d6ea0cc7c840d7bb0153",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/request_versions.py",
+          "sha256": "a8804e256a598aab61900f38418dec2e62bdb202a5242858cff913818a884e4d",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/review.py",
+          "sha256": "ea532329fb53aaae14bf5d9d821dd2c14ed9bf8a69fef8e557e00ebb01f5bd42",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/runtime_layout.py",
+          "sha256": "8f0d7743be4e9d45b292c262d61f8e918761c824bf66540d03822db8d5092966",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/sandbox.py",
+          "sha256": "8b857cc55ba4255c474ae4cb8d4d2b1b4e151fddca86a351261f73c60a730b60",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/share_card.py",
+          "sha256": "5aaee2f6361291bd5352f892a3c40762e2271f2865d5fd5016f45c2010ce20a5",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/share_card_html.py",
+          "sha256": "8b53e86aee2f8052dbd30ceab1ca304a93930adf6edb3ef7f59d238030a4b285",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/skill_diagnostics.py",
+          "sha256": "eb1f278aabf73ea7fc06ef33de92d3ba9f31d76e8e1639b46d2ec254d43af527",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/step5.py",
+          "sha256": "b93421c911e3fb48b9424b0e206939f42b2a968a7d95057e23fe8eb1ebdeaa68",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/telemetry.py",
+          "sha256": "836772862cbf39c4718aa7d737e2c9e21f4a388dcadeda2bc03aba517582f831",
+          "mode": "0o644"
+        },
+        {
+          "path": "projects/whet/whet/workshop_result.py",
+          "sha256": "52707ee7138b93a01c1ab4a2580f68302e3a2a751d8e3b8452d6770719d5798b",
+          "mode": "0o644"
+        }
+      ]
+    }
+  ]
+}

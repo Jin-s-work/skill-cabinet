@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "id": "public-engine-v4",
+      "manifest": "docs/whet/engine-manifest.json",
+      "sha256": "439563cc5f25497f5534d5ff37bd4227792fcb03c3746b37435035b51c5222f7",
+      "mode": "0o644",
+      "mode_scope": "original-frozen-intake-full-posix",
+      "execution_git_mode": "100644"
+    }
+  ],
+  "intake": {
+    "path": "SOURCE-INTAKE.json",
+    "sha256": "b33a009223bf2f7a41687bc03835a6dc5a721f55c829232dc397c488ff2326f3"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "whet.dashboard.v3",
+  "source": "fixed-mock / recorded experiment; decision reader performs no model execution",
+  "target": "booking-confirm",
+  "decision": {
+    "verdict": "WAITING",
+    "reasons": [
+      "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음"
+    ],
+    "next_action": "해당 개발 사례의 관련 오류를 확보하세요. 후보나 검증 결과를 만들어 채우지 마세요.",
+    "exit": 1,
+    "publication_authorized": false,
+    "policy": "description strict; removal allow-tie policy is separate"
+  },
+  "metrics": {
+    "target_missing_before": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "대상 필수 누락 · 전"
+    },
+    "target_missing_after": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "대상 필수 누락 · 후"
+    },
+    "target_overselection_before": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "대상 과선택 · 전"
+    },
+    "target_overselection_after": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "대상 과선택 · 후"
+    },
+    "neighbor_new_wrong": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "이웃 새 오답"
+    },
+    "neighbor_forbidden": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "이웃 금지 선택 · 후"
+    },
+    "total_before": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "전체 정답 · 전"
+    },
+    "total_after": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "관련 개발 선택 오류 0 · 후보/독립 검증을 실행하지 않음",
+      "cases": [],
+      "population": [],
+      "label": "전체 정답 · 후"
+    },
+    "cases": {
+      "numerator": 0,
+      "denominator": 0,
+      "state": "empty",
+      "reason": "고유 alias 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [],
+      "population": [],
+      "display": "count",
+      "unit": "alias",
+      "label": "고유 비교 사례"
+    },
+    "families": {
+      "numerator": 0,
+      "denominator": 0,
+      "state": "empty",
+      "reason": "고유 family 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [],
+      "population": [],
+      "display": "count",
+      "unit": "family",
+      "label": "고유 family"
+    },
+    "rounds": {
+      "numerator": 0,
+      "denominator": 0,
+      "state": "empty",
+      "reason": "고유 round 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [],
+      "population": [],
+      "display": "count",
+      "unit": "round",
+      "label": "회차"
+    },
+    "pairs": {
+      "numerator": 0,
+      "denominator": 0,
+      "state": "empty",
+      "reason": "원장에 보존된 사례·회차 쌍 · 설정 불일치 시 품질 채점 불가",
+      "cases": [],
+      "population": [],
+      "display": "count",
+      "label": "비교 사례·회차 쌍"
+    },
+    "aa": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "이 파일럿에 결합된 A/A 원행 없음. 실모델 변동성과 효과는 판단하지 않음. 기존 formal eval A/A 경로는 별도 계약.",
+      "cases": [],
+      "population": [],
+      "label": "A/A"
+    },
+    "cost": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "고정 응답 검증 · 공급자 관측 사용량/검증 비용 미산정. 생성 추정 비용과 구분.",
+      "cases": [],
+      "population": [],
+      "label": "검증 비용"
+    }
+  },
+  "cases": [],
+  "candidate": null,
+  "configuration": {
+    "provider": "fixed-mock",
+    "model": "decision-fixed",
+    "version": "v1",
+    "settings_sha256": "e4ff491169b8a9ea78518a7972422b5a24d5e3790e0d9a9e5cbfb384d9b621e0",
+    "sides": {}
+  },
+  "fingerprints": {
+    "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
+    "experiment": "4442a3963e3bf952b44a5078d4ba7258df0aace19e960d49142d6ff3a9483e41",
+    "authority": "978e2ef4f991fb3094c99682b762002792f74d0e6f09ee11d6bbcb72bac5d8e7"
+  }
+}

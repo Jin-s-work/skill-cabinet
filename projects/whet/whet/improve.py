@@ -67,7 +67,7 @@ def plan(dev,skills,frozen,c,target):
  if any(sensitive(v) for v in cat.values()) or any(sensitive(r['request']) for r in dev): raise ValueError('sensitive input outside synthetic scope')
  for r in dev:
   if not set(r['allowed']+r['forbidden'])<=set(cat)|{'NONE'}: raise ValueError('unknown label')
- return dict(schema=2,live_identity=live_identity,scope='synthetic-pilot',source='fixed-mock' if c['provider']=='fixed-mock' else 'live',config=c,dev_hash=digest(dev),freeze_hash=digest(f),catalog=cat,skill_files={str(q.relative_to(skills)):dict(sha256=hashlib.sha256(q.read_bytes()).hexdigest(),mode=q.stat().st_mode&0o7777) for q in Path(skills).rglob('SKILL.md')},target=target,prompts={'select':'v3-one-id','generate':'v3-json-schema'},candidate_editor='byte-span-v1',independent_live_consent='tty-fingerprint-nonce-v1',max_calls_before_retry=37,max_calls_with_retry=74,proposal_calls=13,proposal_max_calls_with_retry=26,max_retries=1,proposal_reservation_with_retry_usd=2*(12*cost(c,'select')+cost(c,'generate')),pilot_reservation_with_retry_usd=2*(36*cost(c,'select')+cost(c,'generate')),proposal_reservation_usd=12*cost(c,'select')+cost(c,'generate'),pilot_reservation_usd=36*cost(c,'select')+cost(c,'generate'),transmission='select: request, active IDs/descriptions, NONE rule; generate: related development failures and catalog only')
+ return dict(schema=2,live_identity=live_identity,scope='synthetic-pilot',source='fixed-mock' if c['provider']=='fixed-mock' else 'live',config=c,dev_hash=digest(dev),freeze_hash=digest(f),catalog=cat,skill_files={str(q.relative_to(skills)):dict(sha256=hashlib.sha256(q.read_bytes()).hexdigest(),mode=q.stat().st_mode&0o7777) for q in Path(skills).rglob('SKILL.md')},target=target,prompts={'select':'v3-one-id','generate':'v4-related-development-projection'},candidate_editor='byte-span-v1',independent_live_consent='tty-fingerprint-nonce-v1',max_calls_before_retry=37,max_calls_with_retry=74,proposal_calls=13,proposal_max_calls_with_retry=26,max_retries=1,proposal_reservation_with_retry_usd=2*(12*cost(c,'select')+cost(c,'generate')),pilot_reservation_with_retry_usd=2*(36*cost(c,'select')+cost(c,'generate')),proposal_reservation_usd=12*cost(c,'select')+cost(c,'generate'),pilot_reservation_usd=36*cost(c,'select')+cost(c,'generate'),transmission='select: request, active IDs/descriptions, NONE rule; generate: related development failures and catalog only')
 
 def validate_proposal(a,target,failures,old_description,dev):
  if not isinstance(a,dict) or set(a)!= {'target_skill','failure_case_ids','hypothesis','proposed_description'} or a['target_skill']!=target: raise ResponseError('invalid proposal contract')
@@ -84,7 +84,7 @@ class FixedMock:
   if role=='select':
    answer='alpha' if self.mode=='correct' else ('UNKNOWN' if self.mode=='unknown' else ('{}' if self.mode=='malformed' else 'beta'))
   else:
-   answer=dict(target_skill='unknown' if self.mode=='badtarget' else payload['target_skill'],failure_case_ids=['unknown'] if self.mode=='badcase' else [r['case_id'] for r in payload['failures']],hypothesis='원인 가설: 정리라는 표현이 요약과 추출의 경계를 흐린다.',proposed_description=payload['catalog'][payload['target_skill']] if self.mode=='same' else '담당자와 기한을 포함한 실행 항목 추출 요청에 사용한다. 핵심 내용 요약만 요청하면 사용하지 않는다.')
+   answer=dict(target_skill='unknown' if self.mode=='badtarget' else payload['target_skill'],failure_case_ids=['unknown'] if self.mode=='badcase' else [r['case_id'] for r in payload['failures']],hypothesis='가설: 대상의 포함·제외 조건을 명시하면 관측된 누락 또는 가로챔이 줄어들 수 있다.',proposed_description=payload['catalog'][payload['target_skill']] if self.mode=='same' else payload['catalog'][payload['target_skill']]+' 명시적으로 이 기능을 요청할 때 사용하며 다른 기능만 요청하면 사용하지 않는다.')
   return dict(answer=answer,input_tokens=len(encoded(payload).encode()),output_tokens=len(encoded(answer).encode()),request_id='MOCK-'+call_id)
 
 class OpenAIProvider:
@@ -151,6 +151,8 @@ def _propose(dev,skills,frozen,c,target,approval,out,provider,live_approval=None
  session_ready=False
  def call(role,payload,key):
   nonlocal session_ready
+  from .improve_payload import provider_payload
+  payload=provider_payload(role,payload)
   for attempt in range(2):
    cid=digest([fp,key,attempt]); old=next((r for r in ledger['calls'] if r['id']==cid),None)
    if old:
@@ -171,7 +173,9 @@ def _propose(dev,skills,frozen,c,target,approval,out,provider,live_approval=None
    row=dict(id=cid,role=role,status='uncertain',reserved_usd=reservation)
    ledger['calls'].append(row); write(ledger_path,ledger)
    from .improve_live import RetryableProviderError, PreflightRejected
-   try: response=provider.send(role,payload,maximum['output'],cid)
+   try:
+    from .improve_payload import provider_payload
+    response=provider.send(role,provider_payload(role,payload),maximum['output'],cid)
    except PreflightRejected:
     ledger['calls'].remove(row)
     if not ledger['calls'] and not had_ledger: ledger_path.unlink(missing_ok=True)
@@ -223,6 +227,12 @@ def _propose(dev,skills,frozen,c,target,approval,out,provider,live_approval=None
  write(out/'result.json',result); return result
 
 def cli(argv):
+ if argv and argv[0]=='decision':
+  from .decision import cli as decision_cli
+  return decision_cli(argv[1:])
+ if argv and argv[0]=='experiment':
+  from .improve_experiment import cli as experiment_cli
+  return experiment_cli(argv[1:])
  p=argparse.ArgumentParser(prog='whet-skills improve', epilog='Commands: freeze / plan / propose / preview / approve / publish. Use improve COMMAND --help for arguments. eval measures paired before/after selections (pilot or formal); eval --help. Preview approval binds the exact SSH fingerprint.'); p.add_argument('action',choices=['freeze','plan','propose']); p.add_argument('--dev',type=Path,required=True); p.add_argument('--freeze',type=Path,required=True); p.add_argument('--validation',type=Path); p.add_argument('--skills',type=Path); p.add_argument('--config',type=Path); p.add_argument('--target'); p.add_argument('--approval',type=Path); p.add_argument('--out',type=Path); p.add_argument('--mock-mode',default='wrong'); p.add_argument('--live-approval',type=Path); a=p.parse_args(argv)
  try:
   required=['dev','freeze','validation'] if a.action=='freeze' else ['dev','freeze','skills','config','target']+(['approval','out'] if a.action=='propose' else [])

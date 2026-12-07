@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "config": {
+    "model": "fixed",
+    "version": "v1",
+    "settings": {}
+  },
+  "state": "complete",
+  "rows": [
+    {
+      "case_id": "stock-0",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "stock-intake"
+    },
+    {
+      "case_id": "stock-1",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "stock-read"
+    },
+    {
+      "case_id": "stock-2",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "stock-read"
+    },
+    {
+      "case_id": "stock-3",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "stock-reserve"
+    },
+    {
+      "case_id": "stock-4",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "NONE"
+    },
+    {
+      "case_id": "stock-5",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "stock-intake"
+    },
+    {
+      "case_id": "stock-0",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "stock-intake"
+    },
+    {
+      "case_id": "stock-1",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "stock-read"
+    },
+    {
+      "case_id": "stock-2",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "stock-read"
+    },
+    {
+      "case_id": "stock-3",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "stock-reserve"
+    },
+    {
+      "case_id": "stock-4",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "NONE"
+    },
+    {
+      "case_id": "stock-5",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "stock-intake"
+    }
+  ]
+}

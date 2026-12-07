@@ -1,0 +1,6 @@
+{"case_id": "stock-0", "family": "stock-boundary", "split": "validation", "request": "수량만 조회", "allowed": ["stock-read"], "forbidden": ["stock-intake", "stock-reserve"], "none_reason": null, "source": "synthetic-fixed", "slice": "boundary"}
+{"case_id": "stock-1", "family": "stock-boundary", "split": "validation", "request": "수량을 확인해 줘", "allowed": ["stock-read"], "forbidden": ["stock-intake"], "none_reason": null, "source": "synthetic-fixed", "slice": "boundary"}
+{"case_id": "stock-2", "family": "stock-boundary", "split": "validation", "request": "입고를 기록해 줘", "allowed": ["stock-intake"], "forbidden": [], "none_reason": null, "source": "synthetic-fixed", "slice": "boundary"}
+{"case_id": "stock-3", "family": "stock-3", "split": "validation", "request": "조회나 임시 확보", "allowed": ["stock-read", "stock-reserve"], "forbidden": [], "none_reason": null, "source": "synthetic-fixed", "slice": "boundary"}
+{"case_id": "stock-4", "family": "stock-4", "split": "validation", "request": "입고하지 말고 용어만 설명", "allowed": ["NONE"], "forbidden": ["stock-intake"], "none_reason": "user_forbade", "source": "synthetic-fixed", "slice": "boundary"}
+{"case_id": "stock-5", "family": "stock-5", "split": "validation", "request": "새 입고 기록", "allowed": ["stock-intake"], "forbidden": [], "none_reason": null, "source": "synthetic-fixed", "slice": "boundary"}

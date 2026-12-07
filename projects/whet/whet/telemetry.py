@@ -33,11 +33,12 @@ def safe_path(value, kind=None):
         if not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode)) or (path.is_file() and info.st_nlink != 1):
             raise ValueError('invalid local path')
     kind = kind or {'.db':'db','.html':'html'}.get(path.suffix)
-    if kind not in {'db','html','review','review_dir'}: raise ValueError('invalid local path')
+    if kind not in {'db','html','review','review_dir','receipt'}: raise ValueError('invalid local path')
     temporary=path.is_relative_to(ROOT/'.tmp') and path != ROOT/'.tmp'
     base=ROOT/'artifacts/output'
-    allowed=temporary or (kind=='db' and path.parent==base/'db') or (kind=='html' and path.parent==base/'html') or (kind in {'review','review_dir'} and path.is_relative_to(base/'review') and path!=base/'review')
+    allowed=temporary or (kind=='db' and path.parent==base/'db') or (kind=='html' and path.parent==base/'html') or (kind=='receipt' and path.parent==base/'receipts') or (kind in {'review','review_dir'} and path.is_relative_to(base/'review') and path!=base/'review')
     if not allowed: raise ValueError('invalid local path')
+    if kind=='receipt' and path.suffix!='.json': raise ValueError('invalid local path')
     if kind=='db' and path.suffix!='.db': raise ValueError('invalid local path')
     if kind=='html' and path.suffix!='.html': raise ValueError('invalid local path')
     if kind=='review' and path.name not in REVIEW_FILES: raise ValueError('invalid local path')
@@ -58,7 +59,7 @@ def write_output(path,content,kind):
 
 def load_prices(path=PRICE_FILE):
     data=json.loads(Path(path).read_text(encoding='utf-8'))
-    if data['version']!='synthetic-usd-2026-11-v1' or data['currency']!='USD' or data['per_tokens']!=1000000 or set(data['models'])!=MODELS:
+    if not re.fullmatch(r'synthetic-usd-[0-9]{4}-(?:0[1-9]|1[0-2])-v[1-9][0-9]*',data['version']) or data['currency']!='USD' or data['per_tokens']!=1000000 or set(data['models'])!=MODELS:
         raise ValueError('invalid prices')
     for rate in data['models'].values():
         if rate is not None:
@@ -106,13 +107,25 @@ def check_project_binding(db, expected):
         bindings = db.execute('SELECT binding FROM project_binding').fetchall()
     except sqlite3.Error:
         raise ValueError('unbound legacy database; project adoption forbidden') from None
+    if len(bindings)==1:
+        value=json.loads(bindings[0][0])
+        if set(value)=={'project_id','catalog'}:
+            from .project import digest
+            normalized=json.dumps(dict(schema_version=2,project_id_hash=digest(value['project_id']),catalog_hash=digest(value['catalog'])),sort_keys=True)
+            bindings=[(normalized,)]
     if bindings != [(expected,)]:
         raise ValueError('database project/catalog mismatch')
     return True
 
 
+def execution_writable(db):
+    tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if 'execution_events' in tables and db.execute("SELECT 1 FROM execution_events WHERE json_extract(payload,'$.record_origin') IS NULL LIMIT 1").fetchone():return False
+    if 'store_schema' in tables:return db.execute('SELECT version FROM store_schema').fetchall()==[(1,)]
+    return bool(tables.intersection({'execution_registry','execution_bootstrap'}))
+
 class Store:
-    def __init__(self,path, *, readonly=False, project=None):
+    def __init__(self,path, *, readonly=False, project=None, execution=False):
         self.project = project is not None
         self.skills=SKILLS
         binding = None
@@ -125,25 +138,27 @@ class Store:
             path=Path(path).resolve()
             if path != root/'events.db' or Path(project).is_symlink(): raise ValueError('project DB path')
             if path.is_symlink(): raise ValueError('project DB link')
-            binding = json.dumps(dict(project_id=cfg['project_id'], catalog=cfg['catalog']), sort_keys=True)
+            from .project import digest
+            self.project_id=cfg['project_id']
+            binding = json.dumps(dict(schema_version=2,project_id_hash=digest(cfg['project_id']),catalog_hash=digest(cfg['catalog'])),sort_keys=True)
         if path.exists() and (not path.is_file() or path.stat().st_nlink!=1): raise ValueError('invalid database file')
         for suffix in ('-journal','-wal','-shm'):
             sidecar=Path(str(path)+suffix)
-            # SQLite can unlink the journal on commit. Inspect one directory entry once.
+            # SQLite can unlink sidecars on commit; validate a surviving entry.
             try:
                 info = sidecar.lstat()
             except FileNotFoundError:
                 continue
+            if stat.S_ISREG(info.st_mode) and info.st_nlink == 0:
+                # SQLite may unlink its journal during lstat: the syscall can
+                # return the removed inode. Recheck the directory entry, never
+                # waive validation of a surviving or replacement sidecar.
+                try:
+                    info=sidecar.lstat()
+                except FileNotFoundError:
+                    continue
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                 raise ValueError('invalid local path')
-        # Inspect existing project databases read-only before any schema/write operation.
-        if binding is not None and not readonly and path.exists():
-            try:
-                with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as existing:
-                    existing.execute('BEGIN')
-                    check_project_binding(existing, binding)
-            except sqlite3.Error:
-                raise ValueError('unbound legacy database; project adoption forbidden') from None
         self.prices=load_prices()
         if readonly:
             if not path.is_file(): raise ValueError('missing database')
@@ -156,14 +171,24 @@ class Store:
                 if binding is not None and not check_project_binding(self.db, binding):
                     raise ValueError('unbound legacy database; project adoption forbidden')
                 return
+            self.db.execute('BEGIN IMMEDIATE')
+            tables={r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            fresh=not tables
+            if not fresh and not execution_writable(self.db):raise ValueError('legacy database is read-only')
+            if binding is not None and 'project_binding' in tables:
+                record=self.db.execute('SELECT binding FROM project_binding').fetchone()
+                if record and 'schema_version' not in json.loads(record[0]):raise ValueError('legacy project binding is read-only')
             if binding is not None:
                 # Recheck after competing initializers finish. Publish both tables and
                 # their binding in one commit so no opener can see a partial schema.
-                self.db.execute('BEGIN IMMEDIATE')
+                if not self.db.in_transaction:self.db.execute('BEGIN IMMEDIATE')
                 if not check_project_binding(self.db, binding):
                     self.db.execute('CREATE TABLE project_binding (binding TEXT)')
                     self.db.execute('INSERT INTO project_binding VALUES (?)', (binding,))
             self.db.execute('CREATE TABLE IF NOT EXISTS events (event_id TEXT PRIMARY KEY, ts TEXT, source TEXT, skill_id TEXT, version TEXT, model TEXT, status TEXT, latency_ms INTEGER, tokens_in INTEGER, tokens_out INTEGER, error_code TEXT)')
+            if fresh:
+                self.db.execute('CREATE TABLE store_schema (version INTEGER NOT NULL)')
+                self.db.execute('INSERT INTO store_schema VALUES (1)')
             self.db.commit()
         except BaseException:
             self.db.close()  # Closing an uncommitted SQLite transaction rolls it back.
@@ -211,7 +236,16 @@ class Store:
         return result
 
 
-def report(store,start,end, *, rows=None, cost_rows=None):
+def report(store,start,end, *, rows=None, cost_rows=None, execution_snapshots=None):
+    if execution_snapshots is not None:
+        # Explicit execution path; never use legacy events or fill absent skills with zero.
+        body=[]
+        for snapshot in execution_snapshots:
+            m=snapshot.get('metrics') or snapshot.get('observed_metrics')
+            cells=[snapshot.get('start',start),snapshot.get('end',end),snapshot['state']]
+            cells += [m.get(k) if m else None for k in ('starts','completed','successes','failures','incomplete','p50','p95','latency_observations','tokens_in','tokens_out','cost_total_usd','cost_lower_usd')]
+            body.append('<tr>'+''.join('<td>'+html.escape('미산정/미관측' if v is None else str(v))+'</td>' for v in cells)+'</tr>')
+        return '<!doctype html><html lang="ko"><meta charset="utf-8"><title>실행 원장 보고서</title><h1>합성 실행 원장 · 선택 정확도 아님</h1><p>nearest-rank · 완료 원행 지연 · USD 합성 단가</p><table>'+''.join(body)+'</table></html>' 
     if rows is None:
         if not store.db.in_transaction: store.db.execute('BEGIN')
         rows=store.summary(start,end)

@@ -12,6 +12,10 @@ jobs:
         with:
           python-version: '3.14'
       - run: python3 -B scripts/verify.py --whet-tests
+      - name: Reproduce the four public Whet decisions
+        run: |
+          python3 -B scripts/whet_scenarios.py --decision --out runtime/ci-decisions
+          python3 -B scripts/whet_verify_decisions.py --root . --scenarios runtime/ci-decisions/scenarios.json --out runtime/ci-check.json
   workshop:
     runs-on: ubuntu-latest
     timeout-minutes: 10

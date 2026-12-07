@@ -1,0 +1,3257 @@
+{
+  "schema": "whet.dashboard.v3",
+  "source": "fixed-mock / recorded experiment; decision reader performs no model execution",
+  "target": "booking-confirm",
+  "decision": {
+    "verdict": "INVALID",
+    "reasons": [
+      "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음"
+    ],
+    "next_action": "동일 모델·버전·설정의 기록을 확보하세요. 기존 원행과 후보를 덮어쓰지 마세요.",
+    "exit": 2,
+    "publication_authorized": false,
+    "policy": "description strict; removal allow-tie policy is separate"
+  },
+  "metrics": {
+    "target_missing_before": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "대상 필수 누락 · 전"
+    },
+    "target_missing_after": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "대상 필수 누락 · 후"
+    },
+    "target_overselection_before": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "대상 과선택 · 전"
+    },
+    "target_overselection_after": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "대상 과선택 · 후"
+    },
+    "neighbor_new_wrong": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "이웃 새 오답"
+    },
+    "neighbor_forbidden": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "이웃 금지 선택 · 후"
+    },
+    "total_before": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "전체 정답 · 전"
+    },
+    "total_after": {
+      "numerator": null,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "전후 모델·버전·설정/원기록이 비교 조건을 충족하지 않음",
+      "cases": [],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "label": "전체 정답 · 후"
+    },
+    "cases": {
+      "numerator": 12,
+      "denominator": 12,
+      "state": "measured",
+      "reason": "고유 alias 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "display": "count",
+      "unit": "alias",
+      "label": "고유 비교 사례"
+    },
+    "families": {
+      "numerator": 12,
+      "denominator": 12,
+      "state": "measured",
+      "reason": "고유 family 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "display": "count",
+      "unit": "family",
+      "label": "고유 family"
+    },
+    "rounds": {
+      "numerator": 1,
+      "denominator": 1,
+      "state": "measured",
+      "reason": "고유 round 수 · 반복 회차를 독립 사례로 합산하지 않음",
+      "cases": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "display": "count",
+      "unit": "round",
+      "label": "회차"
+    },
+    "pairs": {
+      "numerator": 12,
+      "denominator": 12,
+      "state": "invalid",
+      "reason": "원장에 보존된 사례·회차 쌍 · 설정 불일치 시 품질 채점 불가",
+      "cases": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "population": [
+        {
+          "alias": "DEC-C1",
+          "family": "DEC-F1",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C2",
+          "family": "DEC-F2",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "availability-read",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C3",
+          "family": "DEC-F3",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C4",
+          "family": "DEC-F4",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C5",
+          "family": "DEC-F5",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C6",
+          "family": "DEC-F6",
+          "round": 1,
+          "allowed": [
+            "booking-confirm"
+          ],
+          "forbidden": [
+            "availability-read"
+          ],
+          "before": "booking-confirm",
+          "after": "booking-confirm",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C7",
+          "family": "DEC-F7",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C8",
+          "family": "DEC-F8",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "booking-confirm",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C9",
+          "family": "DEC-F9",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C10",
+          "family": "DEC-F10",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C11",
+          "family": "DEC-F11",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        },
+        {
+          "alias": "DEC-C12",
+          "family": "DEC-F12",
+          "round": 1,
+          "allowed": [
+            "availability-read"
+          ],
+          "forbidden": [
+            "booking-confirm"
+          ],
+          "before": "availability-read",
+          "after": "availability-read",
+          "category": "비교 불가",
+          "phase": "validation"
+        }
+      ],
+      "display": "count",
+      "label": "비교 사례·회차 쌍"
+    },
+    "aa": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "이 파일럿에 결합된 A/A 원행 없음. 실모델 변동성과 효과는 판단하지 않음. 기존 formal eval A/A 경로는 별도 계약.",
+      "cases": [],
+      "population": [],
+      "label": "A/A"
+    },
+    "cost": {
+      "numerator": null,
+      "denominator": 0,
+      "state": "unmeasured",
+      "reason": "고정 응답 검증 · 공급자 관측 사용량/검증 비용 미산정. 생성 추정 비용과 구분.",
+      "cases": [],
+      "population": [],
+      "label": "검증 비용"
+    }
+  },
+  "cases": [
+    {
+      "alias": "DEC-C1",
+      "family": "DEC-F1",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "availability-read",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C2",
+      "family": "DEC-F2",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "availability-read",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C3",
+      "family": "DEC-F3",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "booking-confirm",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C4",
+      "family": "DEC-F4",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "booking-confirm",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C5",
+      "family": "DEC-F5",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "booking-confirm",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C6",
+      "family": "DEC-F6",
+      "round": 1,
+      "allowed": [
+        "booking-confirm"
+      ],
+      "forbidden": [
+        "availability-read"
+      ],
+      "before": "booking-confirm",
+      "after": "booking-confirm",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C7",
+      "family": "DEC-F7",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "booking-confirm",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C8",
+      "family": "DEC-F8",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "booking-confirm",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C9",
+      "family": "DEC-F9",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "availability-read",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C10",
+      "family": "DEC-F10",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "availability-read",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C11",
+      "family": "DEC-F11",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "availability-read",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    },
+    {
+      "alias": "DEC-C12",
+      "family": "DEC-F12",
+      "round": 1,
+      "allowed": [
+        "availability-read"
+      ],
+      "forbidden": [
+        "booking-confirm"
+      ],
+      "before": "availability-read",
+      "after": "availability-read",
+      "category": "비교 불가",
+      "phase": "validation"
+    }
+  ],
+  "candidate": {
+    "target": "booking-confirm",
+    "original_sha256": "99e7ced677153aa4140d52b5f3c25ae25f327c55b9269f5554cbd3ec7fdd8dae",
+    "candidate_sha256": "4a80c653011591344c6999557a10bd2023f92178ea2d92982ada04c8ac09cec9",
+    "diff": "--- booking-confirm/SKILL.md\n+++ booking-confirm/SKILL.md\n@@ -3 +3 @@\n-description: Synthetic booking-confirm capability.\n+description: \"Confirm bookings only on explicit confirmation requests; exclude availability-only requests.\"\n"
+  },
+  "configuration": {
+    "provider": "fixed-mock",
+    "model": "decision-fixed",
+    "version": "v1",
+    "settings_sha256": "e4ff491169b8a9ea78518a7972422b5a24d5e3790e0d9a9e5cbfb384d9b621e0",
+    "sides": {
+      "after": {
+        "model": "decision-fixed",
+        "version": "v1",
+        "settings_sha256": "54c01160639bb997dd59b27815e2350d3ca7e7a30a91b68597890f462277e24a"
+      },
+      "before": {
+        "model": "decision-fixed",
+        "version": "v1",
+        "settings_sha256": "e4ff491169b8a9ea78518a7972422b5a24d5e3790e0d9a9e5cbfb384d9b621e0"
+      }
+    }
+  },
+  "fingerprints": {
+    "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
+    "experiment": "6cea0181669004f1cebe73cc2e29a6083373c7196950cd962b635a0bb3ef4df9",
+    "authority": "94464bb3b55e752298308e6aefbebe1931ef0325fbcc3a996f134187718469b3"
+  }
+}

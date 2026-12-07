@@ -96,6 +96,17 @@ def verify(root):
                                  ('anmok-reading.html','[data-apply]')]:
             send(endpoint + '/url', {'url':base+suffix})
             assert js("return !!document.querySelector(arguments[0])", selector), suffix
+        for scenario, verdict in [('neighbor-harm', 'HOLD'), ('both-improve', 'PROPOSAL'),
+                                  ('config-mismatch', 'INVALID'), ('zero-related', 'WAITING')]:
+            send(endpoint + '/url', {'url':base})
+            selector = f'a[href="whet/{scenario}/index.html"]'
+            js("document.querySelector(arguments[0]).click()", selector)
+            wait_for(lambda:js("return document.querySelector('#actions-title')?.textContent.includes(arguments[0])", verdict), scenario)
+            if scenario == 'neighbor-harm':
+                js("document.querySelector('#metric-neighbor_new_wrong').click()")
+                assert js("return document.querySelector('#detail').innerText.includes('DEC-C7')")
+        send(endpoint + '/url', {'url':base + 'whet/operations/index.html'})
+        assert js("return document.querySelector('#rows').children.length > 0")
         print('PASS  public workshop: six entries, browser Python, edited inputs and evidence')
 
 

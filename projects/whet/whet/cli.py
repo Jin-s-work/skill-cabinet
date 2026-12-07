@@ -61,6 +61,24 @@ def show_card(pairs: list[Pair], *, show_kept_changes: bool = False, source: str
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
+    from .runtime_layout import ensure_runtime_layout
+    try:
+        ensure_runtime_layout()
+    except (OSError, ValueError) as exc:
+        print('runtime layout rejected: '+str(exc), file=sys.stderr)
+        return 2
+    if argv and argv[0] == 'dashboard':
+        from .dashboard import cli
+        return cli(argv[1:])
+    if argv and argv[0] == "integration":
+        from .integration import run
+        return run(argv[1:])
+    if argv and argv[0] == "period-close":
+        from .step5 import run
+        return run(argv[1:])
+    if argv and argv[0] == "execution":
+        from .execution import run
+        return run(argv[1:])
     if argv and argv[0] == "host-adapter":
         from .host_events import run
         return run(argv[1:])
@@ -79,7 +97,7 @@ def main(argv=None) -> int:
     if argv and argv[0] == "improve":
         from .improve import cli
         return cli(argv[1:])
-    parser = argparse.ArgumentParser(prog="whet-skills", description="로컬 스킬 선택 비교")
+    parser = argparse.ArgumentParser(prog="whet-skills", description="로컬 스킬 선택 비교 · integration evaluate/signature --help · period-close --help · execution --help")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("pilot", help="읽기 전용 파일럿 상태 · pilot status --help")
     commands.add_parser("eval", help="독립 컨텍스트 전후 평가 · simulation/live")
@@ -94,6 +112,12 @@ def main(argv=None) -> int:
     for flag in ("skills", "cases", "before", "after"):
         recorded.add_argument("--" + flag, type=Path, required=True)
     recorded.add_argument("--rounds", type=int, default=1)
+    behavior = commands.add_parser("behavior", help="고정 라벨 기반 family 행동 진단")
+    for flag in ("skills", "cases", "before", "after", "relations"):
+        behavior.add_argument("--" + flag, type=Path, required=True)
+    behavior.add_argument("--rounds", type=int, default=1)
+    behavior.add_argument("--target", required=True)
+    behavior.add_argument("--json", action="store_true")
     demo = commands.add_parser("demo", help="고정 응답으로 모의 영향 카드를 출력")
     demo.add_argument("--scenario", choices=DEMO_SCENARIOS, default="baseline",
                       help="로컬 고정 응답 또는 실행 상태를 선택")
@@ -126,6 +150,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.command == "coverage":
         from .coverage import execute
+        return execute(args)
+    if args.command == "behavior":
+        from .behavior import execute
         return execute(args)
     if args.command == "compare":
         from .recorded import execute

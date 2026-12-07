@@ -1,9 +1,21 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Whet과 다섯 가지 에이전트 스킬의 실제 예제를 실행하는 Royce의 작업실"><title>Skill Cabinet · Royce의 작업실</title><link rel="stylesheet" href="home.css"></head>
 <body><header><a href="https://royces.space/play/" class="brand" lang="en">Royce’s Workshop</a><nav aria-label="작업실 탐색"><a href="#shelf">스킬 목록</a><a href="https://github.com/Jin-s-work/skill-cabinet">GitHub</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">검증 결과</a></nav></header>
-<main><h1 lang="en">Skill Cabinet<span>.</span></h1><p class="intro-line">AI의 선택을 검토하고, 내 문장과 자료로 연습하는 여섯 가지 도구.</p>
-<article class="hero"><div><p class="role">대표 프로젝트 · 스킬 선택 평가</p><h2 lang="en">Whet</h2><p>어제까지 맞던 요청이 어디서 틀어졌을까요? 같은 요청에서 선택한 스킬을 한 줄씩 대조하고, 새 오답이 생긴 변경을 보류합니다.</p><a class="button" href="cabinet.html#skill/whet">변경 사례 비교하기</a> <a class="textlink" href="cabinet.html#skill/whet/open">내 결과 열기</a><p class="hero-proof"><a href="https://github.com/Jin-s-work/skill-cabinet/tree/main/projects/whet">Whet 코드</a> · <a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">테스트 결과</a></p></div>
-<figure><figcaption>실행 예시 · 합성 사례 10번</figcaption><blockquote>“이 회의 기록 한 장으로 recap 부탁해.”</blockquote><dl><div><dt>이전 선택</dt><dd>문서 요약</dd></div><div><dt>변경 후 선택</dt><dd>할 일 추출</dd></div><div><dt>결과</dt><dd class="verdict">새 오답 · 보류</dd></div></dl></figure></article>
+<main id="main"><div class="cabinet-title"><h1 lang="en">Skill Cabinet<span>.</span></h1><p>Royce가 만든 도구를 직접 써 보는 작업실</p></div>
+<article class="hero" id="whet" aria-labelledby="whet-title"><div class="whet-intro"><p class="role">대표 프로젝트 · 에이전트 평가</p><h2 lang="en" id="whet-title">Whet</h2>
+<p class="headline">스킬 설명을 고친 뒤,<br>어떤 요청이 달라졌을까?</p>
+<p>예약을 확정해 달라는 요청은 더 잘 알아듣게 됐습니다. 그런데 빈자리만 물은 요청까지 예약으로 넘겼습니다. Whet은 이런 변경을 찾아 어느 요청에서 멈춰야 하는지 보여줍니다.</p>
+<a class="button" href="whet/neighbor-harm/index.html">보류 이유 살펴보기 <span aria-hidden="true">→</span></a>
+<a class="textlink" href="cabinet.html#skill/whet/open">내 결과 열기</a></div>
+<figure class="case-slip"><figcaption>예약 도구 · 고정 응답 실험</figcaption><h3>빈자리 조회 요청</h3>
+<div class="comparison"><div><small>변경 전 선택</small><strong>빈자리 조회</strong></div><span aria-hidden="true">→</span><div><small>변경 후 선택</small><strong>예약 확정</strong></div></div>
+<dl><div><dt>이 요청에서 허용한 답</dt><dd>빈자리 조회</dd></div><div><dt>설명 변경 판정</dt><dd class="verdict">새 오답 · 보류</dd></div></dl>
+<p class="case-id">검증 사례 DEC-C7 · 같은 모델·설정</p></figure></article>
+<section class="workbench" aria-labelledby="try-whet"><div class="section-head"><h2 id="try-whet">Whet으로 확인할 수 있는 일</h2><a href="https://github.com/Jin-s-work/skill-cabinet/tree/main/docs/whet">검증 방법 ↗</a></div>
+<div class="work-row"><h3>스킬 선택 비교</h3><div><p>허용한 답이 둘일 때와 하나일 때, 똑같은 선택 변화가 어떻게 채점되는지 살펴보세요.</p><a href="cabinet.html#skill/whet">03번과 10번 비교 →</a></div></div>
+<div class="work-row"><h3>설명 변경 검토</h3><div><p>한 줄 바꾼 설명을 고정하고 같은 요청을 다시 채점했습니다. 결과를 골라 사례별 근거를 펼쳐 보세요.</p><nav class="outcomes" aria-label="설명 변경 실험 결과"><a href="whet/neighbor-harm/index.html">새 오답으로 보류</a><a href="whet/both-improve/index.html">개선안 제안 가능</a><a href="whet/config-mismatch/index.html">설정 불일치</a><a href="whet/zero-related/index.html">근거 대기</a></nav></div></div>
+<div class="work-row"><h3>사용 현황과 스킬 정리</h3><div><p>장비 대여 기록에서 실행 실패와 선택 오류를 따로 보고, 스킬을 끄면 처리할 수 없게 되는 요청을 찾아보세요.</p><a href="whet/operations/index.html">장비 대여 대시보드 열기 →</a></div></div>
+<p class="work-note">공개 체험은 합성 기록을 사용합니다. 실제 모델 효과와 독립 사람 검수는 대기 중입니다.</p></section>
 <section id="shelf"><h2>함께 써 보는 다섯 가지 스킬</h2>
 <ul class="list">
 <li><a href="practice/index.html#skill/hunchrun"><b lang="en">HunchRun</b><span>AI가 만든 기능을 넘겨받을 때, 실행 결과를 먼저 예측하고 실제 판정과 대조합니다. 무엇이 결과를 바꿨는지 내 말로 설명하는 연습을 합니다.</span><i>Whet 사례 예측하기</i></a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/hunchrun" aria-label="hunchrun 소스 코드">코드 보기</a></li>

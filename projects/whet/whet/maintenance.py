@@ -12,6 +12,8 @@ def inspect(a):
  timestamp(a.start);timestamp(a.end)
  start=datetime.strptime(a.start,'%Y-%m-%dT%H:%M:%SZ');end=datetime.strptime(a.end,'%Y-%m-%dT%H:%M:%SZ')
  if end-start!=timedelta(days=30):raise ValueError()
+ from .evidence_contract import not_future,SIMULATION_PROVENANCE
+ not_future(a.end)
  for value in (a.environment,a.collector):
   if not re.fullmatch(r'[a-z0-9-]{1,40}',value):raise ValueError()
  if a.source not in ('ops','mock'):raise ValueError()
@@ -52,4 +54,13 @@ def inspect(a):
    if unknown and value['decision']=='유지':value['decision']='유보'
    decision=value['decision'] if state['active'] else '비활성';reason='synthetic local rule' if usable else 'unverified declaration or collection gap/version mismatch'
   result.append(dict(skill_id=skill,version=state['version'] if state else None,active=state['active'] if state else None,protected=state['protected'] if state else None,calls=len(calls),successes=sum(r[2]=='ok' for r in calls),success_rate=sum(r[2]=='ok' for r in calls)/len(calls) if calls else None,cost_usd=cost,known_cost_usd=str(known),unpriced_models=unknown,cost_status='부분 미산정' if unknown else '산정',observed_calls=len(observed),version_mismatch_calls=len(observed)-len(calls),collection_complete=complete,decision=decision,reason=reason))
- return dict(project_id=cfg['project_id'],period=[a.start,a.end],source=a.source,environment=a.environment,collector=a.collector,provenance=evidence['provenance'] if evidence else 'unknown',actual_measurement=False,collection_complete=bool(result) and all(r['collection_complete'] for r in result),external_adapter='waiting: no two-team evidence',recommendations=result)
+ return dict(manual_records=None,event_origins=['legacy'],simulation=True,operational_30_days_verified=False,evidence_provenance=SIMULATION_PROVENANCE,project_id=cfg['project_id'],period=[a.start,a.end],source=a.source,environment=a.environment,collector=a.collector,provenance=evidence['provenance'] if evidence else 'unknown',actual_measurement=False,collection_complete=bool(result) and all(r['collection_complete'] for r in result),external_adapter='waiting: no two-team evidence',recommendations=result)
+
+def inspect_snapshot(snapshot, *, registered, protected, cap, collection_ok):
+ """Shared snapshot policy adapter; caller must revalidate against its ledger."""
+ m=snapshot.get('observed_metrics') or {}
+ if collection_ok:
+  from .execution import maintenance_evidence
+  return classify(maintenance_evidence(snapshot,registered=registered,protected=protected,cap=cap,simulation=True,now_value=snapshot['end']))
+ from .sandbox import POLICY_VERSION,POLICY_FINGERPRINT
+ return classify(dict(start=snapshot['start'][:10],end=snapshot['end'][:10],as_of=snapshot['end'][:10],registered=registered,protected=protected,collection_ok=collection_ok,calls=m.get('completed',0),successes=m.get('successes',0),cost=m.get('cost_total_usd'),cap=cap,snapshot_id=snapshot.get('snapshot_id'),scope=snapshot['scope'],policy_version=POLICY_VERSION,policy_fingerprint=POLICY_FINGERPRINT))

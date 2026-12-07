@@ -1,0 +1,6 @@
+{"case_id": "stock-0", "family": "stock-boundary", "split": "validation", "request": "\uc218\ub7c9\ub9cc \uc870\ud68c", "allowed": ["stock-read"], "forbidden": ["stock-intake"], "none_reason": null}
+{"case_id": "stock-1", "family": "stock-boundary", "split": "validation", "request": "\uc218\ub7c9\uc744 \ud655\uc778\ud574 \uc918", "allowed": ["stock-read"], "forbidden": ["stock-intake"], "none_reason": null}
+{"case_id": "stock-2", "family": "stock-boundary", "split": "validation", "request": "\uc785\uace0\ub97c \uae30\ub85d\ud574 \uc918", "allowed": ["stock-intake"], "forbidden": [], "none_reason": null}
+{"case_id": "stock-3", "family": "stock-3", "split": "validation", "request": "\uc870\ud68c\ub098 \uc784\uc2dc \ud655\ubcf4", "allowed": ["stock-read", "stock-reserve"], "forbidden": [], "none_reason": null}
+{"case_id": "stock-4", "family": "stock-4", "split": "validation", "request": "\uc785\uace0\ud558\uc9c0 \ub9d0\uace0 \uc6a9\uc5b4\ub9cc \uc124\uba85", "allowed": ["NONE"], "forbidden": ["stock-intake"], "none_reason": "user_forbade"}
+{"case_id": "stock-5", "family": "stock-5", "split": "validation", "request": "\uc0c8 \uc785\uace0 \uae30\ub85d", "allowed": ["stock-intake"], "forbidden": [], "none_reason": null}

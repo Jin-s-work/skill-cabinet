@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "relations": [
+    {
+      "kind": "invariance",
+      "left": "stock-0",
+      "right": "stock-1"
+    },
+    {
+      "kind": "direction",
+      "left": "stock-1",
+      "right": "stock-2"
+    }
+  ]
+}

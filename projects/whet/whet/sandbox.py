@@ -1,4 +1,5 @@
 """Offline synthetic approval laboratory. No real approval or sealed-data loader."""
+from contextlib import closing
 import datetime as dt
 import difflib
 import hashlib
@@ -73,26 +74,46 @@ def binding(lab):
  settings={'router':hashlib.sha256((ROOT/'whet/fixtures.py').read_bytes()).hexdigest(),'cases':hashlib.sha256((ROOT/'data/dev-seed.v3.ko.jsonl').read_bytes()).hexdigest(),'evaluation':hashlib.sha256((ROOT/'whet/evaluation.py').read_bytes()).hexdigest(),'router_adapter':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'rounds':[1]}
  return {'commit':commit(baseline),'tree':tree(baseline)[0],'candidates':hashes,'settings':settings},diffs
 
+POLICY_VERSION='maintenance-execution-v3'
+POLICY_SPEC=dict(version=POLICY_VERSION,window_days=30,min_completed=20,min_success_rate='0.9',unknown_cost_keep='hold',protected_zero='keep',cost_test='strictly-greater')
+POLICY_FINGERPRINT=digest(POLICY_SPEC)
+
 def classify(e):
- def date(k):return dt.date.fromisoformat(e[k])
+ if type(e) is not dict or not {'registered','start','end','collection_ok','protected','calls','successes','cost','cap'}<=e.keys():raise ValueError('missing classify fields')
+ def date(k):
+  if type(e[k]) is not str:raise ValueError('invalid date field')
+  return dt.date.fromisoformat(e[k])
  end=date('end');start=date('start');registered=date('registered')
- if end!=dt.date.fromisoformat(e.get('as_of','2026-11-18')) or end-start!=dt.timedelta(days=30) or registered>end:raise ValueError()
+ from .evidence_contract import not_future,synthetic_fields,analysis_clock,public_scope,snapshot_identity,skill_identity
+ not_future(str(end)+'T00:00:00Z')
+ origin=synthetic_fields(e)
+ clock=analysis_clock(e.get('analysis_clock'))
+ if str(end)+'T00:00:00Z'>clock['value']:raise ValueError('future period for reference clock')
+ if type(e.get('as_of','2026-11-18')) is not str or end!=dt.date.fromisoformat(e.get('as_of','2026-11-18')) or end-start!=dt.timedelta(days=30) or registered>end:raise ValueError()
  for k in ['collection_ok','protected']:
   if type(e[k])!=bool:raise ValueError()
  n=e['calls'];s=e['successes']
  if type(n)!=int or type(s)!=int or not 0<=s<=n:raise ValueError()
- def money(v):
-  if not isinstance(v,str):raise ValueError()
-  d=Decimal(v)
-  if not d.is_finite() or d<0:raise ValueError()
-  return d
+ if n>0 and origin['event_origins']==[]:raise ValueError('calls require origin evidence')
+ from .evidence_contract import money
  cap=money(e['cap']);cost=None if e['cost'] is None else money(e['cost'])
  if not e['collection_ok'] or 0<n<20:decision='유보'
  elif n==0 and (end-registered).days<30:decision='유보'
  elif n==0:decision='유지' if e['protected'] else '비활성 후보'
  elif Decimal(s)/n<Decimal('.9') or cost is not None and cost>cap:decision='개선'
  else:decision='유지'
- return {'decision':decision,'period':[str(start),str(end)],'registered':str(registered),'collection_ok':e['collection_ok'],'protected':e['protected'],'calls':n,'success_rate':str(Decimal(s)/n) if n else '—','cost':str(cost) if cost is not None else '미산정','agreed_cap':str(cap),'reason':'PRD §4 · 합성 근거 · 실행 성공률(선택 정확도 아님)'}
+ if cost is None and n>0 and decision=='유지':decision='유보'
+ if 'policy_version' in e and e['policy_version']!=POLICY_VERSION:raise ValueError('policy version mismatch')
+ if 'policy_fingerprint' in e and e['policy_fingerprint']!=POLICY_FINGERPRINT:raise ValueError('policy fingerprint mismatch')
+ trace=dict(snapshot_id=snapshot_identity(e.get('snapshot_id')),scope=public_scope(e.get('scope')),policy_version=POLICY_VERSION,policy_fingerprint=POLICY_FINGERPRINT)
+ trace.update(skill_identity(e))
+ trace.update(origin)
+ trace['analysis_clock']=clock
+ identity={k:v for k,v in trace.items() if k!='analysis_clock'}
+ identity['clock_basis']=clock['clock_basis'];identity['clock_injected']=clock['injected']
+ trace['decision_id']=digest(dict(identity,start=str(start),end=str(end),as_of=str(end),decision=decision,registered=e['registered'],protected=e['protected'],cap=str(cap),calls=n,successes=s,cost=str(cost) if cost is not None else None,collection_ok=e['collection_ok']))
+ trace['reason_codes']=['cost-unestimated'] if cost is None and n>0 and decision=='유보' else []
+ return dict(trace,**{'decision':decision,'period':[str(start),str(end)],'registered':str(registered),'collection_ok':e['collection_ok'],'protected':e['protected'],'calls':n,'success_rate':str(Decimal(s)/n) if n else '—','cost':str(cost) if cost is not None else '미산정','agreed_cap':str(cap),'reason':'PRD §4 · 합성 근거 · 실행 성공률(선택 정확도 아님)'})
 
 # The ledger lives outside individual labs; deleting/reinitializing a lab cannot reset it.
 def ledger(fixture, consume=None, owner=None):
@@ -103,7 +124,7 @@ def ledger(fixture, consume=None, owner=None):
  if path.is_symlink() or any(Path(str(path)+s).is_symlink() for s in ['-wal','-shm','-journal']):raise ValueError()
  if path.parent.is_symlink():raise ValueError()
  path.parent.mkdir(parents=True,exist_ok=True)
- with sqlite3.connect(path,timeout=20) as db:
+ with closing(sqlite3.connect(path,timeout=20)) as db, db:
   db.execute('CREATE TABLE IF NOT EXISTS consumed (id TEXT PRIMARY KEY, content TEXT UNIQUE, experiment TEXT UNIQUE, candidate TEXT)')
   db.execute('CREATE UNIQUE INDEX IF NOT EXISTS consumed_experiment ON consumed(experiment)')
   db.execute('BEGIN IMMEDIATE')
@@ -134,10 +155,19 @@ def active_registry(lab):
 def selected(r):return {k for k,v in r.items() if v['active']}
 
 def strict_equal(left, right):
- if type(left) is not type(right):return False
- if isinstance(left,dict):return left.keys()==right.keys() and all(strict_equal(left[k],right[k]) for k in left)
- if isinstance(left,list):return len(left)==len(right) and all(strict_equal(a,b) for a,b in zip(left,right))
- return left==right
+ pending=[(left,right)]
+ while pending:
+  a,b=pending.pop()
+  if type(a) is not type(b):return False
+  if isinstance(a,dict):
+   if a.keys()!=b.keys():return False
+   pending.extend((a[k],b[k]) for k in a)
+  elif isinstance(a,list):
+   if len(a)!=len(b):return False
+   pending.extend(zip(a,b))
+  elif a!=b:return False
+ return True
+
 
 def evaluate_candidates(lab, b, registry, diffs):
  """Read original inputs only; no receipt, revision, output or ledger writes."""
@@ -231,3 +261,15 @@ def execute(args):
   if registry!=expected:raise ValueError()
   write(lab/'registry.json',original);(lab/'rollback.json').unlink();experiment['cleanup_revision']+=1;write(lab/'experiment.json',experiment);print('원래 active/버전 복구');return 0
  raise ValueError()
+
+def restore_registry(current, original, skill):
+ """Shared rollback invariant: only the approved active flag may have changed."""
+ expected=json.loads(json.dumps(original));expected[skill]['active']=False
+ if current!=expected:raise CleanupRejected('cleanup_rollback_state_changed')
+ return json.loads(json.dumps(original))
+
+def cleanup_binding(payload):
+ """Bind the entire caller-provided evidence/state contract, never a projection."""
+ return digest(payload)
+
+

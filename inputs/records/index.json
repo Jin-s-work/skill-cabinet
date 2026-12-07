@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "synthetic-stock-base",
+      "binding": {
+        "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
+        "data_labels": "3e6ceb5e96b86a56d61191422c4c5b55a04a877e232680bac2a4da9c0ee51e44",
+        "model_config": "0d08054850f3dc43795d386e74ac97ffdefed45b46787f56f64dc2d9fe6d28cb",
+        "policy_scope": "f9928b866526d115777a707536cea86263b733b7e93a6aebf6bad03875cca101",
+        "candidate_decision": "aa24fbe8f93c3a8b5284474f3d83d2e1ebdcc95723c8724364baeef85814af74"
+      },
+      "rounds": [
+        1,
+        2
+      ],
+      "files": {
+        "before": {
+          "path": "../stock/before.json",
+          "sha256": "2abf88b21c7925babe4fc2511109236eb15e44bb3c5e44a7b9b13a50a35cd12c"
+        },
+        "after": {
+          "path": "../stock/after.json",
+          "sha256": "dbb5cca2618551efad91c38d30c1bb1f530ce5d60374f9966a7484b43881fb69"
+        }
+      }
+    },
+    {
+      "id": "synthetic-stock-description",
+      "binding": {
+        "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
+        "data_labels": "3e6ceb5e96b86a56d61191422c4c5b55a04a877e232680bac2a4da9c0ee51e44",
+        "model_config": "0d08054850f3dc43795d386e74ac97ffdefed45b46787f56f64dc2d9fe6d28cb",
+        "policy_scope": "f9928b866526d115777a707536cea86263b733b7e93a6aebf6bad03875cca101",
+        "candidate_decision": "b330a942cd17be1ccf34b86a78e3f2cb3c8d70c38586753e1752b3b0687941d1"
+      },
+      "rounds": [
+        1,
+        2
+      ],
+      "files": {
+        "before": {
+          "path": "../stock/before.json",
+          "sha256": "2abf88b21c7925babe4fc2511109236eb15e44bb3c5e44a7b9b13a50a35cd12c"
+        },
+        "after": {
+          "path": "../stock/after.json",
+          "sha256": "dbb5cca2618551efad91c38d30c1bb1f530ce5d60374f9966a7484b43881fb69"
+        }
+      }
+    },
+    {
+      "id": "synthetic-stock-labels",
+      "binding": {
+        "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
+        "data_labels": "6ad5f6a7c3238cb2652f5ef30e285d390b7220cc1880b644096b80e75db72f7a",
+        "model_config": "0d08054850f3dc43795d386e74ac97ffdefed45b46787f56f64dc2d9fe6d28cb",
+        "policy_scope": "f9928b866526d115777a707536cea86263b733b7e93a6aebf6bad03875cca101",
+        "candidate_decision": "aa24fbe8f93c3a8b5284474f3d83d2e1ebdcc95723c8724364baeef85814af74"
+      },
+      "rounds": [
+        1,
+        2
+      ],
+      "files": {
+        "before": {
+          "path": "../stock/before.json",
+          "sha256": "2abf88b21c7925babe4fc2511109236eb15e44bb3c5e44a7b9b13a50a35cd12c"
+        },
+        "after": {
+          "path": "../stock/after.json",
+          "sha256": "dbb5cca2618551efad91c38d30c1bb1f530ce5d60374f9966a7484b43881fb69"
+        }
+      }
+    }
+  ]
+}

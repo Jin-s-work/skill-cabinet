@@ -297,6 +297,8 @@ class Engine:
         self.preflight(schedule)
 
     def call(self,role,payload,key):
+        from .improve_payload import provider_payload
+        payload=provider_payload(role,payload)
         self.authorize()
         limit=self.config['limits'][role]
         payload_hash=digest(payload)
@@ -323,7 +325,9 @@ class Engine:
             row=dict(id=cid,key=key,attempt=attempt,role=role,payload_hash=payload_hash,status='uncertain',reserved_usd=cost(self.config,role))
             self.seal(row); self.state['calls'].append(row);self.save()
             started=time.monotonic()
-            try: response=self.provider.send(role,payload,limit['output'],cid)
+            try:
+                from .improve_payload import provider_payload
+                response=self.provider.send(role,provider_payload(role,payload),limit['output'],cid)
             except PreflightRejected:
                 self.state['calls'].remove(row);self.save();raise
             except (TimeoutError,ConnectionError,RetryableProviderError):
@@ -474,7 +478,7 @@ def execute(spec,provider,state_root,eval_approval=None,plan_only=False,stop_aft
                   paths={k:str(regular(spec[k])) for k in ('dev','skills','freeze','config','approval','live_approval')},
                   catalog_hash=digest(original_plan['catalog']),prompt_version='stage2-selector-v1',selector_rule=SELECTOR_RULE,
                   settings=dict(model=c['model'],temperature=0,n=1,store=False,stream=False,service_tier='default'),
-                  generation_prompt='stage2-formal-development-v1' if scope=='formal' else None,
+                  generation_prompt='stage2-formal-related-development-v2' if scope=='formal' else None,
                   stage1_candidate=candidate['candidate_sha256'],rounds=3 if scope=='formal' else 1)
     estimate=dict(identity=identity,fingerprint=digest(identity),source=source,scope=scope,
                   maximum_calls=433 if scope=='formal' else 24,maximum_with_retry=866 if scope=='formal' else 48,
@@ -537,7 +541,8 @@ def execute(spec,provider,state_root,eval_approval=None,plan_only=False,stop_aft
                         failures.append(dict(case_id=case['case_id'],request=case['request'],actual=selected,expected=case['allowed'],forbidden=case['forbidden']))
                 if not failures:
                     raise RunStopped(1,'formal development: no failures; no candidate or sealed opening')
-                payload=dict(target_skill=spec['target'],failures=failures,catalog=catalog,contract=proposal_schema(spec['target'],failures))
+                from .improve_payload import analysis_payload
+                payload=analysis_payload(spec['target'],failures,catalog)
                 a=engine.call('generate',payload,['generate'])
                 proposal.validate_proposal(a,spec['target'],failures,catalog[spec['target']],formal_dev)
                 target_path=next(q for q in Path(spec['skills']).rglob('SKILL.md') if read_skill(q)[0]==spec['target'])

@@ -1,0 +1,32 @@
+{
+  "scope": "Local synthetic measurement. Ingestion v1 and whole report export v3 use different baselines.",
+  "ingest": {
+    "events": 10000,
+    "repeats": 2,
+    "seconds": {
+      "baseline": 54.400077562517254,
+      "candidate": 8.052053353982046
+    },
+    "ratio": 6.756050310522887
+  },
+  "export": {
+    "events": 10000,
+    "repeats": 3,
+    "measurement": {
+      "baseline": {
+        "wall_seconds": 100.9229311660165,
+        "peak_rss_bytes": 164757504,
+        "primary_output_bytes": 3616029,
+        "generated_bytes_including_gallery_and_replay": 5923818
+      },
+      "candidate": {
+        "wall_seconds": 11.8913205829449,
+        "peak_rss_bytes": 147652608,
+        "primary_output_bytes": 3616029,
+        "generated_bytes_including_gallery_and_replay": 5923818
+      },
+      "speed_ratio": 8.487108766604525,
+      "rss_ratio": 0.89618138424821
+    }
+  }
+}

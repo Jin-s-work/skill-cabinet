@@ -1,4 +1,5 @@
 """Isolated local terminal completions. No attribution inferred from model selections."""
+from contextlib import closing
 import argparse,json,sqlite3,hashlib,html,re
 from pathlib import Path
 FIELDS='event_id task_id ts status exit_code skill_id version model tokens_in tokens_out latency_ms'.split()
@@ -15,7 +16,7 @@ def run(argv):
  scope={'scope':a.scope,'kind':'isolated-synthetic-task','collector':'hermes-terminal','model_version':None}
  if binding.exists() and json.loads(binding.read_text())!=scope:raise ValueError('scope mismatch')
  if not binding.exists():binding.write_text(json.dumps(scope))
- with sqlite3.connect(root/'events.db') as db:
+ with closing(sqlite3.connect(root/'events.db')) as db, db:
   db.execute('PRAGMA journal_mode=WAL')
   db.execute('BEGIN IMMEDIATE')
   db.execute('CREATE TABLE IF NOT EXISTS completions (event_id TEXT PRIMARY KEY, payload TEXT)')

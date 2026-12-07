@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "config": {
+    "model": "fixed",
+    "version": "v1",
+    "settings": {}
+  },
+  "state": "complete",
+  "rows": [
+    {
+      "case_id": "renamed-0",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "x-beta"
+    },
+    {
+      "case_id": "renamed-1",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "x-alpha"
+    },
+    {
+      "case_id": "renamed-2",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "x-alpha"
+    },
+    {
+      "case_id": "renamed-3",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "x-gamma"
+    },
+    {
+      "case_id": "renamed-4",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "NONE"
+    },
+    {
+      "case_id": "renamed-5",
+      "round_number": 1,
+      "status": "ok",
+      "selection": "x-beta"
+    },
+    {
+      "case_id": "renamed-0",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "x-beta"
+    },
+    {
+      "case_id": "renamed-1",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "x-alpha"
+    },
+    {
+      "case_id": "renamed-2",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "x-alpha"
+    },
+    {
+      "case_id": "renamed-3",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "x-gamma"
+    },
+    {
+      "case_id": "renamed-4",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "NONE"
+    },
+    {
+      "case_id": "renamed-5",
+      "round_number": 2,
+      "status": "ok",
+      "selection": "x-beta"
+    }
+  ]
+}

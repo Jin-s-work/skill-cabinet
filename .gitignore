@@ -16,3 +16,12 @@ verify-work/
 
 # Per-run synthetic Whet projects created by the test suite
 projects/stage2-runs/
+
+# Local Whet reports and replay records, rebuilt from synthetic inputs
+/step6/evidence/
+/step6/output/
+/step6/local-index.json
+/step6/input-path.txt
+/step6/replay-index/
+/step6/decision-index/
+/gallery/workshop/dashboard-data.js

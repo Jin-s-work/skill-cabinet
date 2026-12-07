@@ -1,0 +1,1 @@
+{"project":"inventory-local","skills":[{"id":"stock-read","name":"재고 조회","role":"read"},{"id":"stock-intake","name":"입고 기록","role":"change"},{"id":"stock-reserve","name":"재고 예약","role":"unique"},{"id":"stock-extra","name":"보조 조회","role":"alternate"}],"hypothesis":"허용 동작과 다른 동작의 설명 경계를 분리하면 선택 오류가 줄어든다는 가설.","description":"입고 기록을 명시한 경우에만 사용한다. 재고 조회 요청에는 사용하지 않는다."}

@@ -1,4 +1,5 @@
 """Offline fixed synthetic A/A and three-round fixtures; no external input loader."""
+from contextlib import closing
 import hashlib
 import json
 import sqlite3
@@ -64,13 +65,13 @@ def execute(args):
   dbpath.parent.mkdir(parents=True,exist_ok=True)
   s.ledger(fixture,owner=experiment['nonce'])
   # Persistent pin marker prevents a missing or substituted empty ledger from opening.
-  with sqlite3.connect(dbpath) as db:
+  with closing(sqlite3.connect(dbpath)) as db, db:
    db.execute('CREATE TABLE IF NOT EXISTS phase4_pins (binding TEXT PRIMARY KEY)')
    db.execute('INSERT INTO phase4_pins VALUES (?)',(s.digest(pin),))
   s.write(lab/'final3-pin.json',pin)
   print('합성 Final3 candidate hash pinned · no sealed input opened');return 0
  if s.read(lab/'final3-pin.json')!=pin or not dbpath.is_file() or dbpath.is_symlink():raise ValueError()
- with sqlite3.connect('file:'+str(dbpath)+'?mode=rw',uri=True) as db:
+ with closing(sqlite3.connect('file:'+str(dbpath)+'?mode=rw',uri=True)) as db, db:
   if not db.execute('SELECT 1 FROM phase4_pins WHERE binding=?',(s.digest(pin),)).fetchone():raise ValueError()
  c,a,b=final_fixture(args.scenario)
  pairs=compare(c,(1,2,3),a,b,CHOICES)
