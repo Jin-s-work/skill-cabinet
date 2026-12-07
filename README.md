@@ -1,25 +1,25 @@
-# Skill Cabinet
+# Skill Cabinet · Whet
 
-[![작업실 빌드와 스킬 테스트](https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml/badge.svg)](https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml)
+**Whet은 AI가 요청에 맞는 스킬을 골랐는지 검사하고, 스킬 설명을 바꿔도 되는지 판단할 근거를 보여줍니다.** 빈자리를 조회하는 기능과 예약을 확정하는 기능이 있다면, 빈자리만 물은 요청에서 AI가 어느 쪽을 골랐는지 변경 전후로 비교합니다.
 
-Royce의 에이전트 스킬 작업실입니다. 대표 프로젝트 **Whet**은 스킬 설명을 바꾸기 전후에 AI가 어떤 기능을 골랐는지 비교하고, 새로 잘못 처리하게 된 요청을 찾아냅니다.
+**[설치 없이 Whet 써보기](https://royces.space/play/skills/)** · [내 결과 열기](https://royces.space/play/skills/whet-open.html) · [로컬 실행과 검증 방법](docs/whet/) · [함께 써 보는 다섯 가지 스킬](#함께-써-보는-다섯-가지-스킬)
 
-**[설치 없이 작업실 열기](https://royces.space/play/skills/)** · [예약 사례 바로 보기](https://royces.space/play/skills/whet/neighbor-harm/index.html) · [검증 방법](docs/whet/) · [다섯 가지 스킬](#함께-써-보는-다섯-가지-스킬)
+[![Whet 작업실. 빈자리 조회만 허용된 요청에서 변경 후 예약 확정을 선택해 설명 변경을 보류한 사례.](docs/workshop-preview.webp)](https://royces.space/play/skills/)
 
-[![Whet 작업실의 실제 화면. 예약 확정과 빈자리 조회가 뒤바뀐 요청에서 설명 변경이 보류된 이유를 보여준다.](docs/workshop-preview.webp)](https://royces.space/play/skills/)
+## 한 사례로 보는 Whet
 
-## 대표 프로젝트 · Whet
+예약 스킬 설명을 고치자, 확정 요청을 놓친 사례는 6건 중 3건에서 0건으로 줄었습니다. 그런데 원래 조회를 잘 고르던 한 요청에서 예약 확정을 골랐습니다. Whet은 이 요청을 새 오답으로 표시하고 설명 변경을 **보류**합니다. 공개 예제는 같은 모델 설정의 고정된 합성 선택을 채점한 결과입니다. [예약 사례 열기](https://royces.space/play/skills/whet/neighbor-harm/index.html)
 
-예약 확정과 빈자리 조회를 담당하는 스킬이 하나씩 있다고 가정해 보세요. 예약 스킬의 설명을 고치자 확정 요청 세 건을 제대로 처리하게 됐습니다. 그런데 **빈자리만 확인해야 할 한 건도 예약 확정으로 넘어갔습니다.** Whet에서 그 요청의 허용 답, 변경 전후 선택, 보류 이유를 함께 확인할 수 있습니다. 공개 예제는 고정 응답을 사용합니다.
+| 하고 싶은 일 | Whet에서 확인할 근거 |
+| --- | --- |
+| **스킬 선택 평가** | 요청별 허용 답으로 전후 선택을 채점합니다. 선택은 똑같이 바뀌어도 한 요청은 정답 유지, 다른 요청은 새 오답이 될 수 있습니다. [03번·10번 비교](https://royces.space/play/skills/cabinet.html#skill/whet) |
+| **스킬 설명 개선** | 개발 실패로 만든 설명 한 줄의 변경을 고정하고 독립 검증 요청에서 이득과 손실을 봅니다. 선택 변화표에서 사례·회차·실제 문장 차이를 따라갑니다. [개선안 제안 가능 사례](https://royces.space/play/skills/whet/both-improve/index.html) |
+| **사용 현황과 성능 확인** | 본문 없이 호출·실패·지연·토큰·추정 비용을 봅니다. 실행 성공률의 분모는 완료 호출입니다. [장비 대여 대시보드](https://royces.space/play/skills/whet/operations/index.html) |
+| **유지·정리 판단** | 스킬을 끄면 유일한 허용 답을 잃는 요청과 대체가 남는 요청을 확인합니다. 보호·관측 부족 여부를 검토하고 테스트 승인·적용·복원을 재현합니다. [작업실에서 제거 영향 찾기](https://royces.space/play/skills/#try-whet) |
 
-| 하고 싶은 일 | Whet에서 볼 수 있는 것 | 직접 열기 |
-| --- | --- | --- |
-| 스킬 선택 평가 | 같은 선택 변화라도 두 답을 모두 허용한 03번과 요약만 허용한 10번의 판정이 달라집니다. | [선택 비교](https://royces.space/play/skills/cabinet.html#skill/whet) |
-| 스킬 설명 개선 | 개발 사례의 실패로 설명 한 줄을 고정하고 독립 검증 12건을 비교합니다. 다른 스킬에 생긴 오답에서 실제 사례로 이동합니다. | [보류](https://royces.space/play/skills/whet/neighbor-harm/index.html) · [제안 가능](https://royces.space/play/skills/whet/both-improve/index.html) |
-| 사용 현황과 성능 | 합성 장비 대여 기록에서 기간과 스킬을 골라 호출 성공·실패, 지연과 비용을 확인합니다. 실행에 성공한 호출도 요청에서는 오답일 수 있습니다. | [운영 대시보드](https://royces.space/play/skills/whet/operations/index.html) |
-| 스킬 유지·정리 | 비활성화 시 허용 답이 사라지는 요청을 찾고 보호 여부를 확인합니다. 테스트 환경에서 승인 후 적용과 복원을 재현합니다. | [장비 대여의 정리 근거](https://royces.space/play/skills/whet/operations/index.html) |
+## 내 결과 읽기
 
-비교할 모델 설정이 바뀌면 [비교 불가](https://royces.space/play/skills/whet/config-mismatch/index.html), 개발 사례에서 관련 실패를 찾지 못하면 [근거 대기](https://royces.space/play/skills/whet/zero-related/index.html)로 표시합니다. 자기 결과 파일도 브라우저에서 열 수 있습니다. [내 결과 열기](https://royces.space/play/skills/cabinet.html#skill/whet/open)
+[예제 JSON으로 시작하기](https://royces.space/play/skills/whet-start.html)에서 합성 파일 하나를 내려받은 뒤 [결과 파일 열기](https://royces.space/play/skills/whet-open.html)에서 선택하세요. 파일은 탭 안에서 처리합니다. 프로젝트 요약은 공식 점수와 공통 점수를 각각 분모와 함께 보여 줍니다. 전체 결정 파일은 로컬 원장 미확인 참고 자료로 표시하고, 공개 발췌는 내용이 일치하는 예제 보고서로 연결합니다.
 
 ## 내 컴퓨터에서 실행하기
 
