@@ -1,0 +1,86 @@
+/* Shared navigation keeps its own geometry across the different example stylesheets. */
+:root { --studio-width: 66rem; --studio-gutter: clamp(1.125rem, 4vw, 3rem); }
+body:has(> workshop-header:not([hidden])) {
+  max-width: none; padding: 0; margin: 0; background: #faf9f6; color: #242525;
+}
+workshop-header { display: block; border-bottom: 1px solid #d7d5d0; background: #faf9f6; font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, sans-serif; }
+workshop-header[hidden] { display: none; }
+.ws-bar, body:has(> workshop-header:not([hidden])) > main {
+  width: min(var(--studio-width), calc(100% - 2 * var(--studio-gutter))); max-width: none;
+  margin: 0 auto; padding: 0; box-sizing: border-box;
+}
+.ws-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ws-bar a { display: inline-flex; align-items: center; box-sizing: border-box; margin: 0; min-height: 48px; color: #53585b; font-size: .95rem; line-height: 1.4; text-decoration: none; letter-spacing: normal; }
+.ws-bar .ws-home { font-weight: 680; font-size: 1.04rem; color: #252627; }
+.ws-bar .ws-home:hover, .ws-skills a:hover { text-decoration: underline; text-underline-offset: .32rem; }
+.ws-bar nav.ws-skills { display: flex; align-items: stretch; justify-content: space-between; gap: clamp(.35rem, 1.3vw, 1.15rem); border: 0; margin: 0; padding: 0; background: transparent; }
+.ws-skills a { justify-content: center; width: 4rem; padding: .15rem .18rem 0; min-height: 58px; border-bottom: 2px solid transparent; font-weight: 520; }
+.ws-skills a[aria-current] { color: #154e70; border-color: currentColor; font-weight: 700; }
+.ws-bar a:focus-visible { outline: 2px solid #165e88; outline-offset: -2px; }
+body:has(> workshop-header) :is(.lab-title, .anmok-intro, #details .detail-head) {
+  display: grid; grid-template-columns: minmax(8rem,.52fr) minmax(0,1fr); align-items: start;
+  gap: .7rem 2rem; border: 0; border-bottom: 1px solid #d7d5d0; background: transparent; margin: 0;
+  padding: clamp(1.65rem,4vw,3.25rem) 0;
+}
+body:has(> workshop-header) :is(.lab-title h1,.anmok-intro h1,#details .detail-head h1) {
+  margin: 0; font: 670 clamp(2.5rem,5vw,4rem)/1.04 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,system-ui,sans-serif; letter-spacing: -.045em;
+}
+body:has(> workshop-header) .lab-title .lead, .ganum-interior .detail-head p {margin: 0; max-width: 33em; line-height: 1.65;}
+.ganum-interior .mast, .ganum-interior #details > .return, .ganum-interior .detail-head .meta {display: none;}
+.ganum-interior #details {width: 100%; max-width: none; padding: 0; margin: 0;}
+.ganum-interior #details > .lab-nav {margin: 1rem 0;}
+body:has(> workshop-header) .lab {padding-bottom: 2rem;}
+.lab #dint-modes:not([hidden]) {border-bottom: 1px solid #bdbfbd; gap: 1.25rem; margin-block: 1.6rem;}
+.lab #dint-modes button {min-height: 44px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: #575c5e; padding: .5rem .1rem; font-weight: 550;}
+.lab #dint-modes button[aria-pressed=true] {color: #174f76; border-color: currentColor;}
+.lab #dint-editor {border-top: 0; padding-top: 0;}
+.lab #dint-rows fieldset {padding-block: .75rem; margin: 2rem 0; border: 0;}
+.lab #dint-rows legend {font-weight: 650; padding: 0; color: #292a2c;}
+.lab .word-options {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem;}
+.lab #dint-rows label {display: grid; grid-template-columns: 1rem 1fr; align-content: start; align-items: baseline; justify-items: start; gap: .45rem .65rem; padding: .85rem 0; border-top: 1px solid #cacbc8;}
+.lab #dint-rows label:has(input:checked) {box-shadow: none; border-top-color: #276080;}
+.lab #dint-rows label span {grid-column: 2; font-size: 1rem; line-height: 1.75; max-width: 37em;}
+.lab #dint-rows label input {margin: 0; accent-color: #174f76;}
+.lab #dint-rows .rule-ref {font: .82rem/1.5 ui-monospace, monospace; color: #585f61; margin: .35rem 0;}
+.lab #experiment section[data-panel=seme] {max-width: 44rem; margin: 1.6rem 0 .65rem;}
+.lab #experiment .model-picker {display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; margin-bottom: 1.65rem;}
+.lab #experiment .model-picker label {font-size: .92rem; color: #565c5e; font-weight: 550;}
+.lab #experiment .model-picker select {width: auto; max-width: 100%; margin: 0; font: inherit;}
+.lab #experiment select {min-height: 44px; border-color: #abaeae; padding: .55rem .7rem;}
+.lab #experiment #question {font-size: 1.12rem; margin: .55rem 0;}
+.lab #seme-question-id {margin: .8rem 0;}
+.lab .model-references > details summary {min-height: 44px; text-decoration: none;}
+.lab #parcel-controls .packing-row {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem 1.4rem; align-items: center; border-top: 1px solid #cacbc8; padding: 1.15rem 0; max-width: 44rem;}
+.lab #parcel-controls .packing-row :is(h3,p) {margin: 0;}
+.lab #parcel-controls .packing-row p {margin-top: .35rem;}
+.lab #parcel-controls #parcel-add {color: #174f76; background: transparent; border: 1px solid #a7b1b6;}
+.lab #parcel-controls #parcel-preview:disabled {color: #575c60; background: transparent; border: 1px dashed #acaeab; opacity: 1; cursor: default;}
+.lab #parcel-roster:not([hidden]) {max-width: 44rem; margin-bottom: 1rem;}
+.lab footer, .lab .local-call {max-width: var(--studio-width);}
+@media (max-width: 44rem) {
+  .ws-bar {display: block;} .ws-bar .ws-home {min-height: 45px;}
+  .ws-bar nav.ws-skills {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;} .ws-skills a {width:100%; min-width:0; min-height:44px; white-space:nowrap; padding-inline:0;}
+  body:has(> workshop-header) :is(.lab-title,.anmok-intro,#details .detail-head) {grid-template-columns: 1fr; gap: .8rem;}
+  .lab .word-options {grid-template-columns: 1fr; gap: .1rem;}
+  .lab #parcel-controls .packing-row {grid-template-columns: 1fr;}
+  .packing-row button {justify-self: start;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto;}
+  workshop-header:not([hidden]) {view-transition-name:workshop-navigation;}
+  ::view-transition-group(workshop-navigation) {animation-duration:0s;}
+  ::view-transition-group(root) {animation-duration:.12s;}
+}
+
+body:has(> workshop-header[skill="anmok"]) > main:has(#event) {padding-top:0; padding-bottom:3rem;}
+.figure-switch:not([hidden]) {display:flex; gap:1.25rem; margin:.8rem 0 0;}
+.figure-switch button {min-height:44px; padding:.3rem .1rem; background:transparent; border:0; border-bottom:2px solid transparent; color:#555b60; font:inherit; cursor:pointer;}
+.figure-switch button[aria-pressed="true"] {border-color:currentColor; color:#174f76; font-weight:650;}
+.figure-switch:not([hidden]) + .pair {margin-top:.15rem;}
+.figure-switch:not([hidden]) + .pair figcaption {border:0;}
+main:has(.anmok-intro) figure[hidden] {display:none;}
+@media(min-width:52rem) {
+  body[data-tool="seme"] .model-references {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; align-items:start;}
+}
+
+@media(max-width:23rem) { .ws-skills a {font-size:.88rem;} }

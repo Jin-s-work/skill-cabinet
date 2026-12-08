@@ -31,24 +31,25 @@ figcaption {border-top:1px solid var(--line);padding:.55rem 0 .2rem}
 figcaption strong {font-size:1.12rem}
 @media(max-width:700px){.pair {grid-template-columns:1fr;gap:1.6rem}.pair figure {max-width:30rem} figure img {width:100%}.figure-links {display:flex;gap:1.1rem}.pair figure {scroll-margin-top:.5rem}}
 </style>
-<link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=1"></head>
-<body><main>
-<nav aria-label="작업실"><a href="./index.html#shelf">← 스킬 목록</a><a href="#local">내 화면에 적용하기</a></nav>
+<link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=1"><script defer src="workshop-nav.js?v=1"></script><script defer src="anmok-figures.js?v=1"></script></head>
+<body><workshop-header skill="anmok"><a href="index.html#shelf">스킬 목록</a></workshop-header><main>
 <header class="anmok-intro">
 <div><h1 lang="en">Anmok</h1><p class="korean-name">안목</p></div>
 <div><h2>서점 화면 전후 보기</h2><p>날짜를 고른 뒤, 긴 책 제목을 읽고 대기 신청을 하는 자리까지 두 화면을 비교해 보세요.</p>
-<div class="entry-actions"><a class="entry-primary" href="anmok-monthly.html">수정본에서 12월 6일 찾기</a><a href="#event">전후 화면 비교하기</a></div></div>
+<div class="entry-actions"><a class="entry-primary" href="anmok-monthly.html">수정본에서 12월 6일 찾기</a><a href="#event">전후 화면 비교하기</a><a href="#local">내 화면에 적용하기</a></div></div>
 </header>
 <section aria-labelledby="event"><h2 id="event">12월 6일 · 그림책 낭독회</h2>
 <p>두 화면 모두 15:00 회차 한 건, 대기 3명, 신청 전입니다. 각 화면을 열어 12월 6일을 고르면 같은 회차에서 모의 접수와 취소를 해 볼 수 있습니다.</p>
-<p class="figure-links"><a href="#original-figure">원본 이미지로</a><a href="#monthly-figure">수정본 이미지로</a></p>
+<div class="figure-switch" role="group" aria-label="같은 회차의 화면 선택" hidden>
+<button type="button" aria-controls="original-figure">원본 일정표</button>
+<button type="button" aria-controls="monthly-figure">수정본</button></div>
 <div class="pair">
-<figure id="original-figure"><figcaption><strong>원본</strong><a href="anmok-original.html">원본 열기</a></figcaption>
-<picture><source media="(max-width:700px)" srcset="assets/anmok/original-390.png"><img src="assets/anmok/original-1440.png" alt="원본. 날짜 필터와 전체 보기 다음에 날짜 탐색과 행사명이 이어진다."></picture></figure>
+<figure id="original-figure"><figcaption><strong>원본 일정표</strong><a href="anmok-original.html">원본 열기</a></figcaption>
+<picture><source media="(max-width:700px)" srcset="assets/anmok/original-390.png?v=interior1"><img src="assets/anmok/original-1440.png?v=interior1" alt="원본. 날짜 필터와 전체 보기 다음에 날짜 탐색과 행사명이 이어진다."></picture></figure>
 <figure id="monthly-figure"><figcaption><strong>수정본</strong><a href="anmok-monthly.html">수정본 열기</a></figcaption>
-<picture><source media="(max-width:700px)" srcset="assets/anmok/monthly-390.png"><img src="assets/anmok/monthly-1440.png" alt="수정본. 12월 낭독회 제목 곁에서 날짜를 고르고, 대기 3명과 대기 신청을 함께 읽는다."></picture></figure>
+<picture><source media="(max-width:700px)" srcset="assets/anmok/monthly-390.png?v=interior1"><img src="assets/anmok/monthly-1440.png?v=interior1" alt="수정본. 12월 낭독회 제목 곁에서 날짜를 고르고, 대기 3명과 대기 신청을 함께 읽는다."></picture></figure>
 </div>
-<p>390px에서는 6일에 닿는 Tab 입력이 6회에서 2회로 줄고 ‘손편지’가 한 어절로 읽힙니다. 1440px에서는 ‘대기 접수 중 (대기 3명)’이 한 줄에 놓입니다.</p>
+<p>원본 일정표에서는 시각 다음에 제목을 읽습니다. 수정본은 날짜를 먼저 고르면 그날의 제목 아래에서 대기 인원과 신청을 함께 볼 수 있습니다. <a href="anmok-reading.html">최초 원본 기록 열기</a></p>
 </section>
 <section class="local" id="local" aria-labelledby="use"><h2 id="use">내 화면 다듬기</h2>
 <p>안목 ZIP을 풀어 <code>anmok</code> 폴더를 로컬 에이전트의 스킬 폴더에 둡니다. 프로젝트에서 실행할 화면 파일을 지정하고, 사용자가 처음 할 일을 함께 적으세요.</p>

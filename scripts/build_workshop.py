@@ -34,7 +34,7 @@ def links(home, source):
 
 def write_anmok_zip(source, destination):
     patterns = ("SKILL.md", "references/*.md", "assets/OFL-SUIT.txt", "assets/suit-portfolio.woff2",
-                "examples/**/*.md", "examples/**/*.html", "tests/*.py", "tests/local-click.js", "tests/fixtures/*.json")
+                "examples/**/*.md", "examples/**/*.html", "examples/**/*.css", "tests/*.py", "tests/local-click.js", "tests/fixtures/*.json")
     files = sorted(path for pattern in patterns for path in source.glob(pattern) if path.is_file())
     with ZipFile(destination, "w") as archive:
         for path in files:

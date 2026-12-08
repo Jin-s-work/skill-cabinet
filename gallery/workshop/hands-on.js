@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const github = 'https://github.com/Jin-s-work/skill-cabinet/tree/main/';
 const tools = {
   dint: ['Dint', '프로젝트 메모를 하나 고르세요. 자기소개서 문항을 바꾸면 같은 경험에서 첫 문장이 어떻게 달라지는지 볼 수 있습니다.', '두 문장 대조하기', 'skills/dint'],
-  seme: ['Seme', '운영 메모에 물어볼 질문을 고르세요. 답을 열면 어떤 기록에서 나온 판단인지 따라갈 수 있습니다.', '질문에 답하기', 'skills/seme'],
+  seme: ['Seme', '운영 메모에 물어볼 질문을 고르세요. 답을 열면 어떤 기록에서 나온 판단인지 따라갈 수 있습니다.', '답과 근거 보기', 'skills/seme'],
   submission: ['Parcel', '표지에서 Pine 팀의 발표본을 고르세요. 빠진 팀원 명단을 보완하면 두 파일을 ZIP으로 받을 수 있습니다.', '제출 항목 찾기', 'skills/parcel']
 };
 const address = new URL(location.href);
@@ -174,7 +174,6 @@ async function start() {
     $('source-link').href = 'parcel.zip?v=members1';
     $('source-link').textContent = 'Parcel 스킬 받기';
   } else $('source-link').href = github + path;
-  document.querySelector('nav [data-tool="' + tool + '"]').setAttribute('aria-current', 'page');
   for (const panel of document.querySelectorAll('[data-panel]')) {
     panel.hidden = panel.dataset.panel !== tool;
     for (const control of panel.querySelectorAll('textarea,select')) control.disabled = panel.hidden;

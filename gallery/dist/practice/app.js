@@ -60,6 +60,10 @@ function navigate(focus=false) {
     history.replaceState(history.state, '', location.hash.replace('#skill/hunchrun', '#skill/ganum'));
   }
   const hash=location.hash.slice(1), id=hash.startsWith('skill/')?hash.slice(6).split('/')[0]:null;
+  const ganum = id === 'ganum';
+  document.body.classList.toggle('ganum-interior', ganum);
+  const header = document.querySelector('workshop-header');
+  if (header) header.hidden = !ganum;
   const section = hash.split('/')[2];
   const item=CATALOG.find(entry=>entry.id===id);
   details.querySelector('.result-reader')?.dispose();
@@ -98,6 +102,13 @@ function navigate(focus=false) {
     else if(hash!=='main')window.scrollTo(0,0);
   }
 }
+document.querySelector('.skip')?.addEventListener('click', event => {
+  if (!document.body.classList.contains('ganum-interior')) return;
+  event.preventDefault();
+  const main = document.getElementById('main');
+  main.focus();
+  main.scrollIntoView();
+});
 window.addEventListener('hashchange',()=>navigate(true));
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');

@@ -43,8 +43,10 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
   for (const change of packet.changes) {
     const row = document.createElement('fieldset');
     const title = document.createElement('legend');
-    title.textContent = change.id;
-    row.append(title);
+    title.textContent = change.reason;
+    const options = document.createElement('div');
+    options.className = 'word-options';
+    row.append(title, options);
     for (const [caption, value, chosen] of [
       ['원문 유지', change.before, false], ['수정문 사용', change.after, true]
     ]) {
@@ -60,10 +62,11 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
       const excerpt = document.createElement('span');
       excerpt.textContent = value;
       label.append(radio, name, excerpt);
-      row.append(label);
+      options.append(label);
     }
     const reason = document.createElement('p');
-    reason.textContent = change.rule_ids.join(' · ') + ' · ' + change.reason;
+    reason.className = 'rule-ref';
+    reason.textContent = [change.id, ...change.rule_ids].join(' · ');
     row.append(reason);
     const conflict = document.createElement('p');
     conflict.hidden = true;

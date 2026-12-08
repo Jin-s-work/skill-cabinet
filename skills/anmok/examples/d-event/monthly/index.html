@@ -140,6 +140,23 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   #demo-cursor { display: none; }
 }
+/* Seat availability belongs to its reading, alongside the next action. */
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; padding:.25rem 0; }
+.extra-filters { min-width:0; }
+.extra-filters[open], #empty { flex-basis:100%; }
+.extra-filters summary { min-height:44px; cursor:pointer; align-content:center; color:var(--ink); font-size:.93rem; }
+.extra-filters .filter-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem 1rem; padding:.25rem 0 .75rem; }
+.extra-filters label { display:grid; gap:.2rem; }
+.extra-filters select { min-height:44px; }
+#filter-summary { margin:0; font-size:.88rem; }
+.event-row { grid-template-columns:minmax(0,1fr); }
+.event-row .event-info { max-width:46rem; }
+.event-row .action { grid-column:1; display:flex; align-items:baseline; flex-wrap:wrap; gap:.18rem .9rem; border:0; padding:0; margin:.3rem 0 0; }
+.event-row .action [data-apply] { min-height:44px; margin:0; padding:.25rem .12rem; color:var(--red); background:transparent; border:0; font-weight:650; text-decoration:underline; text-underline-offset:.24em; }
+.event-row .action [aria-disabled=true] { color:var(--muted); text-decoration:none; }
+.event-row .action small, .event-row .action [role=status]:not(:empty) {flex-basis:100%;}
+.event-row .application, .event-row .booking {grid-column:1; max-width:42rem;}
+@media (max-width:40rem) { .event-row .action {row-gap:0;} }
 </style>
 </head>
 <body>
@@ -161,11 +178,12 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
   <small class="mock-note">직접 해보기 · 합성 데이터의 로컬 모의 접수입니다. 실제 신청·결제·문자 발송은 없으며 새로고침하면 초기화됩니다.</small>
 </header>
 <section class="filters" aria-label="일정 필터">
-<div class="filter-controls"><h2>일정 찾기</h2>
+<details class="extra-filters"><summary>월·날짜·접수 상태 변경</summary>
+<div class="filter-controls">
 <label>월 <select id="month"><option value="2026-12">2026년 12월</option><option value="2027-01">2027년 1월</option></select></label>
 <label>날짜 <select id="date"><option value="all">모든 날짜</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-13">2026-12-13</option><option value="2026-12-19">2026-12-19</option></select></label>
 <label>접수 상태 <select id="status"><option value="all">모든 상태</option><option value="open">신청 가능</option><option value="wait">대기 신청 가능</option><option value="closed">대기 마감</option></select></label>
-<button id="reset-filters" type="button">2026년 12월 전체 보기</button></div><p id="filter-summary" role="status"></p>
+<button id="reset-filters" type="button">2026년 12월 전체 보기</button></div></details><p id="filter-summary" role="status"></p>
 <div id="empty" hidden><h3>표시할 일정 0건</h3><p id="empty-reason">선택한 조건에 맞는 일정이 없습니다. 2026년 12월 전체 일정을 확인해 주세요.</p>
 <button id="empty-reset" type="button">2026년 12월 전체 보기</button></div>
 </section>
@@ -344,9 +362,9 @@ function filter(){
    if (link.hash === '#day-' + date) link.setAttribute('aria-current', 'true');
    else link.removeAttribute('aria-current');
  }
- const statusLabel={all:'모든 상태',open:'신청 가능',wait:'대기 신청 가능',closed:'대기 마감'}[status];
+ const statusLabel={all:'',open:'신청 가능',wait:'대기 신청 가능',closed:'대기 마감'}[status];
  $('month-subtitle').textContent=month.slice(0, 4) + '년';
- $('filter-summary').textContent=`${month} · ${date==='all'?'모든 날짜':date} · ${statusLabel} · ${count}건 표시`;
+ $('filter-summary').textContent=[date === 'all' ? '' : Number(date.slice(-2)) + '일', statusLabel, '낭독회 ' + count + '건'].filter(Boolean).join(' · ');
  $('empty-reason').textContent=month==='2027-01'?'2027년 1월에는 등록된 일정이 없습니다. 2026년 12월 전체 일정을 확인해 주세요.':'선택한 조건에 맞는 일정이 없습니다. 2026년 12월 전체 일정을 확인해 주세요.';
  document.querySelector('nav[aria-label="날짜 탐색"]').hidden=month!=='2026-12';
  // Do not strand keyboard focus inside a filtered-out event.
@@ -356,8 +374,8 @@ function reset(){ $('month').value='2026-12';$('date').value='all';$('status').v
 $('filter-summary').tabIndex=-1;
 $('month').addEventListener('change',()=>{$('date').value='all';filter();});
 for(const key of ['date','status'])$(key).addEventListener('change',filter);
-for(const key of ['reset-filters','empty-reset'])$(key).addEventListener('click',()=>{reset();$('month').focus();});
-$('other-dates').addEventListener('click',()=>{reset();$('date').focus();});
+for(const key of ['reset-filters','empty-reset'])$(key).addEventListener('click',()=>{reset();document.querySelector('.extra-filters summary').focus();});
+$('other-dates').addEventListener('click',()=>{reset();document.querySelector('.date-index a').focus();});
 document.querySelector('nav[aria-label="날짜 탐색"]').addEventListener('click',event=>{const a=event.target.closest('a');if(!a)return;event.preventDefault();$('date').value=a.getAttribute('href').slice(5);filter();const first=document.querySelector('article:not([hidden]) [data-apply]');first?.focus();});
 function clearError(id){$('error-'+id).textContent='';$('name-'+id).removeAttribute('aria-invalid');$('email-'+id).removeAttribute('aria-invalid');$('submit-'+id).textContent=id==='R2'?'모의 대기 신청 완료':'모의 신청 완료';}
 function focusResult(region){region.focus({preventScroll:true});region.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});}

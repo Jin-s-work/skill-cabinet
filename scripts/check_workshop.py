@@ -67,6 +67,46 @@ def check_shelf_alignment(send, endpoint, js):
         send(cdp, {'cmd': 'Emulation.clearDeviceMetricsOverride', 'params': {}})
 
 
+def check_skill_navigation(send, endpoint, base, js):
+    cdp = endpoint + '/goog/cdp/execute'
+    names = ['Ganum', 'Anmok', 'Dint', 'Seme', 'Parcel']
+    try:
+        for width in (320, 390, 1440):
+            send(cdp, {'cmd': 'Emulation.setDeviceMetricsOverride', 'params': {
+                'width': width, 'height': 900, 'mobile': False, 'deviceScaleFactor': 1}})
+            send(endpoint + '/url', {'url': base + 'practice/index.html#skill/hunchrun/personal'})
+            first = None
+            for index, name in enumerate(names):
+                if index:
+                    js("document.querySelectorAll('.ws-skills a')[arguments[0]].click()", index)
+                wait_for(lambda: js("return document.querySelector('.ws-skills [aria-current]')?.textContent") == name, name)
+                geometry = js("""
+                    const links = [...document.querySelectorAll('.ws-skills a')];
+                    return links.map(a => {
+                        const r = a.getBoundingClientRect();
+                        return [a.textContent, r.x, r.y, r.width, r.height];
+                    });
+                """)
+                assert [row[0] for row in geometry] == names
+                assert all(w >= 44 and h >= 44 for _, x, y, w, h in geometry), (width, geometry)
+                first = first or geometry
+                assert all(abs(a[1]-b[1]) <= 1 and abs(a[2]-b[2]) <= 1
+                           for a, b in zip(first, geometry)), (width, name, geometry)
+                assert js("return document.documentElement.scrollWidth <= innerWidth"), (width, name)
+                if name == 'Anmok':
+                    if width < 701:
+                        js("document.querySelector('[aria-controls=monthly-figure]').click()")
+                        assert js("return document.querySelector('#original-figure').hidden && !document.querySelector('#monthly-figure').hidden")
+                    else:
+                        assert js("return !document.querySelector('#monthly-figure').hidden && !document.querySelector('#original-figure').hidden")
+            send(endpoint + '/back', {})
+            assert js("return document.querySelector('.ws-skills [aria-current]').textContent") == 'Seme'
+    finally:
+        send(cdp, {'cmd': 'Emulation.clearDeviceMetricsOverride', 'params': {}})
+        send(endpoint + '/url', {'url': base})
+    print('PASS  다섯 작업실 메뉴 이동·배치와 안목 전후 전환 (320, 390, 1440px)')
+
+
 def check_anmok(send, endpoint, js):
     def element_id(selector):
         node = send(endpoint + '/element', {'using':'css selector', 'value':selector})
@@ -231,6 +271,7 @@ def verify(root, ganeum_only=False, anmok_only=False):
         send(endpoint + '/url', {'url':base})
         if not ganeum_only:
             check_shelf_alignment(send, endpoint, js)
+            check_skill_navigation(send, endpoint, base, js)
         assert js("return document.querySelector('a[href$=\"#skill/ganum/personal\"]').closest('li').querySelector('b').textContent") == 'Ganum · 실행 결과 예측 연습'
         js("document.querySelector('a[href$=\"#skill/ganum/personal\"]').click()")
         wait_for(lambda:js("return !!document.querySelector('#personal-example')"), "가늠 내 사례")

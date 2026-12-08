@@ -1,0 +1,23 @@
+/* Presentation of the time-first timetable in the workshop. The archived live example stays standalone. */
+body {background:#fbfaf7; color:#292b29; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,system-ui,sans-serif; word-break:keep-all;}
+main {max-width:64rem; padding:clamp(1.1rem,4vw,3.25rem);}
+header {border-bottom:1px solid #adb1a9;}
+h1 {font-family:inherit; font-weight:650; font-size:clamp(1.9rem,4vw,3rem); line-height:1.18; letter-spacing:-.035em;}
+h3 {max-width:33em; line-height:1.4;}
+.filter-controls {gap:.6rem 1.1rem; align-items:center;}
+.filter-controls label {display:flex; align-items:center; gap:.45rem;}
+.filter-controls select {border-radius:4px; background:#fff; min-height:44px; padding:.4rem;}
+.filters h2 {font-size:1rem; margin-bottom:.65rem;}
+#reset-filters {background:transparent; color:#365641; text-decoration:underline; min-height:44px;}
+#filter-summary {font-size:.9rem; color:#565c55;}
+.event-row {grid-template-columns:4.6rem minmax(0,1fr); gap:.4rem 1rem;}
+.event-row .action {grid-column:2; display:flex; align-items:center; flex-wrap:wrap; gap:.35rem 1rem; border:0; padding:0;}
+.event-row .action p {margin:0;}
+.event-row .action [data-apply] {background:transparent; color:#254d38; font-weight:650; text-decoration:underline; text-underline-offset:.25em; min-height:44px; padding:.35rem .15rem;}
+.event-row .action [aria-disabled=true] {color:#555; text-decoration:none;}
+.action small {flex-basis:100%;}
+@media(max-width:40rem) {
+  .filter-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .filter-controls label {display:grid;gap:.15rem;}
+  .event-row {display:block;}
+}
