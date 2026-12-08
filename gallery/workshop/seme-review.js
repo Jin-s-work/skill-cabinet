@@ -199,11 +199,21 @@ async function startSemeReview({read, invalidate, execute}) {
     id('review-heading').focus();
   }
 
-  function addCitation(row, citation) {
-    row.append(document.createTextNode(cite(citation)));
+  function addCitation(row, citation, separate = false) {
+    if (separate) {
+      const quote = node('blockquote', '“' + citation.quote + '”');
+      row.append(quote);
+    } else row.append(document.createTextNode(cite(citation)));
     const target = id('memo-' + citation.source);
-    if (!target || target.dataset.quote !== citation.quote) return;
+    if (!target || target.dataset.quote !== citation.quote) {
+      if (separate) row.append(node('small', citation.source + ' · ' + citation.locator));
+      return;
+    }
     const link = node('a', citation.source === 'X1' ? '추가 기록 X1 열기' : '기준 메모 ' + citation.source + ' 열기');
+    if (separate) {
+      link.textContent = citation.locator.includes(citation.source)
+        ? citation.locator + ' 열기' : citation.source + ' · ' + citation.locator + ' 열기';
+    }
     link.href = '#' + target.id;
     link.onclick = event => {
       event.preventDefault();
@@ -219,7 +229,7 @@ async function startSemeReview({read, invalidate, execute}) {
     const pending = result.pending_facts || [];
     const titles = {ambiguous:'모호한 별칭 · 문맥이 필요합니다', conflict:'충돌 · 참과 거짓의 근거가 함께 있습니다',
       unknown:pending.length ? '확인 전 사실 · 판정 보류' : '자료 부족 · 기록에서 확인할 수 없습니다',
-      supported:result.value === false ? '명시적 거짓 · 반대 기록이 있습니다' : '근거를 찾았습니다'};
+      supported:result.value === false ? '명시적 거짓 · 반대 기록이 있습니다' : result.value === true ? '답은 참입니다' : '근거를 찾았습니다'};
     if (result.candidates?.length) {
       evidence.append(node('p', '해당하는 개념 · ' + result.candidates.map(label).join(', ')));
       if (result.status === 'ambiguous') evidence.append(node('p', '어느 뜻인지 좁히려면 이 표현이 나온 문맥이 필요합니다.'));
@@ -257,29 +267,32 @@ async function startSemeReview({read, invalidate, execute}) {
       const group = node('section', '');
       group.className = 'proof';
       group.append(node('h3', (proof.value ? '참 근거' : '거짓 근거') + (proof.rule ? ' · 규칙 ' + proof.rule : ' · 직접 사실')));
+      const steps = node('ol', '');
       for (const step of proof.steps) {
-        const row = node('p', '');
+        const row = node('li', '');
+        const head = node('div', '');
+        head.className = 'proof-relation';
         if (step.kind === 'fact') {
-          if (sample.value === fileKey) {
-            row.append(step.id + ' · ');
-          } else {
+          head.append(node('strong', step.labels.join(' → ')));
+          if (sample.value === fileKey) head.append(node('small', step.id));
+          else {
             const button = node('button', step.id + ' 검토');
             button.type = 'button';
             button.onclick = () => openFact(step.id, button);
-            row.append(button);
+            head.append(button);
           }
-          row.append(step.labels.join(' → '));
         } else {
           const [left, right, conclusion] = step.labels;
-          row.append(step.id + ' · ' + left + ' + ' + right + ' → ' + conclusion);
+          head.append(node('strong', left + ' + ' + right + ' → ' + conclusion), node('small', step.id));
         }
-        row.append(document.createElement('br'));
-        addCitation(row, step.citation);
-        group.append(row);
+        row.append(head);
+        addCitation(row, step.citation, true);
+        steps.append(row);
       }
+      group.append(steps);
       evidence.append(group);
     }
-    return {title:titles[result.status], summary:question + ' · ' + result.question_id + ' · ' + version() + ' · ' + modelId.slice(0, 12)};
+    return {title:titles[result.status], summary:question, metadata:version(), identifiers:'질문 ID · ' + result.question_id + ' / 모델 · ' + modelId.slice(0, 12)};
   }
 
   async function change(action, decision) {

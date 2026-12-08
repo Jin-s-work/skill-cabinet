@@ -157,6 +157,24 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 .event-row .action small, .event-row .action [role=status]:not(:empty) {flex-basis:100%;}
 .event-row .application, .event-row .booking {grid-column:1; max-width:42rem;}
 @media (max-width:40rem) { .event-row .action {row-gap:0;} }
+/* The form and its receipt sit with the chosen reading. */
+.event-row :is(.application,.booking) {
+  width:100%; max-width:38rem; margin:1.1rem 0 .4rem; padding:1.3rem 0 .15rem;
+  border:0; border-top:1px solid var(--line); background:transparent;
+}
+.event-row :is(.application,.booking) h3 {margin:0; font:650 clamp(1.25rem,3vw,1.65rem)/1.4 var(--display); letter-spacing:-.025em;}
+.event-row :is(.form-event,.booked-event) {max-width:32em; margin:.45rem 0 .65rem; line-height:1.64; font-size:1rem; text-wrap:pretty;}
+.event-row :is(.form-event + p,.booking-note) {font-size:.89rem; line-height:1.6; color:var(--muted);}
+.event-row .application label {margin:.8rem 0 .25rem; font-weight:580;}
+.event-row .application input {width:100%; max-width:28rem; min-height:44px; border-radius:.6rem; padding:.5rem .75rem; background:#fffdfa;}
+.event-row .form-actions {display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1rem; margin-top:1rem;}
+.event-row .form-actions button, .event-row .booking button {border-radius:.85rem; min-height:44px; margin:0;}
+.event-row :is([data-dismiss],[data-cancel]) {background:transparent; color:var(--red); border:1px solid currentColor; text-decoration:none;}
+.visit-info {display:grid; grid-template-columns:max-content 1fr; gap:.25rem 1rem; margin:1rem 0; font-size:.97rem;}
+.visit-info dt {color:var(--muted);}.visit-info dd {margin:0;}
+.event-row .booking:focus {outline:none;}
+.event-row .booking:focus-visible h3 {width:fit-content; outline:2px solid #265b70; outline-offset:3px; border-radius:.25rem;}
+.event-row .booking .booking-note {margin:.6rem 0 .7rem;}
 </style>
 </head>
 <body>
@@ -202,7 +220,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 <blockquote><span data-field="excerpt" data-value="&quot;불을 끄기 전에 창문을 한 번 더 닦았다. 내일 아침에는 누가 먼저 이 유리를 볼지 궁금했다.&quot;">불을 끄기 전에 창문을 한 번 더 닦았다. 내일 아침에는 누가 먼저 이 유리를 볼지 궁금했다.</span></blockquote>
 </details>
 <span hidden data-field="id" data-value="&quot;R1&quot;"></span>
-<form id="form-R1" class="application" hidden novalidate aria-labelledby="form-title-R1"><h3 id="form-title-R1">겨울 창가에서 읽는 짧은 소설 · 로컬 신청</h3><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
+<form id="form-R1" class="application" hidden novalidate aria-labelledby="form-title-R1 title-R1"><h3 id="form-title-R1">모의 신청</h3><p class="form-event">겨울 창가에서 읽는 짧은 소설</p><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
 <label for="name-R1">이름</label>
 <input id="name-R1" name="name" autocomplete="off" required maxlength="80" aria-describedby="error-R1">
 <label for="email-R1">이메일</label>
@@ -227,7 +245,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 <blockquote><span data-field="excerpt" data-value="&quot;고양이는 우표 대신 발자국을 찍었다. 우체국 직원은 그 편지가 어디로 가는지 묻지 않았다.&quot;">고양이는 우표 대신 발자국을 찍었다. 우체국 직원은 그 편지가 어디로 가는지 묻지 않았다.</span></blockquote>
 </details>
 <span hidden data-field="id" data-value="&quot;R2&quot;"></span>
-<form id="form-R2" class="application" hidden novalidate aria-labelledby="form-title-R2"><h3 id="form-title-R2">아이와 어른이 같은 페이지를 번갈아 읽는 오후 — 그림책 『고양이가 우체국에 간 날』 함께 읽기와 손편지 쓰기 · 로컬 대기 신청</h3><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
+<form id="form-R2" class="application" hidden novalidate aria-labelledby="form-title-R2 title-R2"><h3 id="form-title-R2">모의 대기 신청</h3><p class="form-event">아이와 어른이 같은 페이지를 번갈아 읽는 오후 — 그림책 『고양이가 우체국에 간 날』 함께 읽기와 손편지 쓰기</p><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
 <label for="name-R2">이름</label>
 <input id="name-R2" name="name" autocomplete="off" required maxlength="80" aria-describedby="error-R2">
 <label for="email-R2">이메일</label>
@@ -252,7 +270,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 <blockquote><span data-field="excerpt" data-value="&quot;말을 줄이면 밤이 길어진다. 나는 쉼표 하나를 남겨 두고 너를 기다렸다.&quot;">말을 줄이면 밤이 길어진다. 나는 쉼표 하나를 남겨 두고 너를 기다렸다.</span></blockquote>
 </details>
 <span hidden data-field="id" data-value="&quot;R3&quot;"></span>
-<form id="form-R3" class="application" hidden novalidate aria-labelledby="form-title-R3"><h3 id="form-title-R3">시를 소리 내어 읽는 밤 · 로컬 신청</h3><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
+<form id="form-R3" class="application" hidden novalidate aria-labelledby="form-title-R3 title-R3"><h3 id="form-title-R3">모의 신청</h3><p class="form-event">시를 소리 내어 읽는 밤</p><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
 <label for="name-R3">이름</label>
 <input id="name-R3" name="name" autocomplete="off" required maxlength="80" aria-describedby="error-R3">
 <label for="email-R3">이메일</label>
@@ -277,7 +295,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 <blockquote><span data-field="excerpt" data-value="&quot;같은 길을 세 번 걸으면 세 번째에는 간판보다 사람의 걸음이 먼저 보인다.&quot;">같은 길을 세 번 걸으면 세 번째에는 간판보다 사람의 걸음이 먼저 보인다.</span></blockquote>
 </details>
 <span hidden data-field="id" data-value="&quot;R4&quot;"></span>
-<form id="form-R4" class="application" hidden novalidate aria-labelledby="form-title-R4"><h3 id="form-title-R4">아침 산책 에세이 낭독 · 로컬 신청</h3><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
+<form id="form-R4" class="application" hidden novalidate aria-labelledby="form-title-R4 title-R4"><h3 id="form-title-R4">모의 신청</h3><p class="form-event">아침 산책 에세이 낭독</p><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
 <label for="name-R4">이름</label>
 <input id="name-R4" name="name" autocomplete="off" required maxlength="80" aria-describedby="error-R4">
 <label for="email-R4">이메일</label>
@@ -300,7 +318,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 <blockquote><span data-field="excerpt" data-value="&quot;그 나라 말에는 &#x27;첫눈&#x27;이라는 단어가 없었다. 대신 사람들은 그날을 &#x27;창문을 여는 날&#x27;이라고 불렀다.&quot;">그 나라 말에는 &#x27;첫눈&#x27;이라는 단어가 없었다. 대신 사람들은 그날을 &#x27;창문을 여는 날&#x27;이라고 불렀다.</span></blockquote>
 </details>
 <span hidden data-field="id" data-value="&quot;R5&quot;"></span>
-<form id="form-R5" class="application" hidden novalidate aria-labelledby="form-title-R5"><h3 id="form-title-R5">번역가와 함께 읽는 단편 · 로컬 신청</h3><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
+<form id="form-R5" class="application" hidden novalidate aria-labelledby="form-title-R5 title-R5"><h3 id="form-title-R5">모의 신청</h3><p class="form-event">번역가와 함께 읽는 단편</p><p>예시용 이름과 이메일만 입력해 주세요. 1명 신청을 연습하는 화면이며, 입력한 내용은 이 화면에서만 유지되고 새로고침하면 사라집니다.</p>
 <label for="name-R5">이름</label>
 <input id="name-R5" name="name" autocomplete="off" required maxlength="80" aria-describedby="error-R5">
 <label for="email-R5">이메일</label>
@@ -394,6 +412,12 @@ for(const e of events){
   const form=$('form-'+e.id);clearError(e.id);form.hidden=false;$('name-'+e.id).focus();
  });
  const form=$('form-'+e.id);if(!form)continue;
+ form.addEventListener('input',()=>{
+  const name=$('name-'+e.id),email=$('email-'+e.id);
+  if(name.value.trim())name.removeAttribute('aria-invalid');
+  if(email.value.trim() && email.validity.valid)email.removeAttribute('aria-invalid');
+  if(name.value.trim() && email.value.trim() && email.validity.valid && $('error-'+e.id).textContent==='이름과 올바른 이메일을 입력해 주세요.') clearError(e.id);
+ });
  document.querySelector(`[data-dismiss="${e.id}"]`).addEventListener('click',()=>close(e.id));
  form.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.isComposing){event.preventDefault();close(e.id);}});
  let processing=false;
@@ -412,11 +436,16 @@ for(const e of events){
   const record={type,rank};bookings.set(e.id,record);button.textContent=rank?'대기 순번 보기':'신청 결과 보기';button.setAttribute('aria-label',e.title+' '+button.textContent);
   const result=document.createElement('section');result.id='booking-'+e.id;result.className='booking';result.tabIndex=-1;result.setAttribute('role','region');result.setAttribute('aria-labelledby','booking-title-'+e.id);
   const heading=document.createElement('h3');heading.id='booking-title-'+e.id;heading.textContent=rank?`모의 대기 신청 완료 · 대기 ${rank}번`:'모의 신청 완료';
-  const text=document.createElement('p');text.textContent=`${name.value} · ${e.title} · ${e.date} ${e.time} · ${e.venue}`;
-  const note=document.createElement('p');note.textContent='실제 신청·결제·문자 발송은 없습니다. 새로고침하면 이 모의 접수는 사라집니다.';
+  const text=document.createElement('p');text.className='booked-event';text.textContent=e.title;
+  const visit=document.createElement('dl');visit.className='visit-info';
+  for(const [term,value] of [['일시',e.date+' '+e.time],['장소',e.venue],['신청자',name.value]]){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=term;dd.textContent=value;visit.append(dt,dd);
+  }
+  const note=document.createElement('p');note.className='booking-note';note.textContent='실제 신청·결제·문자 발송은 없습니다. 새로고침하면 이 모의 접수는 사라집니다.';
   const cancel=document.createElement('button');cancel.type='button';cancel.dataset.cancel=e.id;cancel.textContent='모의 '+type+' 취소';cancel.setAttribute('aria-label',e.title+' 모의 '+type+' 취소');
   cancel.addEventListener('click',()=>{bookings.delete(e.id);button.textContent=e.remaining>0?'신청':'대기 신청';button.setAttribute('aria-label',e.title+' '+button.textContent);result.remove();updateCounts(e);$('result-'+e.id).textContent='모의 '+type+'을 취소했습니다. 다시 신청할 수 있습니다.';button.focus();});
-  result.append(heading,text,note,cancel);form.after(result);form.hidden=true;$('result-'+e.id).textContent='';updateCounts(e);focusResult(result);end();
+  result.append(heading,text,visit,note,cancel);form.after(result);form.hidden=true;$('result-'+e.id).textContent='';updateCounts(e);focusResult(result);end();
  });
 }
 filter();

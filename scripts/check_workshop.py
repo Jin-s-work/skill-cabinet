@@ -260,6 +260,9 @@ def verify(root, ganeum_only=False, anmok_only=False):
             wait_for(lambda:js("return !document.querySelector('#dint-rows [name=C1][value=use]').disabled"), "Dint release")
             choose('C1', 'original')
             examples = Path(__file__).resolve().parents[1] / 'examples/dint'
+            packet = json.loads((examples / 'packet.json').read_text())
+            shown = js("return [...document.querySelectorAll('#dint-rows .word-options label > span')].map(n => n.textContent)")
+            assert shown == [change[key] for change in packet['changes'] for key in ('before', 'after')]
             assert verdict(0).encode() == (examples / 'cli-approved.txt').read_bytes()
             choose('C1', 'use')
             choose('C2', 'original')
@@ -279,6 +282,9 @@ def verify(root, ganeum_only=False, anmok_only=False):
             open_tool('seme')
             answer = evaluate()
             assert answer['status'] == 'supported' and answer['value'] is True
+            assert js("return document.activeElement.id") == 'result-title'
+            quotes = js("return [...document.querySelectorAll('#evidence .proof blockquote')].map(n => n.textContent)")
+            assert quotes == ['“' + step['citation']['quote'] + '”' for proof in answer['proofs'] for step in proof['steps']]
             assert {'L2','L3','L7'} == {s['source'] for p in answer['proofs'] for s in p['sources']}
             assert js("return document.querySelector('#memo-excerpt').textContent === document.querySelector('#memo-L1').dataset.quote")
             js("document.querySelector('#evidence a[href*=memo-L2]').click()")

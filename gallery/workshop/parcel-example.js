@@ -130,6 +130,7 @@ function startParcelExample() {
   };
   preview.onclick = async () => {
     if (preview.disabled) return;
+    const followResult = document.activeElement === preview;
     const ticket = ++revision;
     clearResult();
     const choice = selected;
@@ -141,6 +142,8 @@ function startParcelExample() {
       if (revision !== ticket) return;
       const rows = el('ul');
       const members = [];
+      const hashes = el('details');
+      hashes.append(el('summary', '파일별 SHA-256 확인'));
       for (const [source, name, file] of [[choice.path, pdfName, pdf], [csv.path, csv.path, includedRoster]]) {
         const row = el('li');
         const member = zip.prefix + '/' + name;
@@ -149,10 +152,11 @@ function startParcelExample() {
         row.dataset.source = source;
         row.dataset.sha256 = file.hash;
         row.dataset.bytes = String(file.bytes.byteLength);
-        row.append(el('strong', member), el('span', '선택한 파일 · ' + source + ' · ' + file.bytes.byteLength.toLocaleString('ko-KR') + '바이트'));
-        const details = el('details');
-        details.append(el('summary', '내용 해시 보기'), el('code', file.hash));
-        row.append(details);
+        row.append(el('strong', member), el('small', file.bytes.byteLength.toLocaleString('ko-KR') + '바이트'),
+          el('span', '원본 · ' + source));
+        const fingerprint = el('p');
+        fingerprint.append(el('span', member), el('code', file.hash));
+        hashes.append(fingerprint);
         rows.append(row);
       }
       const data = await runCabinetExample({tool:'submission', action:'example_zip', members});
@@ -160,9 +164,13 @@ function startParcelExample() {
       download.href = URL.createObjectURL(new Blob([Uint8Array.from(data)], {type:'application/zip'}));
       download.download = zip.name;
       download.hidden = false;
-      get('list').replaceChildren(rows);
+      const heading = el('h4', zip.name);
+      heading.append(el('small', '파일 ' + members.length + '개'));
+      heading.tabIndex = -1;
+      get('list').replaceChildren(heading, rows, hashes);
       get('list').hidden = false;
       get('status').textContent = zip.name + ' · 파일 ' + members.length + '개. ZIP을 내려받을 수 있습니다.';
+      if (followResult && (document.activeElement === preview || document.activeElement === document.body)) heading.focus();
     } catch (error) {
       if (revision === ticket) {
         clearResult();

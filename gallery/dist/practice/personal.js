@@ -66,16 +66,35 @@ function savePersonal(data) {
   }
 }
 
-function personalFeedback(c, answer, title = '입력 기준 판정') {
+function personalCategory(c) {
+  return c.allowed.includes(c.after) ? '정답 유지' : '새 오답';
+}
+
+function personalFeedback(c, answer) {
   const afterAllowed = c.allowed.includes(c.after);
-  const category = afterAllowed ? '정답 유지' : '새 오답';
-  return `<section class="feedback"><h3>${title} · <span data-category>${category}</span></h3>
+  const category = personalCategory(c);
+  return `<section class="feedback"><h3>입력 기준 판정 · <span data-category>${category}</span></h3>
     <dl><dt>허용하는 기능</dt><dd>${c.allowed.map(esc).join(' · ')}</dd>
     <dt>변경 전 · ${esc(c.before)}</dt><dd>허용 목록에 있음</dd>
     <dt>변경 후 · ${esc(c.after)}</dt><dd>허용 목록에 ${afterAllowed ? '있음' : '없음'}</dd>
     <dt>내 첫 예측</dt><dd data-prediction>${esc(answer.prediction)}</dd>
     <dt>판정과 대조</dt><dd data-match>${answer.prediction === category ? '첫 예측과 일치' : '첫 예측과 다름'}</dd>
     <dt>내 첫 이유</dt><dd class="first-reason">${esc(answer.reason)}</dd></dl></section>`;
+}
+
+function personalComparison(original, paired, first, second) {
+  const column = (label, c) => `<th scope="col">${label}<strong data-category>${personalCategory(c)}</strong></th>`;
+  const cells = (attr, a, b) => [a,b].map(value => `<td ${attr}>${esc(value)}</td>`).join('');
+  const membership = (c, name) => c.allowed.includes(name) ? '허용' : '불허';
+  const match = (c, a) => a.prediction === personalCategory(c) ? '일치' : '다름';
+  return `<table class="personal-comparison" aria-labelledby="personal-heading">
+    <thead><tr><td></td>${column('원본', original)}${column('짝문제', paired)}</tr></thead>
+    <tbody><tr><th scope="row">첫 예측</th>${cells('data-prediction', first.prediction, second.prediction)}</tr>
+      <tr><th scope="row">판정과 대조</th>${cells('data-match', match(original, first), match(paired, second))}</tr>
+      <tr><th scope="row">첫 이유</th>${cells('class="first-reason"', first.reason, second.reason)}</tr>
+      <tr><th scope="row">허용 목록</th>${cells('', original.allowed.join(' · '), paired.allowed.join(' · '))}</tr>
+      <tr><th scope="row">변경 전<br>${esc(original.before)}</th>${cells('', membership(original, original.before), membership(paired, paired.before))}</tr>
+      <tr><th scope="row">변경 후<br>${esc(original.after)}</th>${cells('', membership(original, original.after), membership(paired, paired.after))}</tr></tbody></table>`;
 }
 
 function appendPersonalAnswer(body, state, render) {
@@ -256,8 +275,7 @@ function renderPersonal(body) {
         body.insertAdjacentHTML('beforeend', '<p>같은 탭에서 다시 열면 쓰던 예측과 이유를 이어갈 수 있어요.</p>');
         appendPersonalAnswer(body, state, render);
       } else if (pair) {
-        body.insertAdjacentHTML('beforeend', `<div class="personal-pair personal-comparison">
-          ${personalFeedback(c, state.first_answer, '원본')}${personalFeedback(current, answer, '짝문제')}</div>`);
+        body.insertAdjacentHTML('beforeend', personalComparison(c, current, state.first_answer, answer));
       } else {
         body.insertAdjacentHTML('beforeend', personalFeedback(c, answer));
         appendPairEditor(body, state, render);

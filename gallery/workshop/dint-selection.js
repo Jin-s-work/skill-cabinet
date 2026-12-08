@@ -40,15 +40,40 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
     catch { pinMessage.textContent = '이 탭에서만 적용했습니다. 새로 열면 다시 지정해 주세요.'; }
   }
 
+  function firstChangedWords(before, after) {
+    const parts = [before, after].map(line => line.match(/\s+|\S+/gu) || []);
+    const [left, right] = parts;
+    const common = Math.min(left.length, right.length);
+    let start = 0;
+    while (start < common && left[start] === right[start]) start++;
+    let end = 0;
+    while (start + end < common && left[left.length - end - 1] === right[right.length - end - 1]) end++;
+    return parts.map(words => {
+      const line = document.createElement('span');
+      const first = words.findIndex((word, i) => i >= start && i < words.length - end && /\S/u.test(word));
+      if (first < 0) line.textContent = words.join('');
+      else {
+        const accent = document.createElement('strong');
+        accent.textContent = words[first];
+        line.append(words.slice(0, first).join(''), accent, words.slice(first + 1).join(''));
+      }
+      return line;
+    });
+  }
+
   for (const change of packet.changes) {
     const row = document.createElement('fieldset');
     const title = document.createElement('legend');
-    title.textContent = change.reason;
+    const reference = document.createElement('small');
+    reference.className = 'rule-ref';
+    reference.textContent = [change.id, ...change.rule_ids].join(' · ');
+    title.append(reference, change.reason);
     const options = document.createElement('div');
     options.className = 'word-options';
     row.append(title, options);
-    for (const [caption, value, chosen] of [
-      ['원문 유지', change.before, false], ['수정문 사용', change.after, true]
+    const [before, after] = firstChangedWords(change.before, change.after);
+    for (const [caption, excerpt, chosen] of [
+      ['원문 유지', before, false], ['수정문 사용', after, true]
     ]) {
       const label = document.createElement('label');
       const radio = document.createElement('input');
@@ -59,15 +84,9 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
       radio.checked = chosen === use;
       const name = document.createElement('b');
       name.textContent = caption;
-      const excerpt = document.createElement('span');
-      excerpt.textContent = value;
       label.append(radio, name, excerpt);
       options.append(label);
     }
-    const reason = document.createElement('p');
-    reason.className = 'rule-ref';
-    reason.textContent = [change.id, ...change.rule_ids].join(' · ');
-    row.append(reason);
     const conflict = document.createElement('p');
     conflict.hidden = true;
     row.append(conflict);

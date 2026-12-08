@@ -97,13 +97,13 @@ function requestData() {
 }
 function show(result, modelId) {
   const lines = [];
-  let title, summary;
+  let title, summary, metadata, identifiers;
   if (tool === 'dint') {
     title = ['대조 범위에서 사실 일치', '원문과 달라진 내용 발견', '사람의 확인 필요'][result.exit];
     summary = result.exit === 1 ? '원문에서 맡은 사람, 행동, 숫자와 바뀐 문장을 대조해 보세요.' : result.exit === 2 ? '현재 검사 규칙으로는 두 문장의 의미 보존을 확정하기 어렵습니다.' : '지원하는 표현 범위에서 역할과 사실을 대조했습니다.';
     lines.push('경험 원문 · ' + $('source').value, '다듬은 문장 · ' + $('body').value);
   } else if (tool === 'seme') {
-    ({title, summary} = seme.answer(result, $('question').selectedOptions[0].textContent, modelId));
+    ({title, summary, metadata, identifiers} = seme.answer(result, $('question').selectedOptions[0].textContent, modelId));
   } else {
     title = '찾은 제출 항목 ' + result.requirements.length + '건';
     summary = '원문과 대조해 준비할 자료를 확인하세요.';
@@ -112,6 +112,13 @@ function show(result, modelId) {
   }
   $('result-title').textContent = title;
   $('summary').textContent = summary;
+  $('result-reference').hidden = !identifiers;
+  $('result-reference').textContent = identifiers || '';
+  if (metadata) {
+    const source = document.createElement('small');
+    source.textContent = metadata;
+    $('summary').append(source);
+  }
   if (tool === 'submission') {
     const items = document.createElement('ol');
     for (const requirement of result.requirements) {
@@ -130,8 +137,9 @@ function show(result, modelId) {
   } else if (tool !== 'seme') $('evidence').replaceChildren(...lines.map(line => {const p = document.createElement('p');p.textContent = line;return p;}));
   $('raw').textContent = JSON.stringify(result, null, 2);
   $('outcome').hidden = false;
-  $('outcome').focus({preventScroll:true});
-  $('outcome').scrollIntoView({block:'nearest'});
+  const target = tool === 'seme' ? $('result-title') : $('outcome');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:tool === 'seme' ? 'start' : 'nearest'});
 }
 function invalidate() {
   generation++;
