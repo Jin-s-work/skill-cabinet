@@ -220,12 +220,22 @@ def scan_files(doc):
     finally:os.close(fd)
     doc['files']=files;doc['excluded']=excluded;doc['diagnostics']=[{'code':'parser_unavailable' if str(f['parser_error']).startswith('parser_unavailable:') else 'parser_error','path':f['path'],'message':f['parser_error']} for f in files if f.get('parser_error')]
     doc['diagnostics'] += [{'code':'read_error','path':f['path'],'message':'파일 판독 실패: '+f.get('error','')} for f in excluded if f['reason']=='read_error']
-    groups={}
-    for f in files:groups.setdefault(f['sha256'],[]).append(f['path'])
-    doc['aliases']=[{'sha256':k,'paths':v} for k,v in groups.items() if len(v)>1]
-    names={}
-    for f in files:names.setdefault(Path(f['path']).name,[]).append(f)
-    doc['same_name_different_content']=[{'name':name,'paths':[x['path'] for x in fs]} for name,fs in names.items() if len({x['sha256'] for x in fs})>1]
+    doc.update(file_groups(files))
+
+
+def file_groups(files):
+    by_hash, by_name = {}, {}
+    for file in files:
+        by_hash.setdefault(file['sha256'], []).append(file['path'])
+        by_name.setdefault(Path(file['path']).name, []).append(file)
+    return {
+        'aliases': [{'sha256': digest, 'paths': paths} for digest, paths in by_hash.items() if len(paths) > 1],
+        'same_name_different_content': [
+            {'name': name, 'paths': [file['path'] for file in group]}
+            for name, group in by_name.items() if len({file['sha256'] for file in group}) > 1
+        ],
+    }
+
 
 def recompute(doc):
     upstream=doc['upstream'];previous={x['id']:x for x in doc.get('items',[])};items=[];forms=[]
@@ -260,6 +270,7 @@ def recompute(doc):
                     if bad:candidate['unfavorable'].append('크기 조건 불일치')
                     else:candidate['favorable'].append('크기 조건 충족')
             item['candidates'].append(candidate)
+        item.update(file_groups(item['candidates']))
         if selection:
             if selection.get('decision')=='none':
                 reviewed=set(selection.get('reviewed_hashes',[]));new={c['sha256'] for c in item['candidates']}-reviewed

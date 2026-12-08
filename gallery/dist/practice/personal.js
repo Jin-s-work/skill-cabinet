@@ -82,12 +82,16 @@ function personalFeedback(c, answer) {
     <dt>내 첫 이유</dt><dd class="first-reason">${esc(answer.reason)}</dd></dl></section>`;
 }
 
-function personalComparison(original, paired, first, second) {
+function personalComparison(original, paired, first, second, changedLabel) {
   const column = (label, c) => `<th scope="col">${label}<strong data-category>${personalCategory(c)}</strong></th>`;
   const cells = (attr, a, b) => [a,b].map(value => `<td ${attr}>${esc(value)}</td>`).join('');
   const membership = (c, name) => c.allowed.includes(name) ? '허용' : '불허';
   const match = (c, a) => a.prediction === personalCategory(c) ? '일치' : '다름';
-  return `<table class="personal-comparison" aria-labelledby="personal-heading">
+  const prior = personalCategory(original), next = personalCategory(paired);
+  const reason = prior !== next
+    ? `변경 후 선택 ‘${original.after}’의 허용 여부가 바뀌어 판정이 ‘${prior}’ → ‘${next}’ 순으로 바뀌었습니다.`
+    : `‘${changedLabel}’을 바꿔도 변경 후 선택 ‘${original.after}’은 계속 ${membership(paired, paired.after)} 상태여서 ‘${prior}’ 판정이 유지됩니다.`;
+  return `<p data-pair-effect>${esc(reason)}</p><table class="personal-comparison" aria-labelledby="personal-heading">
     <thead><tr><td></td>${column('원본', original)}${column('짝문제', paired)}</tr></thead>
     <tbody><tr><th scope="row">첫 예측</th>${cells('data-prediction', first.prediction, second.prediction)}</tr>
       <tr><th scope="row">판정과 대조</th>${cells('data-match', match(original, first), match(paired, second))}</tr>
@@ -275,7 +279,7 @@ function renderPersonal(body) {
         body.insertAdjacentHTML('beforeend', '<p>같은 탭에서 다시 열면 쓰던 예측과 이유를 이어갈 수 있어요.</p>');
         appendPersonalAnswer(body, state, render);
       } else if (pair) {
-        body.insertAdjacentHTML('beforeend', personalComparison(c, current, state.first_answer, answer));
+        body.insertAdjacentHTML('beforeend', personalComparison(c, current, state.first_answer, answer, pair.label));
       } else {
         body.insertAdjacentHTML('beforeend', personalFeedback(c, answer));
         appendPairEditor(body, state, render);

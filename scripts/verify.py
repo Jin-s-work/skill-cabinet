@@ -99,7 +99,7 @@ def personal_practice(directory):
         check(json.loads(run(script, "resume", *session)) == answer, "invalid edits must preserve original")
         change = ["--remove" if allowed else "--add", "할 일 추출"]
         draft = json.loads(run(script, "pair", *session, *change))
-        check(draft["pair"]["status"] == "waiting" and "category" not in draft["pair"], "pair verdict hidden")
+        check(draft["pair"]["status"] == "waiting" and "category" not in draft["pair"] and "effect" not in draft["pair"], "pair verdict hidden")
         check(json.loads(run(script, "submit", *session, "--reason", "원본 재시도")) == draft,
               "original retry must not answer the pair")
         check(json.loads(run(script, "submit-pair", *session, "--prediction", "모름", "--reason", "  ")) == draft,
@@ -108,10 +108,18 @@ def personal_practice(directory):
         pair = completed.pop("pair")
         check(pair["membership"] == dict(original_allowed=bool(allowed), paired_allowed=not allowed),
               "changed feature membership from both actual allowlists")
+        check(pair["effect"]["verdict_changed"] and "할 일 추출" in pair["effect"]["reason"], "pair decision explained")
         check(completed == answer and pair["category"] == ("새 오답" if allowed else "정답 유지") and
               pair["first_answer"]["reason"] == "두 번째 이유", "pair must preserve both answers")
         for cmd in (["resume"], ["pair", *change], ["submit-pair", "--prediction", "새 오답", "--reason", "재시도"]):
             check(json.loads(run(script, cmd[0], *session, *cmd[1:])) == dict(answer, pair=pair), "pair retry/resume")
+    extra = ["--session", directory / "personal-unrelated.json"]
+    run(script, "start", *extra, *case, "--allow", "문서 요약")
+    run(script, "submit", *extra, "--prediction", "새 오답", "--reason", "원본 이유")
+    run(script, "pair", *extra, "--add", "번역")
+    same = json.loads(run(script, "submit-pair", *extra, "--prediction", "정답 유지", "--reason", "짝문제 이유"))
+    check(not same["pair"]["effect"]["verdict_changed"] and "계속 불허" in same["pair"]["effect"]["reason"],
+          "unrelated allowlist addition must preserve the verdict")
     old = directory / "session.json"
     original = old.read_bytes()
     run(script, "start", "--session", old, *case, "--allow", "문서 요약", code=2)
@@ -139,6 +147,16 @@ def submission(directory):
     check(state.is_file() and scan, "submission scan")
     plan = json.loads(run("skills/parcel/scripts/bundle.py", "check", "--state", state, code=2))
     check(plan.get("files_ready") is False and plan["status"] == "blocked", "missing files must block")
+    # Three candidates separate same bytes, same name, and the operator's decision.
+    for folder, name, content in [("a", "members.csv", "id,name\n1,A"), ("b", "members.csv", "id,name\n2,B"),
+                                  ("c", "copy.csv", "id,name\n1,A")]:
+        (project / folder).mkdir()
+        (project / folder / name).write_text(content)
+    scan = json.loads(run("skills/parcel/scripts/candidates.py", "rescan", "--state", state))
+    row = next(item for item in scan["items"] if item["requirement"].get("filename") == "members.csv")
+    check(row["aliases"][0]["paths"] == ["a/members.csv", "c/copy.csv"] and
+          row["same_name_different_content"] == [{"name":"members.csv", "paths":["a/members.csv","b/members.csv"]}]
+          and row["selection"] is None, "group candidates within the requirement without choosing")
     print("PASS  Parcel  four requirements with line evidence, missing documents blocked")
 
 

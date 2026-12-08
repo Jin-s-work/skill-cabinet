@@ -79,19 +79,22 @@ async function startSemeReview({read, invalidate, execute}) {
     const active = model();
     description.textContent = '관계를 읽고 있습니다.';
     try {
-      const r = await runCabinetExample({tool:'seme', model:active, kind:'describe', args:[relationKey.value]});
+      const option = relationKey.selectedOptions[0];
+      const entity = option.dataset.entity;
+      const r = await runCabinetExample({tool:'seme', model:active, kind:entity === undefined ? 'describe' : 'related', args:[entity ?? option.value]});
       if (request !== relationRequest || active !== model()) return;
-      const signature = node('p', '주어 타입 ' + r.subject_type + ' → ' + relation(r.predicate) + ' → 대상 타입 ' + r.object_type);
+      const signature = node('p', entity !== undefined ? label(entity) + ' · ' + r.type + ' · 직접 연결 ' + r.facts.length + '건' : '주어 타입 ' + r.subject_type + ' → ' + relation(r.predicate) + ' → 대상 타입 ' + r.object_type);
       signature.className = 'signature';
       description.replaceChildren(signature);
       for (const f of r.facts) {
         const quote = node('blockquote', '');
         addCitation(quote, f.citation);
-        description.append(node('p', f.id + ' · ' + label(f.subject) + ' → ' + relation(r.predicate) + ' → ' + label(f.object) +
+        const direction = {incoming:'들어오는 관계', outgoing:'나가는 관계', self:'자기 참조'}[f.direction];
+        description.append(node('p', [f.id, direction, f.conflict && '근거 충돌'].filter(Boolean).join(' · ') + ' · ' + label(f.subject) + ' → ' + relation(f.predicate) + ' → ' + label(f.object) +
           ' · ' + (f.approved ? (f.value ? '확인된 참' : '명시적 거짓') : '확인 전 사실 · 기재값 ' + (f.value ? '참' : '거짓'))), quote);
       }
       if (!r.facts.length) description.append(node('p', '등록된 직접 사실이 없습니다.'));
-      for (const rule of r.rules) {
+      for (const rule of r.rules || []) {
         const quote = node('blockquote', '');
         addCitation(quote, rule.citation);
         description.append(node('p', rule.id + ' · ' + relation(rule.left) + ' + ' +
@@ -112,8 +115,22 @@ async function startSemeReview({read, invalidate, execute}) {
   id('open-library').onclick = openLibrary;
   id('close-library').onclick = () => library.close();
   function displayHistory() {
+    const priorEntity = relationKey.selectedOptions[0]?.dataset.entity;
     const prior = model().predicates[relationKey.value] ? relationKey.value : equipment() ? 'returned' : 'partOf';
-    options(relationKey, Object.keys(model().predicates).map(key => [key, relation(key)]), prior);
+    const relations = document.createElement('optgroup'), entities = document.createElement('optgroup');
+    relations.label = '관계별로 읽기';
+    entities.label = '개체별로 읽기';
+    for (const key of Object.keys(model().predicates)) relations.append(new Option(relation(key), key));
+    for (const key of Object.keys(model().entities)) {
+      const option = new Option(label(key) + ' · ' + key, 'entity:' + key);
+      option.dataset.entity = key;
+      entities.append(option);
+    }
+    relationKey.replaceChildren(relations, entities);
+    relationKey.value = prior;
+    if (priorEntity !== undefined && Object.hasOwn(model().entities, priorEntity)) {
+      Array.from(entities.children).find(option => option.dataset.entity === priorEntity).selected = true;
+    }
     describe();
     comparison.reset(drafts.has(sample.value));
     const task = id('seme-task');

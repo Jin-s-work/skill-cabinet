@@ -6,6 +6,7 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
   const rows = document.getElementById('dint-rows');
   const summary = document.getElementById('dint-verdict');
   const explanation = document.getElementById('dint-note');
+  const voice = document.getElementById('dint-voice');
   const copy = document.getElementById('dint-copy');
   const text = document.getElementById('dint-body');
   const feedback = document.getElementById('dint-feedback');
@@ -197,6 +198,8 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
     preview.hidden = true;
     previewText.textContent = '';
     explanation.textContent = '';
+    voice.replaceChildren();
+    voice.hidden = true;
     feedback.textContent = '';
     retry.hidden = true;
     delete summary.dataset.exit;
@@ -219,6 +222,12 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
       const verdict = ['대조 범위에서 사실 일치', '원문과 달라진 내용 발견', '사람의 확인 필요'][result.exit];
       summary.textContent = verdict + ' · 검사값 ' + result.exit;
       summary.dataset.exit = String(result.exit);
+      for (const note of result.voice_notes || []) {
+        const li = document.createElement('li');
+        li.textContent = '‘' + note.phrase + '’ · ' + note.question;
+        voice.append(li);
+      }
+      voice.hidden = !voice.childElementCount;
       if (result.exit === 0) {
         approved = result.verified_body;
         text.textContent = approved;

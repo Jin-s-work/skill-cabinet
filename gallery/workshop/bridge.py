@@ -61,6 +61,8 @@ def run_example(request, model_data=None):
                 opened.question(request["questions"], question["id"])
             return {"model": data, "model_id": model_id(data)}
         model = Model(model_data)
+        if request["kind"] == "related":
+            return model.related(*request["args"])
         if request["kind"] == "describe":
             return model.describe(*request["args"])
         if request["kind"] == "question":

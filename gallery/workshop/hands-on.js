@@ -189,7 +189,7 @@ async function start() {
   $('lead').textContent = lead;
   $('run').textContent = action;
   if (tool === 'submission') {
-    $('source-link').href = 'parcel.zip?v=members1';
+    $('source-link').href = 'parcel.zip?v=groups1';
     $('source-link').textContent = 'Parcel 스킬 받기';
   } else $('source-link').href = github + path;
   for (const panel of document.querySelectorAll('[data-panel]')) {

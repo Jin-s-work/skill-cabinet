@@ -130,6 +130,18 @@ def apply_choices(original, selected):
     return packet
 
 
+VOICE_PATTERN = re.compile(r"(?<![가-힣])(?P<action>분류를|검토를|확인을|작성을|정리를|점검을|분석을)\s+진행(?:했습니다|하였습니다|합니다|했어요|했다|한다)(?![가-힣])")
+
+
+def voice_notes(body):
+    notes = []
+    for match in VOICE_PATTERN.finditer(body):
+        action = match["action"][:-1]
+        notes.append({"start": match.start(), "end": match.end(), "phrase": match.group(),
+                      "question": f"‘{action}하다’로 바로 써도 내가 맡은 일과 평소 말투가 살아나나요?"})
+    return notes
+
+
 def select_changes(packet, keep, *, local=False):
     failures = []
     try:
@@ -156,6 +168,7 @@ def select_changes(packet, keep, *, local=False):
         candidate = apply_choices(packet, selected)
         result = assess(candidate, local=local)
         result["review_body"] = candidate["body"]
+        result["voice_notes"] = voice_notes(candidate["body"])
         result.update(pin_info)
         result["choices"] = [
             {k: c[k] for k in ("id", "before", "after", "rule_ids", "reason")}

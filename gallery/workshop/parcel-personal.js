@@ -16,7 +16,7 @@
     const assets = ['requirements', 'candidates', 'bundle', 'parcel_personal'];
     await Promise.all(assets.concat('pypdf-6.21.4.zip').map(async name => {
       const pdf = name.endsWith('.zip');
-      const version = {requirements:'?v=members1', bundle:'?v=members1', parcel_personal:'?v=members1'};
+      const version = {candidates:'?v=groups1', requirements:'?v=members1', bundle:'?v=members1', parcel_personal:'?v=members1'};
       const response = await fetch(pdf ? 'vendor/' + name : 'engine/' + name + '.txt' + (version[name] || ''));
       if (!response.ok) throw Error('asset');
       py.FS.writeFile('/parcel/' + name + (pdf ? '' : '.py'), new Uint8Array(await response.arrayBuffer()));
@@ -130,6 +130,12 @@
       group.append(node('legend', row.requirement.filename || row.subject));
       const evidence = row.requirement.evidence[0];
       group.append(node('p', evidence.line + '행 · ' + evidence.quote), node('p', statuses[row.status] || row.status));
+      for (const matches of row.aliases || []) {
+        group.append(node('p', '내용이 같은 파일 · ' + matches.paths.join(' / ')));
+      }
+      for (const matches of row.same_name_different_content || []) {
+        group.append(node('p', '이름이 같고 내용이 다른 후보 · ' + matches.paths.join(' / ')));
+      }
       if (row.candidates.length) {
         const select = document.createElement('input');
         select.type = 'radio'; select.name = row.id; select.checked = !choices.has(row.id);

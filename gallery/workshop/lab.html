@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js?v=quiet1" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=quiet1" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=inside4" defer></script><script src="hands-on.js?v=quiet1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=quiet1"><script defer src="workshop-nav.js?v=1"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=related1"></script><script src="dint-selection.js?v=voice1" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=related1" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=inside4" defer></script><script src="hands-on.js?v=candidates1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=quiet1"><script defer src="workshop-nav.js?v=1"></script></head>
 <body><workshop-header><a href="index.html#shelf">스킬 목록</a></workshop-header>
 <main class="lab">
 <div class="lab-title"><h1 id="title">예제 체험</h1><div><p class="lead" id="lead"></p><a class="personal-route" href="parcel-personal.html?v=members1" data-panel="submission" hidden>내 제출 안내와 폴더로 시작하기</a></div></div>
@@ -25,6 +25,7 @@
 <div class="editing-finish"><section class="selected-draft" aria-labelledby="dint-verdict">
 <h3 id="dint-verdict" role="status"></h3>
 <p id="dint-note"></p>
+<ul id="dint-voice" aria-label="작성자가 고를 표현" hidden></ul>
 <button type="button" id="dint-retry" hidden>다시 검사</button>
 <button type="button" id="dint-copy" disabled>검증된 본문 복사</button>
 <span id="dint-feedback" role="status"></span>
@@ -109,7 +110,7 @@
 <dialog id="seme-library" aria-labelledby="library-title"><div class="library-bar"><h2 id="library-title">자료집</h2><button type="button" id="close-library" autofocus>닫기</button></div>
 <section aria-labelledby="memo-heading"><h3 id="memo-heading">운영 기록 전문</h3><pre id="memo"></pre></section>
 <section id="relation-book" aria-labelledby="relation-heading"><h3 id="relation-heading">관계 사전</h3><small id="seme-question-id"></small><p id="result-reference" hidden></p>
-<label for="relation-key">살펴볼 관계</label><select id="relation-key"></select><div id="relation-description" role="status"></div></section>
+<label for="relation-key">살펴볼 관계 또는 개체</label><select id="relation-key"></select><div id="relation-description" role="status"></div></section>
 <section id="ontology-call" hidden><h3>내 업무 문서로 Seme 호출하기</h3>
 <p>“$seme 학과 운영 규정에서 학생·분반·과제의 관계를 모델로 만들어줘. 배정 여부와 실제 제출 여부를 각각 묻고, 인용할 근거가 없는 답도 보여줘.”</p></section></dialog>
 </section>

@@ -78,6 +78,14 @@ def present(state):
                 "original_allowed": pair["label"] in state["case"]["allowed"],
                 "paired_allowed": pair["label"] in case["allowed"],
             }
+            changed = view["category"] != view["pair"]["category"]
+            after = case["after"]
+            membership = "허용" if view["pair"]["after_allowed"] else "불허"
+            if changed:
+                reason = f"변경 후 선택 ‘{after}’의 허용 여부가 바뀌어 판정이 ‘{view['category']}’ → ‘{view['pair']['category']}’ 순으로 바뀌었습니다."
+            else:
+                reason = f"‘{pair['label']}’을 바꿔도 변경 후 선택 ‘{after}’은 계속 {membership} 상태여서 ‘{view['category']}’ 판정이 유지됩니다."
+            view["pair"]["effect"] = {"verdict_changed": changed, "reason": reason}
     return view
 
 

@@ -89,6 +89,9 @@ def check_selections(tmp):
         code, output, _ = run(tool, original, "--keep", *keep)
         review = json.loads(output)
         assert code == review["exit"] == expected
+        notes = review["voice_notes"]
+        assert [note["phrase"] for note in notes] == ([] if "C2" in keep else ["분류를 진행했습니다"])
+        assert all(review["review_body"][n["start"]:n["end"]] == n["phrase"] for n in notes)
         assert [c["id"] for c in review["choices"] if c["selected"]] == keep
         assert review.get("verified_body", "").encode() == body
     assert original.read_bytes() == frozen
@@ -130,6 +133,18 @@ def knowledge(tmp):
                 "대조 자료 X1" if c["source"]=="X1" else "운영 메모 "+c["source"]) for c in citations)
         )
         results.append({"label":label,"command":cmd,"matches":matches,"result":data})
+    cli = SKILLS / "seme/scripts/model.py"
+    equipment = S / "equipment/model.json"
+    def related(entity):
+        code, out, _ = run(cli, equipment, "related", entity)
+        assert code == 0
+        return json.loads(out)["facts"]
+    camera = related("camera")
+    assert {(f["id"], f["value"], f["citation"]["source"]) for f in camera} == {("B4", True, "E7"), ("B5", False, "E8")}
+    assert all(f["conflict"] and f["direction"] == "incoming" for f in camera)
+    assert related("tripod")[0]["approved"] is False and related("park") == []
+    assert {f["direction"] for f in related("r17")} == {"incoming", "outgoing"}
+    assert run(cli, equipment, "related", "없는 ID")[0] == 2
     corrupt=scenario(model, "f4-fall")
     path=tmp/"contradicts-the-source.json"
     write(path,corrupt)

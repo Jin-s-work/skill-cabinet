@@ -39,6 +39,8 @@ python3 -B skills/ganum/scripts/personal.py pair --session .local/ganeum/meeting
 
 받은 답은 `submit-pair --session 경로 --prediction 예측 --reason 이유`로 제출한다. 두 답이 모두 있으면 원본과 짝문제 각각의 허용 목록, 판정, 첫 예측, 첫 이유를 나란히 보여 준다. 원본 재제출은 여전히 `submit`을 사용하고 어느 쪽도 첫 답을 덮어쓰지 않는다.
 
+두 번째 이유를 받은 뒤 `pair.effect.reason`을 읽는다. 예를 들어 변경 후 선택이 ‘할 일 추출’일 때 ‘번역’만 추가하면 판정이 유지되고, ‘할 일 추출’ 자체의 허용 여부를 바꾸면 판정도 바뀐다. 두 예측을 받기 전에는 이 설명을 미리 주지 않는다.
+
 여러 변경을 한꺼번에 받았거나 실질적인 변경이 없으면 실행 결과의 `field`로 고칠 곳을 짚는다. `operation`이면 더하기·빼기 중 하나를, `add`나 `remove`면 해당 칸의 기능 하나를 다시 묻는다. `draft`의 다른 값과 원본 첫 답을 보존한다. 두 번째 답이 나오면 `pair.label`과 `pair.membership`의 `original_allowed`·`paired_allowed`를 읽어 실제로 바뀐 기능도 대조한다. 짝문제는 사용자 연습으로만 기록한다.
 
 같은 작업 폴더에서 아래 명령으로 원본과 짝문제를 함께 재개한다. 원본의 답은 `first_answer`, 짝문제의 답은 `pair.first_answer`에서 읽는다. 짝문제의 답이 비어 있으면 해당 예측과 이유를 기다린다.

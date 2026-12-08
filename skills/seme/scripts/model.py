@@ -127,6 +127,19 @@ class Model:
                 "fact_confirmed": fact["confirmed"], "source_confirmed": self.sources[source]["confirmed"],
                 "citation": self.cite(source)}
 
+    def related(self, entity):
+        require(entity in self.entities, "unknown entity ID")
+        facts = []
+        for key, fact in self.facts.items():
+            subject, predicate, obj = fact["s"], fact["p"], fact["o"]
+            if entity not in (subject, obj):
+                continue
+            entry = self.fact_entry(key, fact)
+            entry["direction"] = "self" if subject == obj else "outgoing" if subject == entity else "incoming"
+            entry["conflict"] = len(self.direct.get((subject, predicate, obj), {})) == 2
+            facts.append(entry)
+        return {"entity": entity, "type": self.entities[entity]["type"], "facts": facts}
+
     def describe(self, predicate):
         require(predicate in self.predicates, "unknown predicate")
         subject_type, object_type = self.predicates[predicate]
@@ -221,6 +234,7 @@ def main():
     parser.add_argument("model", type=Path)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate")
+    commands.add_parser("related", help="list direct facts touching an entity ID").add_argument("entity")
     commands.add_parser("describe").add_argument("predicate")
     registered = commands.add_parser("question", help="run a registered question ID with cited relations")
     registered.add_argument("registry", type=Path)
@@ -239,6 +253,8 @@ def main():
         if args.command == "validate":
             result = {"status": "valid", "types": len(model.types), "facts": len(model.facts),
                       "rules": len(model.rules)}
+        elif args.command == "related":
+            result = model.related(args.entity)
         elif args.command == "describe":
             result = model.describe(args.predicate)
         elif args.command == "question":

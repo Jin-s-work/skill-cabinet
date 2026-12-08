@@ -69,4 +69,6 @@ python3 -B scripts/candidates.py rescan --state /루트밖/상태.json
 
 대표 안내의 부족한 CSV는 최초 루트 밖 public-demo/additions에서 사용자가 지정한 합성 사본을 프로젝트에 추가한 뒤 rescan하고 직접 choose한다. PDF 선택은 동일 바이트이면 유지되며 명단도 자동 선택하지 않는다. 파일 결과가 준비되어도 form_pending은 웹 폼 별도 작업이며 업로드·접수 완료가 아니다. JSON 보고서/해시/승인은 결과 폴더나 ZIP 밖에 보관한다.
 
+한 요구사항에 후보가 여러 개면 해당 항목의 `aliases`에서 전체 SHA-256이 같은 경로들을, `same_name_different_content`에서 같은 파일명이지만 내용이 다른 경로들을 먼저 읽는다. 같은 내용도 제출할 경로를 직접 고른다. 같은 이름에 다른 내용이 있으면 표지나 원문을 본 뒤 선택한다.
+
 수량 슬롯은 requirements.py COUNT_PREFIX/COUNT_TAIL_ATOMS의 제한 허용문법이다. 미인식 수식은 quantity_unresolved이며 자연어 완전성을 주장하지 않는다. Stage3는 숨김 조상/심볼릭 링크·정규화 상태/출력 경계를 보수적으로 차단한다. 텍스트는 UTF8 전체·CSV 완전 레코드를 읽지만 의미/정확성 검증은 아니다. 환경의 pdftotext가 없으면 설치하지 않고 명시 보류한다. 큰 단일 CSV 필드/매우 큰 파일의 자원 한계, case-sensitive 볼륨 미실행 대조, FinderInfo-only 독립 시험 공백이 남는다. PDF 안내의 추출과 생성 지원을 구분한다. 생성은 텍스트 안내만 지원한다.

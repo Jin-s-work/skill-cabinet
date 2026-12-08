@@ -79,7 +79,7 @@ function navigate(focus=false) {
       if(id==='anmok') {
         details.insertAdjacentHTML('beforeend', `<section class="tool"><h2>물결서점 낭독회</h2>
           <p><a class="primary" href="anmok-before-after.html">서점 화면 전후 보기</a></p>
-          <p><a href="anmok-before-after.html#local">내 화면 다듬기 · 로컬 호출 예</a> · <a href="anmok.zip?v=640b72cc6c25" download>안목 설치 ZIP 받기</a></p></section>`);
+          <p><a href="anmok-before-after.html#local">내 화면 다듬기 · 로컬 호출 예</a> · <a href="anmok.zip?v=9ddd61496800" download>안목 설치 ZIP 받기</a></p></section>`);
       } else if(id==='whet'){
         details.insertAdjacentHTML('beforeend','<nav aria-label="Whet 둘러보기" class="lab-nav"><a href="#skill/whet/start">처음 시작</a><a href="#skill/whet/open">내 결과 열기</a><a href="#skill/whet/demo">비교 데모</a><a href="#skill/whet/guide">전체 기능 안내</a></nav>');
         if (section === 'open') mountResultReader(details);

@@ -19,25 +19,36 @@ class Events(HTMLParser):
     """Ordered start/end/text/script events. Only <style> blocks and style attributes are set aside."""
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.events, self.css, self.mode = [], [], None
+        self.events, self.locations, self.css, self.mode = [], [], [], None
         self.feed(text); self.close()
+    def record(self, event):
+        line, column = self.getpos()
+        self.locations.append((line, column + 1))
+        self.events.append(event)
+
+    def location(self, index, path):
+        if index >= len(self.locations):
+            return None
+        line, column = self.locations[index]
+        return {'path': str(path), 'line': line, 'column': column}
+
     def handle_starttag(self, tag, attrs):
         for k, v in attrs:
             if k == 'style' and v: self.css.append('x{' + v + '}')
         if tag == 'style': self.mode = 'style'; return
         if tag == 'script': self.mode = 'script'
-        self.events.append(('start', tag, tuple(sorted((k, v or '') for k, v in attrs if k != 'style'))))
+        self.record(('start', tag, tuple(sorted((k, v or '') for k, v in attrs if k != 'style'))))
     def handle_startendtag(self, tag, attrs):
-        self.handle_starttag(tag, attrs); self.events.append(('end', tag))
+        self.handle_starttag(tag, attrs); self.record(('end', tag))
     def handle_endtag(self, tag):
         if tag == 'style': self.mode = None; return
         if tag == 'script': self.mode = None
-        self.events.append(('end', tag))
+        self.record(('end', tag))
     def handle_data(self, d):
         if self.mode == 'style': self.css.append(d); return
-        if self.mode == 'script': self.events.append(('script', d)); return
+        if self.mode == 'script': self.record(('script', d)); return
         s = ' '.join(d.split())
-        if s: self.events.append(('text', s))
+        if s: self.record(('text', s))
 
 def compare(before, after):
     try:
@@ -47,8 +58,14 @@ def compare(before, after):
     not_run = ['focus order', 'contrast', 'rendered fonts', 'layout at 390/1440', '200% zoom']
     if a.events != b.events:
         i = next((n for n, (x, y) in enumerate(zip(a.events, b.events)) if x != y), min(len(a.events), len(b.events)))
+        left, right = a.events[i:i + 1], b.events[i:i + 1]
+        difference = {'index': i, 'before': repr(left)[:200], 'after': repr(right)[:200],
+                      'before_location': a.location(i, before), 'after_location': b.location(i, after)}
+        if left and right and left[0][:2] == right[0][:2] and left[0][0] == 'start':
+            old, new = dict(left[0][2]), dict(right[0][2])
+            difference['changed_attributes'] = sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
         return {'exit': 1, 'structures': None, 'reason': 'markup changed',
-                'first_difference': {'index': i, 'before': repr(a.events[i:i + 1])[:200], 'after': repr(b.events[i:i + 1])[:200]},
+                'first_difference': difference,
                 'not_run': not_run}
     if Path(before).read_bytes() != Path(after).read_bytes():
         return {'exit': 2, 'reason': 'different source bytes; static parsing cannot certify rendered equivalence', 'not_run': not_run}
@@ -100,6 +117,12 @@ def controls():
             assert body != live, label + ' did not mutate'
             f = Path(t) / 'm.html'; f.write_text(body)
             r = compare(ex / 'd-event/live/index.html', f)
+            if label == 'C6 aria-hidden':
+                diff = r['first_difference']
+                assert diff['changed_attributes'] == ['aria-hidden']
+                for key, html in [('before_location', live), ('after_location', body)]:
+                    loc = diff[key]
+                    assert html.splitlines()[loc['line'] - 1][loc['column'] - 1:].startswith('<h1')
             record('bypass rejected: ' + label, r['exit'] in ok_exits, {'exit': r['exit'], 'reason': r.get('reason')})
     fails = results.count(False)
     print(f'controls: {len(results) - fails} pass, {fails} fail; browser checks not_run here')
