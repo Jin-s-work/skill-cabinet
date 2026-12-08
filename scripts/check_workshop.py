@@ -80,6 +80,8 @@ def check_skill_navigation(send, endpoint, base, js):
                 if index:
                     js("document.querySelectorAll('.ws-skills a')[arguments[0]].click()", index)
                 wait_for(lambda: js("return document.querySelector('.ws-skills [aria-current]')?.textContent") == name, name)
+                if name in ("Dint", "Seme", "Parcel"):
+                    wait_for(lambda: js("return !document.getElementById('activity').hidden"), name + " ready")
                 geometry = js("""
                     const links = [...document.querySelectorAll('.ws-skills a')];
                     return links.map(a => {
@@ -91,7 +93,7 @@ def check_skill_navigation(send, endpoint, base, js):
                 assert all(w >= 44 and h >= 44 for _, x, y, w, h in geometry), (width, geometry)
                 first = first or geometry
                 assert all(abs(a[1]-b[1]) <= 1 and abs(a[2]-b[2]) <= 1
-                           for a, b in zip(first, geometry)), (width, name, geometry)
+                           for a, b in zip(first, geometry)), (width, name, first, geometry)
                 assert js("return document.documentElement.scrollWidth <= innerWidth"), (width, name)
                 if name == 'Anmok':
                     if width < 701:

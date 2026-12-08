@@ -1,5 +1,6 @@
 /* Shared navigation keeps its own geometry across the different example stylesheets. */
 :root { --studio-width: 66rem; --studio-gutter: clamp(1.125rem, 4vw, 3rem); }
+html:has(body > workshop-header:not([hidden])) { scrollbar-gutter: stable; }
 body:has(> workshop-header:not([hidden])) {
   max-width: none; padding: 0; margin: 0; background: #faf9f6; color: #242525;
 }
