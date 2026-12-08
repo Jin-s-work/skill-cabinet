@@ -152,9 +152,28 @@ body[data-report-mode] :is(.report-tools, .report-story) :is(button,summary) { m
     --ws-action: var(--blue);
   }
   .play-page a.play-link { color: var(--paper); }
-  .play-page .whet-workshop-icon {
-    /* The dark-on-light mark is embedded with an inline multiply blend. */
-    filter: invert(1);
-    mix-blend-mode: screen !important;
-  }
+}
+
+/* Frame the owl above the wordmark in the supplied transparent PNG. */
+.whet-emblem, .play-page .whet-workshop-icon {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: .88em;
+  height: .88em;
+  overflow: hidden;
+}
+.play-page .whet-workshop-icon {
+  width: 1.45em;
+  height: 1.45em;
+  margin-inline-end: .35em;
+}
+.whet-emblem img, .play-page .whet-workshop-icon img {
+  display: block;
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  max-width: none;
+  left: -19%;
+  top: -9%;
 }
