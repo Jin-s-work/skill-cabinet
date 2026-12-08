@@ -112,6 +112,7 @@ function show(result, modelId) {
   }
   $('result-title').textContent = title;
   $('summary').textContent = summary;
+  $('seme-question-id').hidden = Boolean(identifiers);
   $('result-reference').hidden = !identifiers;
   $('result-reference').textContent = identifiers || '';
   if (metadata) {
@@ -153,6 +154,9 @@ function invalidate() {
     download.removeAttribute('href');
   }
   generation++;
+  $('seme-question-id').hidden = false;
+  $('result-reference').hidden = true;
+  $('result-reference').textContent = '';
   seme?.close();
   pending = false;
   $('outcome').hidden = true;
