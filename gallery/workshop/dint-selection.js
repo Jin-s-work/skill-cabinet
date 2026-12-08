@@ -28,6 +28,7 @@ async function startDintSelection(packet, compareForm, storageKey = 'dint.book-r
   const matches = document.getElementById('pin-matches');
   const pinList = document.getElementById('pin-list');
   document.getElementById('pin-draft').textContent = packet.draft;
+  document.getElementById('pin-open').onclick = () => document.getElementById('draft-reader').showModal();
 
   function selectedIds() {
     return [...rows.querySelectorAll('input[value="use"]:checked')].map(input => input.name);

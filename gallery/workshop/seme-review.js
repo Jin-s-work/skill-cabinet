@@ -199,18 +199,18 @@ async function startSemeReview({read, invalidate, execute}) {
     id('review-heading').focus();
   }
 
-  function addCitation(row, citation, separate = false) {
-    if (separate) {
+  function addCitation(row, citation, actions) {
+    if (actions) {
       const quote = node('blockquote', '“' + citation.quote + '”');
       row.append(quote);
     } else row.append(document.createTextNode(cite(citation)));
     const target = id('memo-' + citation.source);
     if (!target || target.dataset.quote !== citation.quote) {
-      if (separate) row.append(node('small', citation.source + ' · ' + citation.locator));
+      if (actions) actions.append(node('small', citation.source + ' · ' + citation.locator));
       return;
     }
     const link = node('a', citation.source === 'X1' ? '추가 기록 X1 열기' : '기준 메모 ' + citation.source + ' 열기');
-    if (separate) {
+    if (actions) {
       link.textContent = citation.locator.includes(citation.source)
         ? citation.locator + ' 열기' : citation.source + ' · ' + citation.locator + ' 열기';
     }
@@ -220,7 +220,7 @@ async function startSemeReview({read, invalidate, execute}) {
       openLibrary();
       target.focus();
     };
-    row.append(' ', link);
+    (actions || row).append(' ', link);
   }
 
   function answer(result, question, modelId) {
@@ -272,6 +272,9 @@ async function startSemeReview({read, invalidate, execute}) {
         const row = node('li', '');
         const head = node('div', '');
         head.className = 'proof-relation';
+        const actions = node('div', '');
+        actions.className = 'proof-actions';
+        addCitation(row, step.citation, actions);
         if (step.kind === 'fact') {
           head.append(node('strong', step.labels.join(' → ')));
           if (sample.value === fileKey) head.append(node('small', step.id));
@@ -279,14 +282,13 @@ async function startSemeReview({read, invalidate, execute}) {
             const button = node('button', step.id + ' 검토');
             button.type = 'button';
             button.onclick = () => openFact(step.id, button);
-            head.append(button);
+            actions.append(button);
           }
         } else {
           const [left, right, conclusion] = step.labels;
           head.append(node('strong', left + ' + ' + right + ' → ' + conclusion), node('small', step.id));
         }
-        row.append(head);
-        addCitation(row, step.citation, true);
+        row.append(head, actions);
         steps.append(row);
       }
       group.append(steps);

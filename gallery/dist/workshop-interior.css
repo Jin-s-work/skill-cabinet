@@ -1,5 +1,5 @@
 /* Shared navigation keeps its own geometry across the different example stylesheets. */
-:root { --studio-font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Malgun Gothic", sans-serif; --studio-width: 66rem; --studio-gutter: clamp(1.125rem, 4vw, 3rem); }
+:root { --studio-font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Malgun Gothic", sans-serif; --action-radius: 999px; --studio-width: 66rem; --studio-gutter: clamp(1.125rem, 4vw, 3rem); }
 html:has(body > workshop-header:not([hidden])) { scrollbar-gutter: stable; }
 body:has(> workshop-header:not([hidden])) {
   max-width: none; padding: 0; margin: 0; background: #faf9f6; color: #242525;
@@ -87,7 +87,7 @@ main:has(.anmok-intro) figure[hidden] {display:none;}
 body:has(> workshop-header) :is(.lab-title, .anmok-intro, #details .detail-head) { border-bottom:0; }
 body:has(> workshop-header) .lab footer {border:0; padding-block:2rem; justify-content:flex-start; gap:1.25rem;}
 body[data-tool] .lab button:not(#dint-modes button), body:has(#workspace) #workspace button,
-.ganum-interior #details .primary, .anmok-intro .entry-primary {border-radius:.85rem;}
+.ganum-interior #details .primary, .anmok-intro .entry-primary {border-radius:var(--action-radius);}
 body[data-tool] .lab :is(select,textarea,input[type=text]), body:has(#workspace) :is(textarea,input[type=text]) {border-radius:.7rem;}
 body[data-tool] .lab button {font-weight:600;}
 .lab button:focus-visible, .ganum-interior #details :focus-visible {outline:3px solid #206387; outline-offset:3px;}
@@ -115,7 +115,7 @@ body[data-tool] .lab button {font-weight:600;}
 .ganum-interior #personal-case ::placeholder {color:#68716e;}
 .ganum-interior .personal #personal-case button.primary, .lab #run, .lab #parcel-controls #parcel-preview, .lab #parcel-download {
   display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.2rem; width:fit-content;
-  border:0; border-radius:1.6rem; background:#233d48; color:#fff; font-weight:600; text-decoration:none;
+  border:0; border-radius:var(--action-radius); background:#233d48; color:#fff; font-weight:600; text-decoration:none;
 }
 .ganum-interior .personal + .privacy {margin-top:2.2rem;}
 /* Seme: the chosen question faces a passage from the currently selected record. */
@@ -235,7 +235,7 @@ body:has(> workshop-header) .lab footer {
 .anmok-intro .entry-actions a {font-size:.95rem;}
 .anmok-intro .entry-actions .entry-primary {background:#233d48; color:white;}
 main:has(.anmok-intro) figcaption {align-items:center;}
-.lab #parcel-controls #parcel-add {min-height:44px; padding:.2rem .65rem; margin-top:.3rem; background:#e9ede8; color:#29454c; border-radius:.65rem;}
+.lab #parcel-controls #parcel-add {min-height:44px; padding:.2rem .95rem; margin-top:.3rem; background:#e9ede8; color:#29454c; border-radius:var(--action-radius);}
 .lab #parcel-remove {padding-inline:.55rem; background:#eff0eb;}
 @media(max-width:46rem) {
   .lab #experiment section[data-panel=seme] {margin-bottom:.35rem;}
@@ -255,13 +255,12 @@ body[data-tool=seme] #summary small {display:block; margin-top:.35rem; color:#56
 .lab #evidence .proof h3 {margin:0 0 .45rem; padding:0; border:0; font-size:1rem; line-height:1.55; color:#475456;}
 .proof ol {list-style:none; padding:0; margin:0;}
 .proof li {min-width:0; padding:.75rem 0 .65rem;}
-.proof li + li {border-top:1px solid #dce0da;}
+.proof li + li {margin-top:1rem;}
 .proof-relation {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.1rem .85rem;}
 .proof-relation strong {flex:1 1 13rem; font-size:1rem; font-weight:600; line-height:1.5;}
 .proof-relation small {font:.84rem/1.6 ui-monospace, monospace; color:#56605d;}
-body[data-tool=seme] .lab .proof-relation button {align-self:start; min-height:44px; margin:-.4rem 0; padding:.4rem .55rem; border:0; background:transparent; color:#365d68; font-size:.9rem; font-weight:540;}
 .lab #evidence .proof blockquote {margin:.4rem 0 .1rem; padding:0; border:0; font:400 1rem/1.72 var(--studio-font); color:#303635; text-wrap:pretty;}
-.proof li > a {display:inline-flex; min-height:44px; align-items:center; font-size:.88rem; color:#365d68; text-underline-offset:.2em;}
+
 /* Keep the rule with its sentence pair; the first changed word is more useful than a stripe. */
 .lab #dint-rows fieldset {margin:1.6rem 0 2rem; padding:0;}
 .lab #dint-rows legend {width:100%; margin:0 0 .65rem; line-height:1.5; font-size:1.08rem; color:#282f2e;}
@@ -288,7 +287,7 @@ body[data-tool=seme] .lab .proof-relation button {align-self:start; min-height:4
 .personal-comparison tbody th {font-weight:530; font-size:.89rem; color:#52605d;}
 .personal-comparison td {font-size:1rem;}
 .personal-comparison .first-reason {white-space:pre-wrap; text-wrap:pretty;}
-.ganum-interior .personal-comparison tbody tr:has(.first-reason) > * {padding-bottom:1rem; border-bottom:1px solid #d6dcd6;}
+.ganum-interior .personal-comparison tbody tr:has(.first-reason) > * {padding-bottom:1rem;}
 .ganum-interior .personal .personal-facts {max-width:48rem;}
 .ganum-interior .personal-body > .feedback {max-width:42rem; border:0; padding:0; background:transparent;}
 /* The archive receipt puts the destination first, with its source directly underneath. */
@@ -297,7 +296,7 @@ body[data-tool=seme] .lab .proof-relation button {align-self:start; min-height:4
 .lab #parcel-list h4 small {margin-inline-start:.7rem; font:500 .88rem/1.5 var(--studio-font); color:#55615b;}
 .lab #parcel-list ul {margin:0;}
 .lab #parcel-list li {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:.18rem .6rem; padding:.65rem 0; border:0;}
-.lab #parcel-list li + li {border-top:1px solid #dadfd9;}
+.lab #parcel-list li + li {margin-top:.25rem;}
 .lab #parcel-list li strong {color:#293c40; font:560 .99rem/1.55 var(--studio-font);}
 .lab #parcel-list li small {color:#53605b; font-variant-numeric:tabular-nums; font-size:.82rem;}
 .lab #parcel-list li span {grid-column:1/-1; color:#4f5b57; font-size:.91rem; line-height:1.5;}
@@ -308,4 +307,73 @@ body[data-tool=seme] .lab .proof-relation button {align-self:start; min-height:4
 @media (max-width:30rem) {
   .ganum-interior .personal-comparison :is(th,td) {padding-inline:.28rem;}
   .ganum-interior .personal-comparison :is(thead td,tbody th) {padding-left:0;}
+}
+/* Evidence reads as excerpts from a record. Each citation travels with its source. */
+body[data-tool=seme] #result-title:focus {outline:0;}
+body[data-tool=seme] #result-title:focus-visible::before {
+  content:""; display:inline-block; vertical-align:.15em; width:.32em; height:.32em;
+  margin-inline-end:.36em; border-radius:50%; background:currentColor;
+}
+.lab #evidence .proof blockquote {max-width:34em; margin:0; font-size:1.1rem; line-height:1.68; letter-spacing:-.012em;}
+.lab #evidence .proof h3 {font-weight:550; font-size:.94rem; margin-block-end:.75rem;}
+.proof .proof-relation {justify-content:flex-start; margin:.52rem 0 .32rem;}
+.proof .proof-relation strong {flex:0 1 auto; font-size:.91rem; font-weight:480; color:#485754;}
+.proof-actions {display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .65rem;}
+.lab .proof-actions a, .lab #raw-download, main:has(.anmok-intro) #compare-start {
+  display:inline-flex; align-items:center; min-height:44px; padding:.35rem .95rem; box-sizing:border-box;
+  background:#eaede8; color:#294951; border-radius:var(--action-radius); text-decoration:none; font-size:.91rem; font-weight:550;
+}
+body[data-tool=seme] .lab .proof-actions button {
+  margin:0; padding:.3rem .7rem; min-height:44px; background:transparent; border:0; color:#36545b; font-size:.9rem;
+}
+.lab .proof-actions :is(a,button):hover, .lab #raw-download:hover, main:has(.anmok-intro) #compare-start:hover {background:#dfe7e1;}
+.lab .result-files {margin-top:1.4rem;}
+.lab #evidence > p {border:0; padding-block:.45rem;}
+.lab #raw-download {background:transparent; padding-inline:.25rem .75rem;}
+.lab #raw-download::before {content:"↓"; margin-inline-end:.45rem; font-size:1.1em;}
+/* The selected text is the reading column. Pins are a separate editing tool. */
+.lab .editing-finish {display:grid; grid-template-areas:"decision pins" "body pins"; grid-template-columns:minmax(0,1.7fr) minmax(14rem,1fr); gap:1.8rem clamp(2rem,6vw,5rem); align-items:start; margin-block:2.5rem;}
+.editing-finish .selected-draft {grid-area:decision;}
+.editing-finish #dint-pins {grid-area:pins;}
+.editing-finish :is(#dint-preview,#dint-body) {grid-area:body;}
+.lab #dint-copy:disabled {background:#e2e5e1; color:#505c58; opacity:1; cursor:not-allowed;}
+.lab .editing-finish :is(h3,h4) {margin:0 0 .7rem; line-height:1.4;}
+.lab .editing-finish h3 {font-size:1.25rem;}
+.lab .editing-finish :is(#dint-note,#dint-preview-text,#dint-body) {max-width:38em; line-height:1.75; margin:.6rem 0 1.15rem; padding:0; background:transparent;}
+.lab #dint-preview {margin-top:1.5rem;}
+.lab #dint-preview h4 {font-size:.94rem; font-weight:600; color:#52605b;}
+.lab #dint-pins #pin-open {min-height:44px; margin:0 0 .75rem; padding:.35rem .95rem; color:#2c4d53; background:#e9ede8; border:0;}
+.lab #pin-search {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.4rem; align-items:center;}
+.lab #pin-search label {grid-column:1/-1; font-size:.94rem;}
+.lab #pin-search input {width:100%; min-width:0; padding:.6rem .8rem; box-sizing:border-box;}
+.lab .writing-reason {margin-top:1rem; font-size:.94rem; line-height:1.65; color:#4a5955;}
+.lab .writing-reason b {display:block; margin-bottom:.25rem;}
+body[data-tool=dint] .lab section.local-call {max-width:43rem; margin:2.5rem 0; padding:0; border:0; color:inherit;}
+.lab #writing-call-title {font-size:1.2rem; margin:0 0 .55rem;}
+.lab #writing-call {line-height:1.7; margin:0;}
+#draft-reader {width:min(37rem,calc(100% - 2rem)); max-height:80vh; box-sizing:border-box; border:0; border-radius:1.35rem; padding:clamp(1.1rem,4vw,2rem); background:#faf9f6; color:inherit;}
+#draft-reader::backdrop {background:rgb(24 33 31 / 38%);}
+#draft-reader header {display:flex; align-items:center; justify-content:space-between; gap:1rem;}
+#draft-reader h2 {margin:0; font-size:1.4rem;}
+#draft-reader #pin-draft {line-height:1.75; white-space:pre-wrap;}
+/* Installation and the prompt can be read independently. */
+main:has(.anmok-intro) #local {display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr); gap:2rem clamp(2rem,6vw,5rem); border:0; padding-block:1rem 0;}
+#local .install h2 {margin:0 0 .65rem;}
+#local .install a {display:inline-flex; align-items:center; min-height:44px; padding:.45rem 1.2rem; border-radius:var(--action-radius); background:#243f47; color:white; text-decoration:none; font-weight:600;}
+#local .call-example h3 {margin:0 0 .4rem; color:#535f58; font-size:.95rem;}
+#local .call-example blockquote {font:550 clamp(1.06rem,2vw,1.24rem)/1.65 var(--studio-font); margin:0 0 .7rem; padding:0; border:0; max-width:32em;}
+#local .call-example p {font-size:.95rem; color:#4d5955;}
+main:has(.anmok-intro) > footer {border:0; padding:0; margin-block:1.65rem;}
+body:has(> workshop-header) :is(button, .entry-primary, #parcel-download) {border-radius:var(--action-radius);}
+.lab #dint-modes:not([hidden]) {border:0; gap:.45rem;}
+.lab #dint-modes button, .figure-switch button {border:0; border-radius:var(--action-radius); padding:.5rem 1rem;}
+.lab #dint-modes button[aria-pressed=true], .figure-switch button[aria-pressed=true] {background:#e3e9e3; color:#203c40;}
+.ganum-interior #details button, body:has(#workspace) #workspace button {border-radius:var(--action-radius);}
+@media(max-width:46rem) {
+  main:has(.anmok-intro) #local, .lab .editing-finish {grid-template-columns:minmax(0,1fr);}
+  .lab .editing-finish {grid-template-areas:"decision" "pins" "body";}
+}
+@media(forced-colors:active) {
+  body[data-tool=seme] #result-title:focus-visible::before {background:Highlight; forced-color-adjust:none;}
+  .lab .proof-actions a, #local .install a, .lab #dint-modes [aria-pressed=true], .figure-switch [aria-pressed=true] {outline:1px solid ButtonText;}
 }

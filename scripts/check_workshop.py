@@ -249,6 +249,10 @@ def verify(root, ganeum_only=False, anmok_only=False):
                 return js("return document.querySelector('#dint-body').textContent")
 
             assert verdict(2) == ''
+            assert js("return document.querySelector('#dint-preview-text').getClientRects().length > 0")
+            js("document.querySelector('#pin-open').click()")
+            assert js("return document.querySelector('#draft-reader').open && document.querySelector('#pin-draft').textContent.length > 0")
+            js("document.querySelector('#draft-reader button').click()")
             edit('#pin-text', '쪽지를 펼쳐')
             js("document.querySelector('#pin-search button').click()")
             wait_for(lambda:js("return !!document.querySelector('#pin-matches button')"), "Dint pin context")

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js?v=inside4" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=inside4" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=inside4" defer></script><script src="hands-on.js?v=inside4" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=inside4"><script defer src="workshop-nav.js?v=1"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js?v=quiet1" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=quiet1" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=inside4" defer></script><script src="hands-on.js?v=quiet1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=quiet1"><script defer src="workshop-nav.js?v=1"></script></head>
 <body><workshop-header><a href="index.html#shelf">스킬 목록</a></workshop-header>
 <main class="lab">
 <div class="lab-title"><h1 id="title">예제 체험</h1><div><p class="lead" id="lead"></p><a class="personal-route" href="parcel-personal.html?v=members1" data-panel="submission" hidden>내 제출 안내와 폴더로 시작하기</a></div></div>
@@ -10,7 +10,7 @@
 <fieldset id="writing-questions" hidden><legend>자기소개서 문항</legend></fieldset>
 <div class="manuscript"><div class="source-note"><h2 id="writing-source-label">프로젝트 메모</h2><p id="writing-note"></p></div>
 <div class="draft-page"><h2 id="writing-title"></h2><p id="writing-body"></p>
-<details><summary>이렇게 쓴 이유</summary><p id="writing-reason"></p></details></div></div>
+<p class="writing-reason"><b>이렇게 쓴 이유</b> <span id="writing-reason"></span></p></div></div>
 
 </section>
 <div id="dint-modes" role="group" aria-label="Dint 과업" hidden>
@@ -22,23 +22,26 @@
 <p>먼저 달라지는 어절을 굵게 표시했습니다. 문장을 고를 때마다 전체 글을 다시 검사합니다.</p>
 <div class="dint-links" id="writing-documents" role="group" aria-label="수정할 글 선택" hidden></div>
 <p id="editing-document" hidden></p><div id="dint-rows"></div>
+<div class="editing-finish"><section class="selected-draft" aria-labelledby="dint-verdict">
+<h3 id="dint-verdict" role="status"></h3>
+<p id="dint-note"></p>
+<button type="button" id="dint-retry" hidden>다시 검사</button>
+<button type="button" id="dint-copy" disabled>검증된 본문 복사</button>
+<span id="dint-feedback" role="status"></span>
+</section>
 <section id="dint-pins" aria-labelledby="pin-heading">
 <h3 id="pin-heading">이 문서에서 지킬 구절</h3>
-<details><summary>초안 읽기</summary><pre id="pin-draft"></pre></details>
+<button type="button" id="pin-open" aria-haspopup="dialog">초안 전문 읽기</button>
+<dialog id="draft-reader" aria-labelledby="draft-title"><header><h2 id="draft-title">초안 전문</h2><form method="dialog"><button autofocus>닫기</button></form></header><pre id="pin-draft"></pre></dialog>
 <form id="pin-search"><label for="pin-text">초안에서 고정할 구절</label>
-<input id="pin-text" type="text" placeholder="저는 빈칸부터 봅니다.">
+<input id="pin-text" type="text">
 <button type="submit">위치 찾기</button></form>
 <p id="pin-message" role="status"></p><div id="pin-matches"></div>
 <ul id="pin-list" aria-label="고정한 구절"></ul>
 </section>
-
-<h3 id="dint-verdict" role="status"></h3>
-<p id="dint-note"></p>
-<details id="dint-preview" hidden><summary>선택한 본문 읽기 · 검토 중</summary><pre id="dint-preview-text"></pre></details>
-<button type="button" id="dint-retry" hidden>다시 검사</button>
-<button type="button" id="dint-copy" disabled>검증된 본문 복사</button>
-<span id="dint-feedback" role="status"></span>
+<section id="dint-preview" hidden aria-labelledby="review-text-title"><h4 id="review-text-title">검토 중인 본문</h4><pre id="dint-preview-text"></pre></section>
 <pre id="dint-body" aria-label="검증된 본문" hidden></pre>
+</div>
 </section>
 
 <section id="parcel-example" hidden aria-labelledby="parcel-heading">
@@ -79,7 +82,7 @@
 <button type="submit" id="run">실행하기</button><aside class="memo-excerpt" data-panel="seme" hidden aria-labelledby="memo-caption"><div class="excerpt-heading"><h2 id="memo-caption"><span id="memo-name">운영 메모에서</span> <small id="memo-position"></small></h2>
 <button type="button" id="open-library" aria-haspopup="dialog" aria-label="자료집 열기 · 원문과 관계 사전 읽기">자료집 열기</button></div>
 <blockquote id="memo-excerpt"></blockquote></aside></form>
-<p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title" tabindex="-1"></h2><p id="summary"></p><div id="evidence"></div><details><summary>실행 결과 JSON</summary><p id="result-reference" hidden></p><pre id="raw"></pre></details></section>
+<p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title" tabindex="-1"></h2><p id="summary"></p><div id="evidence"></div><div class="result-files"><a id="raw-download" aria-describedby="result-reference" download>결과 JSON 받기</a><pre id="raw" hidden></pre></div></section>
 
 <section id="seme-review" hidden aria-labelledby="review-heading">
 <h2 id="review-heading" tabindex="-1"></h2><p id="review-triple"></p><p id="review-citation"></p><p id="review-base"></p>
@@ -105,11 +108,11 @@
 <p id="version-message" role="status">파일을 열면 이 탭에서 같은 질문으로 답과 근거를 다시 읽을 수 있습니다.</p></details>
 <dialog id="seme-library" aria-labelledby="library-title"><div class="library-bar"><h2 id="library-title">자료집</h2><button type="button" id="close-library" autofocus>닫기</button></div>
 <section aria-labelledby="memo-heading"><h3 id="memo-heading">운영 기록 전문</h3><pre id="memo"></pre></section>
-<section id="relation-book" aria-labelledby="relation-heading"><h3 id="relation-heading">관계 사전</h3><small id="seme-question-id"></small>
+<section id="relation-book" aria-labelledby="relation-heading"><h3 id="relation-heading">관계 사전</h3><small id="seme-question-id"></small><p id="result-reference" hidden></p>
 <label for="relation-key">살펴볼 관계</label><select id="relation-key"></select><div id="relation-description" role="status"></div></section>
 <section id="ontology-call" hidden><h3>내 업무 문서로 Seme 호출하기</h3>
 <p>“$seme 학과 운영 규정에서 학생·분반·과제의 관계를 모델로 만들어줘. 배정 여부와 실제 제출 여부를 각각 묻고, 인용할 근거가 없는 답도 보여줘.”</p></section></dialog>
 </section>
 </div></div>
-<details class="local-call" data-panel="dint" hidden><summary>내 글로 Dint 호출하기</summary><p id="writing-call"></p></details>
+<section class="local-call" data-panel="dint" hidden aria-labelledby="writing-call-title"><h2 id="writing-call-title">내 글로 Dint 호출하기</h2><p id="writing-call"></p></section>
 <p id="startup" role="status">예제를 여는 중입니다.</p><footer><p class="privacy">입력은 이 탭에서 처리합니다.</p><nav aria-label="스킬 자료"><a id="source-link" href="https://github.com/Jin-s-work/skill-cabinet">소스 코드</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">공개 검증 결과</a></nav></footer></main></body></html>

@@ -135,13 +135,23 @@ function show(result, modelId) {
       const paragraph = document.createElement('p'); paragraph.textContent = line; $('evidence').append(paragraph);
     }
   } else if (tool !== 'seme') $('evidence').replaceChildren(...lines.map(line => {const p = document.createElement('p');p.textContent = line;return p;}));
-  $('raw').textContent = JSON.stringify(result, null, 2);
+  const json = JSON.stringify(result, null, 2);
+  const download = $('raw-download');
+  if (download.hasAttribute('href')) URL.revokeObjectURL(download.href);
+  download.href = URL.createObjectURL(new Blob([json], {type:'application/json'}));
+  download.download = tool + '-result.json';
+  $('raw').textContent = json;
   $('outcome').hidden = false;
   const target = tool === 'seme' ? $('result-title') : $('outcome');
   target.focus({preventScroll:true});
   target.scrollIntoView({block:tool === 'seme' ? 'start' : 'nearest'});
 }
 function invalidate() {
+  const download = $('raw-download');
+  if (download.hasAttribute('href')) {
+    URL.revokeObjectURL(download.href);
+    download.removeAttribute('href');
+  }
   generation++;
   seme?.close();
   pending = false;

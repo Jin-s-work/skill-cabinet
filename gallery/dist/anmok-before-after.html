@@ -31,7 +31,7 @@ figcaption {border-top:1px solid var(--line);padding:.55rem 0 .2rem}
 figcaption strong {font-size:1.12rem}
 @media(max-width:700px){.pair {grid-template-columns:1fr;gap:1.6rem}.pair figure {max-width:30rem} figure img {width:100%}.figure-links {display:flex;gap:1.1rem}.pair figure {scroll-margin-top:.5rem}}
 </style>
-<link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=inside4"><script defer src="workshop-nav.js?v=1"></script><script defer src="anmok-figures.js?v=1"></script></head>
+<link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=quiet1"><script defer src="workshop-nav.js?v=1"></script><script defer src="anmok-figures.js?v=1"></script></head>
 <body><workshop-header skill="anmok"><a href="index.html#shelf">스킬 목록</a></workshop-header><main>
 <header class="anmok-intro">
 <div><h1 lang="en">Anmok</h1><p class="korean-name">안목</p></div>
@@ -47,15 +47,17 @@ figcaption strong {font-size:1.12rem}
 <figure id="original-figure"><figcaption><strong>원본 일정표</strong><a href="anmok-original.html">원본 열기</a></figcaption>
 <picture><source media="(max-width:700px)" srcset="assets/anmok/original-390.png?v=interior1"><img src="assets/anmok/original-1440.png?v=interior1" alt="원본. 날짜 필터와 전체 보기 다음에 날짜 탐색과 행사명이 이어진다."></picture></figure>
 <figure id="monthly-figure"><figcaption><strong>수정본</strong><a href="anmok-monthly.html">수정본 열기</a></figcaption>
-<picture><source media="(max-width:700px)" srcset="assets/anmok/monthly-390.png?v=interior1"><img src="assets/anmok/monthly-1440.png?v=interior1" alt="수정본. 12월 낭독회 제목 곁에서 날짜를 고르고, 대기 3명과 대기 신청을 함께 읽는다."></picture></figure>
+<picture><source media="(max-width:700px)" srcset="assets/anmok/monthly-390.png?v=e3920c63a932"><img src="assets/anmok/monthly-1440.png?v=d81e77b49744" alt="수정본. 12월 낭독회 제목 곁에서 날짜를 고르고, 대기 3명과 대기 신청을 함께 읽는다."></picture></figure>
 </div>
 <p>원본 일정표에서는 시각 다음에 제목을 읽습니다. 수정본은 날짜를 먼저 고르면 그날의 제목 아래에서 대기 인원과 신청을 함께 볼 수 있습니다. <a href="anmok-reading.html">최초 원본 기록 열기</a></p>
 </section>
-<section class="local" id="local" aria-labelledby="use"><h2 id="use">내 화면 다듬기</h2>
-<p>안목 ZIP을 풀어 <code>anmok</code> 폴더를 로컬 에이전트의 스킬 폴더에 둡니다. 프로젝트에서 실행할 화면 파일을 지정하고, 사용자가 처음 할 일을 함께 적으세요.</p>
-<blockquote><code>$anmok</code> 내 <code>수선표.html</code>을 다듬어줘. 손님이 수령 장소를 찾게 해줘. 표 번호와 금액은 지키고 <code>수선표-수정.html</code>로 저장해줘.</blockquote>
-<p>로컬 대화에서 열 수 있는 수정본이나 코드 diff, 바꾼 이유, 같은 조건의 전후 검증 결과를 받습니다. 캡처만 주면 보이는 범위를 리뷰합니다.</p>
-<a href="anmok.zip?v=7407ec84a4e6" download>안목 설치 ZIP 받기</a>
+<section class="local" id="local" aria-labelledby="use">
+<div class="install"><h2 id="use">내 화면 다듬기</h2>
+<p>설치 ZIP을 풀고 <code>anmok</code> 폴더를 로컬 에이전트의 스킬 폴더에 넣으세요.</p>
+<a href="anmok.zip?v=640b72cc6c25" download>안목 설치 ZIP 받기</a></div>
+<div class="call-example"><h3>수선표를 맡긴다면</h3>
+<blockquote>$anmok 내 수선표.html을 다듬어줘. 손님이 수령 장소를 찾게 해줘. 표 번호와 금액은 지키고 수선표-수정.html로 저장해줘.</blockquote>
+<p>화면 파일과 사용자가 처음 할 일을 건네면 수정본이나 코드 diff, 바꾼 이유와 전후 검증 결과를 받습니다. 캡처를 건네면 보이는 범위를 리뷰합니다.</p></div>
 </section>
-<footer><strong>보조 예시</strong> · <a id="compare-start" href="anmok-compare.html">날짜 중심·책 중심 A/B 비교하기</a></footer>
+<footer><a id="compare-start" href="anmok-compare.html">날짜 중심·책 중심 A/B 비교하기</a></footer>
 </main></body></html>

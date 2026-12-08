@@ -44,7 +44,7 @@ h1 { font: 650 clamp(2.75rem, 5vw, 4.5rem)/1.13 var(--display); letter-spacing: 
 select, input { max-width: 100%; min-width: 0; padding: .42rem .55rem; border: 1px solid #918779; border-radius: 2px; background: var(--paper); color: var(--ink); }
 select { min-height: 38px; }
 #filter-summary { margin-top: .55rem; color: var(--muted); font-size: .84rem; }
-#reset-filters, #other-dates, #demo-open, .form-actions [data-dismiss] { padding: .35rem 0; border: 0; background: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: .25em; }
+#reset-filters, #other-dates, #demo-open, .form-actions [data-dismiss] { padding: .35rem .95rem; border: 0; background: #eeeae3; color: var(--ink); text-decoration: none; }
 #reset-filters { min-height: 40px; margin-left: auto; font-size: .88rem; }
 #empty { padding: 1.25rem 0 .5rem; }
 #empty p { margin: .5rem 0 1rem; }
@@ -65,7 +65,7 @@ select { min-height: 38px; }
 .action { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
 .action [data-field="status"] { font-size: .88rem; }
 .action [data-field="waitlist"] { font-size: 1rem; color: var(--ink); font-weight: 650; }
-button { min-height: 44px; border: 1px solid transparent; border-radius: 2px; padding: .48rem 1rem; background: var(--red); color: white; }
+button { min-height: 44px; border: 1px solid transparent; border-radius: 999px; padding: .48rem 1rem; background: var(--red); color: white; }
 .action [data-apply] { margin-top: .55rem; }
 .action small, .action [role="status"]:not(:empty) { display: block; margin-top: .5rem; font-size: .85rem; }
 .action [aria-disabled="true"], button:disabled { background: var(--wash); border-color: var(--rule); color: var(--muted); cursor: default; }
@@ -152,8 +152,8 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 .event-row { grid-template-columns:minmax(0,1fr); }
 .event-row .event-info { max-width:46rem; }
 .event-row .action { grid-column:1; display:flex; align-items:baseline; flex-wrap:wrap; gap:.18rem .9rem; border:0; padding:0; margin:.3rem 0 0; }
-.event-row .action [data-apply] { min-height:44px; margin:0; padding:.25rem .12rem; color:var(--red); background:transparent; border:0; font-weight:650; text-decoration:underline; text-underline-offset:.24em; }
-.event-row .action [aria-disabled=true] { color:var(--muted); text-decoration:none; }
+.event-row .action [data-apply] { min-height:44px; margin:0; padding:.35rem 1rem; color:var(--red); background:#efe6dd; border:0; border-radius:999px; font-weight:600; text-decoration:none; }
+.event-row .action [aria-disabled=true] { color:var(--muted); background:transparent; }
 .event-row .action small, .event-row .action [role=status]:not(:empty) {flex-basis:100%;}
 .event-row .application, .event-row .booking {grid-column:1; max-width:42rem;}
 @media (max-width:40rem) { .event-row .action {row-gap:0;} }
@@ -168,7 +168,7 @@ details blockquote { padding: .3rem 0 .4rem 1rem; border-left: 2px solid var(--r
 .event-row .application label {margin:.8rem 0 .25rem; font-weight:580;}
 .event-row .application input {width:100%; max-width:28rem; min-height:44px; border-radius:.6rem; padding:.5rem .75rem; background:#fffdfa;}
 .event-row .form-actions {display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1rem; margin-top:1rem;}
-.event-row .form-actions button, .event-row .booking button {border-radius:.85rem; min-height:44px; margin:0;}
+.event-row .form-actions button, .event-row .booking button {border-radius:999px; min-height:44px; margin:0;}
 .event-row :is([data-dismiss],[data-cancel]) {background:transparent; color:var(--red); border:1px solid currentColor; text-decoration:none;}
 .visit-info {display:grid; grid-template-columns:max-content 1fr; gap:.25rem 1rem; margin:1rem 0; font-size:.97rem;}
 .visit-info dt {color:var(--muted);}.visit-info dd {margin:0;}

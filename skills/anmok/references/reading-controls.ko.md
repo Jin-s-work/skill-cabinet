@@ -32,6 +32,18 @@
 ## 참고한 판단
 
 - Unslop의 제품별 방향 설정과 Impeccable의 복잡성 줄이기를 한국어 작업실의 세 과업에 적용했다. 예시와 문장은 새로 작성했다. [Damir Sokolovsky의 Unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) · [Unslop 라이선스](https://creativecommons.org/licenses/by/4.0/) · [Paul Bakaus의 Impeccable](https://github.com/pbakaus/impeccable)
-- Anthropic의 frontend-design과 로컬 Stageshow의 장면 구성에서 실제 콘텐츠에 시선이 먼저 가는 방식을 참고했다. 이 작업에서는 실행 가능한 폼, 원문, 후보 파일을 그대로 사용했다. [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)
+- Anthropic의 frontend-design과 로컬 Stageshow의 장면 구성에서 실제 콘텐츠에 시선이 먼저 가는 방식을 참고했다. 이 작업에서는 실행 가능한 폼, 원문, 후보 파일을 그대로 사용했다. [Stageshow 원본](https://github.com/benjitaylor/skills/blob/main/stageshow/SKILL.md) · [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)
 - Apple의 제품 페이지에서 대상 가까이에 행동을 배치하는 방식, HIG의 버튼 위계와 보조 정보 펼침, GOV.UK의 아코디언 사용 기준을 참고했다. [Apple Mac](https://www.apple.com/kr/mac/) · [Apple HIG Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Disclosure controls](https://developer.apple.com/design/human-interface-guidelines/disclosure-controls) · [GOV.UK Accordion](https://design-system.service.gov.uk/components/accordion/)
 
+
+## 결과까지 들어가서 보는 세 장면
+
+| 지금 하는 일 | 관찰하고 고칠 위치 | 남겨 둘 단서 |
+| --- | --- | --- |
+| ‘답은 참입니다’에서 이유를 읽는다 | 인용 사이에 매번 선을 긋고 매 줄 끝에 ‘F3 검토’를 두면 상단부터 버튼만 훑게 된다. 실제 인용을 먼저 읽고 관계 이름과 ‘운영 메모 L2 열기’를 같은 묶음 아래에서 찾게 한다. | 참과 거짓 근거가 함께 있으면 양쪽 제목을 남긴다. 원문에서 Esc로 돌아온 위치에 키보드 초점을 표시한다. |
+| ‘사람의 확인 필요’에서 내가 쓴 문장을 찾는다 | 모두가 읽어야 할 검토 중인 본문은 바로 보여준다. 고정 구절을 찾을 때만 필요한 긴 초안에는 이름이 분명한 전문 읽기를 둔다. 진단에 쓰는 JSON은 실제 파일로 받을 수 있다. | 최신 검사값과 복사 가능 여부, 수정·원문 선택은 그대로 작동해야 한다. 단순한 버튼을 둥글게 만들면서 긴 문맥을 담은 선택지 전체까지 알약으로 감싸면 줄바꿈이 나빠질 수 있다. |
+| 수선표 파일로 스킬을 호출한다 | 설치 파일을 받는 곳과 ‘손님이 수령 장소를 찾게 해줘’라는 예문은 제목과 여백으로 나눈다. 다운로드 링크가 독립된 버튼이면 평소 밑줄과 인용 왼쪽 선을 덜어 낸다. | 문단 안에서 다른 문서로 이동하는 출처 링크, 입력 오류와 포커스에는 별도의 시각 단서를 유지한다. |
+
+확인할 때는 같은 문장·상태·폭에서 첫 클릭 뒤 화면을 캡처한다. Tab으로 다음 조작을 찾고, Enter와 Esc로 원문을 다녀온 뒤, 큰 글씨에서도 행동 이름이 잘리지 않는지 읽는다. 운영 표에서 같은 줄의 좌석과 대기 순번을 잇는 선은 실제로 행을 따라가는 데 도움이 되면 남긴다.
+
+인용을 주인공으로 잡는 판단에는 Unslop의 제품별 방향과 Stageshow의 장면 구성, 읽는 순서에는 Impeccable과 Anthropic frontend-design의 타이포그래피·간격 접근을 참고했다. 중요한 정보를 기본으로 열어 두는 판단은 GOV.UK의 Details 사용 지침, 주 행동과 보조 행동의 무게 차이는 Apple HIG의 Buttons를 참고했다. 이번 작업실의 둥근 버튼은 사용자 선호를 적용한 것이다. [Unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) · [Stageshow](https://github.com/benjitaylor/skills/blob/main/stageshow/SKILL.md) · [Impeccable](https://github.com/pbakaus/impeccable) · [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) · [GOV.UK Details](https://design-system.service.gov.uk/components/details/) · [Apple HIG Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)
