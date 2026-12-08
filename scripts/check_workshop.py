@@ -123,7 +123,7 @@ def check_anmok(send, endpoint, js):
     click('a[href="anmok-before-after.html"]')
     assert js("return document.querySelector('h1').textContent") == 'Anmok'
     assert js("return document.querySelector('h1 + p').textContent") == '안목'
-    assert js("return !!document.querySelector('a[href=\"anmok.zip\"][download]')")
+    assert js("return !!document.querySelector('a[href^=\"anmok.zip?v=\"][download]')")
     click('a[href="anmok-monthly.html"]')
     click('a[href="#day-2026-12-06"]')
     assert js("return document.activeElement.dataset.apply") == 'R2'

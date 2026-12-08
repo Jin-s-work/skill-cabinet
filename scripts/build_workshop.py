@@ -2,6 +2,7 @@
 import argparse
 import base64
 import hashlib
+import re
 import json
 from io import BytesIO
 from pathlib import Path
@@ -117,6 +118,16 @@ def build(out, package):
             page = page.replace("<body>", "<body>" + links("./", "skills/anmok"), 1)
         (out / name).write_text(page)
     write_anmok_zip(ROOT / "skills/anmok", out / "anmok.zip")
+    # The public CDN caches ZIP and JS assets. Version both installation entry points.
+    archive_version = hashlib.sha256((out / "anmok.zip").read_bytes()).hexdigest()[:12]
+    for name in ("anmok-before-after.html", "app.js"):
+        entry = out / name
+        entry.write_text(re.sub(r'href="anmok\.zip(?:\?v=[^"]+)?"',
+                                f'href="anmok.zip?v={archive_version}"', entry.read_text()))
+    cabinet = out / "cabinet.html"
+    script_version = hashlib.sha256((out / "app.js").read_bytes()).hexdigest()[:12]
+    cabinet.write_text(re.sub(r'src="\./app\.js\?v=[^"]+"',
+                              f'src="./app.js?v={script_version}"', cabinet.read_text()))
     parcel_example = ROOT / "examples/submission"
     shutil.copyfile(parcel_example / "parcel-folder.json", examples / "parcel-folder.json")
     for edition in ("round-a", "round-b"):
