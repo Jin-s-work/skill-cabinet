@@ -130,15 +130,16 @@ def apply_choices(original, selected):
     return packet
 
 
-VOICE_PATTERN = re.compile(r"(?<![가-힣])(?P<action>분류를|검토를|확인을|작성을|정리를|점검을|분석을)\s+진행(?:했습니다|하였습니다|합니다|했어요|했다|한다)(?![가-힣])")
+VOICE_PATTERN = re.compile(r"(?<![가-힣])(?P<action>분류를|검토를|확인을|작성을|정리를|점검을|분석을)\s+진행(?P<ending>했습니다|하였습니다|합니다|했어요|했다|한다)(?![가-힣])")
 
 
 def voice_notes(body):
     notes = []
     for match in VOICE_PATTERN.finditer(body):
-        action = match["action"][:-1]
+        suggestion = match["action"][:-1] + match["ending"]
         notes.append({"start": match.start(), "end": match.end(), "phrase": match.group(),
-                      "question": f"‘{action}하다’로 바로 써도 내가 맡은 일과 평소 말투가 살아나나요?"})
+                      "suggestion": suggestion,
+                      "question": f"‘{suggestion}’처럼 줄여도 누가 한 일인지 그대로 드러나나요?"})
     return notes
 
 

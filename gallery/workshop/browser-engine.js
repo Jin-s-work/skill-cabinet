@@ -4,8 +4,8 @@ window.runCabinetExample = (() => {
   const modules = {dint:['check', 'file_grammar', 'closed_grammar', 'pins', 'polish'], seme:['model','review','compare'], submission:['requirements']};
   let engine;
   async function textResource(path) {
-    const url = ['engine/bridge.txt', 'engine/model.txt', 'engine/polish.txt'].includes(path) ? path + '?v=reference1' : path;
-    const response = await fetch(url);
+    const versions = {'engine/bridge.txt':'reference1', 'engine/model.txt':'reference1', 'engine/polish.txt':'voice2', 'engine/check.txt':'work-noun1'};
+    const response = await fetch(versions[path] ? path + '?v=' + versions[path] : path);
     if (!response.ok) throw new Error('resource unavailable');
     return response.text();
   }

@@ -94,6 +94,17 @@ def check_selections(tmp):
         assert all(review["review_body"][n["start"]:n["end"]] == n["phrase"] for n in notes)
         assert [c["id"] for c in review["choices"] if c["selected"]] == keep
         assert review.get("verified_body", "").encode() == body
+    # The author may be describing a colleague. Keep the ending and leave the actor open.
+    sys.path.insert(0, str(SKILLS / "dint/tools"))
+    from polish import voice_notes
+    from check import numbers
+    peer = "동료는 음원 파일 점검을 진행했어요."
+    note, = voice_notes(peer)
+    assert peer[note["start"]:note["end"]] == "점검을 진행했어요"
+    assert note["suggestion"] == "점검했어요" and "내가" not in note["question"]
+    assert voice_notes("동료는 회의를 진행했어요.") == []
+    assert numbers("제가 직접 한 일은 두 건이다. 검토는 하루, 수정은 2일 걸렸다.") == {"2건":1, "1일":1, "2일":1}
+    assert numbers("담당자가 한 일이 끝났다.") == {}
     assert original.read_bytes() == frozen
     stale = load(original)
     stale["body_sha256"] = "0" * 64

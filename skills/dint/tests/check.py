@@ -51,9 +51,19 @@ for tens,tvalue in list(NATIVE.items()):
         for one,ovalue in list(NATIVE.items()):
             if isinstance(ovalue,int) and 1<=ovalue<=9:NATIVE[tens+one]=tvalue+ovalue
 
+# In an actor-relative clause, 일 can mean the work someone did.
+WORK_NOUN = re.compile(
+    r'(?<![가-힣])[가-힣]+[이가][ \t]+(?:(?:직접|함께)[ \t]+)?'
+    r'(?P<work>한[ \t]+일)(?![ \t]+(?:동안|이내|이상|이하|정도))'
+    r'(?=(?:이|을|은|과|도|의|만)?(?:$|[\s.,!?…]))'
+)
+
 def numbers(text):
+    work_spans = {match.span('work') for match in WORK_NOUN.finditer(text)}
     result=[]
     for m in re.finditer(r'\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)?\s*(?:'+UNIT+r')?|(?:'+ '|'.join(sorted(NATIVE,key=len,reverse=True))+r')\s*(?:'+UNIT+r')|하루|이틀|사흘|나흘',text):
+        if m.span() in work_spans:
+            continue
         token=re.sub(r'\s','',m[0])
         # In a modifier such as 연결한 건, 한 ends the preceding word and 건 means 것은.
         # Keep compact counts and quantity prefixes (e.g. 총한 건), and compound numerals.
