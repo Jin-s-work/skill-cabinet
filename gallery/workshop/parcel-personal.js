@@ -16,7 +16,7 @@
     const assets = ['requirements', 'candidates', 'bundle', 'parcel_personal'];
     await Promise.all(assets.concat('pypdf-6.21.4.zip').map(async name => {
       const pdf = name.endsWith('.zip');
-      const version = {candidates:'?v=csv1', requirements:'?v=members1', bundle:'?v=members1', parcel_personal:'?v=csv1'};
+      const version = {candidates:'?v=csv1', requirements:'?v=names2', bundle:'?v=names2', parcel_personal:'?v=csv1'};
       const response = await fetch(pdf ? 'vendor/' + name : 'engine/' + name + '.txt' + (version[name] || ''));
       if (!response.ok) throw Error('asset');
       py.FS.writeFile('/parcel/' + name + (pdf ? '' : '.py'), new Uint8Array(await response.arrayBuffer()));
@@ -167,7 +167,10 @@
     }
     const notes = el('other'); notes.replaceChildren();
     for (const question of plan.questions) if (question.code !== 'condition') {
-      notes.append(node('p', question.message || question.evidence?.[0]?.quote || '원문 요구사항을 확인하세요.'));
+      if (question.code === 'conflict') continue; // Both cited lines appear below.
+      const ev = question.evidence;
+      const location = ev?.line ? ev.line + '행 · ' + ev.quote + ' — ' : '';
+      notes.append(node('p', location + (question.message || '원문 요구사항을 확인하세요.')));
     }
     for (const form of plan.forms) notes.append(node('p', '별도 폼 제출 · ' + form.url));
     for (const file of inspected) if (file.parser_error) notes.append(node('p', file.path + ' · ' + file.parser_error));

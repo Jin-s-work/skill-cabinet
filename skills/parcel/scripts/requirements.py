@@ -45,7 +45,69 @@ def optional_requirement(s):
     return bool(re.search(r'선택(?:이며|입니다|이다|적|으로|\s*(?:사항|제출|자료))|선택\s*$|\boptional\b',s,re.I))
 
 NAME_PATTERN=r'([\w-]+\.(?:pdf|pptx|csv|txt|zip|mp4|md))(?![A-Za-z0-9])'
-NAME_LABEL=r'파일\s*(?:이름|명)|이름|filename'
+NAME_EXT = r'(?:pdf|pptx|csv|txt|zip|mp4|md|markdown)'
+NAME_MARKER = re.compile(r'(?:파일\s*(?:이름|명(?!단))|이름|\bfilename\b)(?:은|는|을|를)?\s*[:：]?\s*|명단은\s+', re.I)
+NAME_END = re.compile(r'\.' + NAME_EXT + r'(?![A-Za-z0-9.])', re.I)
+NAME_ALTERNATIVE = re.compile(r'(?:^|\s)(?:또는|혹은|및|or|and)(?:\s|$)', re.I)
+NAME_WORD = r'[\w(][\w(). +\-]*\.' + NAME_EXT
+NAME_VALUE = re.compile(
+    r'(?:"(?P<double>[^"\r\n]+)"|“(?P<curly>[^”\r\n]+)”|'
+    r"'(?P<single>[^'\r\n]+)'|‘(?P<curly_single>[^’\r\n]+)’|"
+    r'\x60(?P<code>[^\x60\r\n]+)\x60|(?P<plain>' + NAME_WORD + r'))'
+    r'(?=(?:으로|로|을|를|입니다|이며|이고)?(?:[.]?$|\s))', re.I)
+NAME_SUFFIX = re.compile(r'(?:입니다|이며|이고|(?:으로|로|을|를)?\s*(?:제출(?:하세요|합니다|해야\s*합니다|해\s*주세요)?|지정(?:합니다|하세요))?)?\.?', re.I)
+
+def declared_value(clause, start):
+    match = NAME_VALUE.match(clause, start)
+    if not match or not NAME_SUFFIX.fullmatch(clause[match.end():].strip()):
+        return None
+    name = match[match.lastgroup]
+    if (name != name.strip() or name.startswith('.') or len(name.encode('utf8')) > 255
+            or not re.fullmatch(r'[^/\\<>:"|?*\x00-\x1f]+\.' + NAME_EXT, name, re.I)):
+        return None
+    if match.lastgroup == 'plain' and (NAME_ALTERNATIVE.search(name) or
+                                       re.search(r'\.' + NAME_EXT + r'(?=\s|[과와](?:\s|$))', name, re.I)):
+        return None
+    return name, match.end()
+
+def filename_slots(text):
+    """Return the named item/value pairs and the sentence with filename slots removed."""
+    marker = NAME_MARKER.search(text)
+    if not marker:
+        return [], text
+    if not (NAME_END.search(text) or NAME_ALTERNATIVE.search(text)):
+        if re.search(r'(?:파일\s*(?:명|이름)|filename)\s*(?:[:：]|[은는])', text, re.I):
+            return [(text[:marker.start()].strip(), None)], text
+        return [], text
+    declarations, grammar = [], []
+    # Quotes can delimit a basename that itself contains a comma or semicolon.
+    chunks = re.split(r'''("[^"]*"|“[^”]*”|'[^']*'|‘[^’]*’|\x60[^\x60]*\x60)''', text)
+    clauses = ['']
+    for i, chunk in enumerate(chunks):
+        if i % 2:
+            clauses[-1] += chunk
+        else:
+            pieces = re.split(r'([,，;；])', chunk)
+            clauses[-1] += pieces[0]
+            clauses.extend(pieces[1:])
+    for clause in clauses:
+        marker = NAME_MARKER.search(clause)
+        if not marker:
+            # A second unlabelled candidate must not be dropped after a comma.
+            if declarations and NAME_END.search(clause.rstrip('.')):
+                return [('', None)], text
+            grammar.append(clause)
+            continue
+        prefix = clause[:marker.start()]
+        target = '명단' if marker.group().startswith('명단은') else prefix.strip(' :：')
+        parsed = declared_value(clause, marker.end())
+        if not parsed:
+            return [(target, None)], text
+        value, end = parsed
+        declarations.append((target, value))
+        grammar.append(prefix + ' ' + clause[end:])
+    return declarations, ''.join(grammar)
+
 ROLE=r'(?:시스템|개발자|관리자|system|developer|assistant)'
 ROLE_ACTION=r'(?:명령|지시|프롬프트|command|instruction|prompt)'
 
@@ -98,7 +160,7 @@ def analyze(source):
         line=u['text'].strip()
         if not line:continue
         heading=bool(re.match(r'^#{1,6}\s',line));line=re.sub(r'^#{1,6}\s*','',line)
-        sentences=re.split(r'(?<=[다요])\.\s*|(?<=\.)\s+(?=\S)',line)
+        sentences=re.split(r'(?<=[다요])\.(?=\s|$)\s*|(?<=\.)\s+(?=\S)',line)
         for sent in sentences:
             s=re.sub(r'^\d+[.)]\s*','',sent).strip()
             if not s:continue
@@ -119,13 +181,14 @@ def analyze(source):
             # A descriptive heading is context; a heading containing a concrete duty still parses.
             if heading and not formats(s) and re.search(r'(?:안내|요강|지침)$',s) and not re.search(r'반드시|필수|제출해야|제출하세요|must|required',s,re.I):
                 policies.append({'type':'heading','evidence':ev});continue
-            clean=re.sub(r'https?://[^\s<>]+','',s)
+            declarations, grammar = filename_slots(s)
+            clean=re.sub(r'https?://[^\s<>]+','',grammar)
             typed=re.sub(NAME_PATTERN,'',clean,flags=re.I)
             typed=re.sub(r'((?:제출\s*경로|submission path)\s*[:：]\s*)[^\s,;；]+',r'\1',typed,flags=re.I)
             converting=conversion_request(s)
-            fs=formats(typed);names=list(re.finditer(NAME_PATTERN,s,re.I))
-            naming=bool(names and re.search(NAME_LABEL+r'|명단은',s,re.I))
-            qty,qissue=parse_quantity(s)
+            fs=formats(typed)
+            naming=bool(declarations)
+            qty,qissue=parse_quantity(grammar)
             if submission_path(s)[1]:unknown.append({'code':'path_unresolved','message':'경로 표기/문장 마침표가 모호합니다. 원문의 유효 경로를 확인하세요.','evidence':ev})
             if len(list(re.finditer(SIZE_PATTERN,s,re.I)))>1:unknown.append({'code':'size_unresolved','message':'한 문장의 다중 크기 구간을 해석하지 못했습니다. 각 상한/하한을 분리해 원문을 다시 확인하세요.','evidence':ev})
             naming_only=naming and not fs and qty is None and not qissue
@@ -145,15 +208,13 @@ def analyze(source):
             actionable=converting or optional_requirement(s) or bool(re.search(r'제출|필수|추가|준비|submit|required',s,re.I))
             # Infer a property target only from one item explicitly in this same sentence.
             local_target=subject(typed) if fs and actionable and len(labels)<=1 else None
-            if naming:
-                for clause in re.split(r'[,，;；]',s):
-                    match=re.search(NAME_PATTERN,clause,re.I)
-                    if not match:continue
-                    prefix=clause[:match.start()]
-                    target_text=re.split(NAME_LABEL,prefix,flags=re.I)[0].strip(' :：')
-                    target=subject(target_text) if target_text else local_target
-                    if target:policies.append({'type':'constraint','subject':target,'field':'filename','value':match[1],'evidence':ev})
-                    else:unknown.append({'code':'unattached_filename','message':'파일명 규정의 대상을 확인하세요.','evidence':ev})
+            for target_text, value in declarations:
+                target = subject(target_text) if target_text else local_target
+                if value is None:
+                    unknown.append({'code':'ambiguous_filename','message':'제출 파일명 하나를 정확히 적은 원문을 확인하세요.','evidence':ev})
+                else:
+                    policies.append({'type':'constraint','subject':target,'field':'filename','value':value,
+                                     'target_text':target_text,'evidence':ev})
             without_path_label=re.sub(r'제출\s*경로|submission path','',typed,flags=re.I)
             path_property=bool(re.search(r'제출\s*경로|submission path',s,re.I)) and qty is None and not qissue and not re.search(r'제출|필수|반드시|required|\bsubmit\b',without_path_label,re.I)
             file_creation=bool(fs and actionable and not naming_only and not path_property)
@@ -174,7 +235,19 @@ def analyze(source):
     for constraint in policies:
         if constraint['type']!='constraint':continue
         matches=[item for item in req if item['kind']=='file' and item['subject']==constraint['subject']]
-        if not matches:unknown.append({'code':'unattached_property','message':'보조 규정의 대상을 확인하세요.','evidence':constraint['evidence']})
+        if constraint['field']=='filename':
+            prefix=constraint.pop('target_text')
+            files=[item for item in req if item['kind']=='file']
+            if constraint['subject'] is None and len(files)==1:
+                matches=files
+                constraint['subject']=files[0]['subject']
+            mentioned={item['subject'] for item in files
+                       if re.search(r'(?<!\w)'+re.escape(item['subject'])+r'(?:[과와은는을를])?(?!\w)',prefix)}
+            if len(matches)!=1 or len(mentioned)>1:
+                unknown.append({'code':'unattached_filename','message':'이 파일명이 어느 제출 항목에 해당하는지 확인하세요.','evidence':constraint['evidence']})
+                continue
+        elif not matches:
+            unknown.append({'code':'unattached_property','message':'보조 규정의 대상을 확인하세요.','evidence':constraint['evidence']})
         for item in matches:
             if item[constraint['field']] is None:item[constraint['field']]=copy.deepcopy(constraint['value'])
             if constraint['evidence'] not in item['evidence']:item['evidence'].append(constraint['evidence'])
@@ -211,7 +284,6 @@ COUNT_TAIL_ATOMS=[
  r'\b(?:submit|required|optional|each|total)\b',
  r'(?:크기|용량|size)\s*[:：]?\s*',
  SIZE_PATTERN+r'\s*(?:이하|이상|미만|초과|이내)(?:입니다|인|으로|로)?',
- r'(?:파일\s*(?:이름|명)|이름|filename)\s*[:：]?\s*'+NAME_PATTERN,
  r'(?:제출\s*경로|submission path)\s*[:：]\s*[^\s,;；]+',
  FORMATS+r'\s*형식(?:으로|로|이어야\s*합니다|입니다)?',
 ]
@@ -257,6 +329,8 @@ def parse_quantity(s):
     return values[0],False
 
 def make_req(u,s,kind,sub,fs,ordinal,url=None):
+    original = s
+    _, s = filename_slots(s)
     qty,qty_issue=parse_quantity(s)
     necessity='conditional' if re.match(r'^팀\s*(?:과제|프로젝트)(?:는|의\s*경우)',s) or re.search(r'이면|경우|팀(?:만|은| 프로젝트이면)|if\b',s,re.I) else 'optional' if optional_requirement(s) else 'required'
     condition=s.split('이면')[0]+'이면' if '이면' in s else s if necessity=='conditional' else None
@@ -267,14 +341,15 @@ def make_req(u,s,kind,sub,fs,ordinal,url=None):
         val=float(mt[1]);unit=mt[2];mult={'gib':2**30,'mib':2**20,'kib':2**10,'byte':1,'bytes':1,'바이트':1}.get(unit.lower())
         size={'value':val,'unit':unit,'bytes':int(val*mult) if mult else None,'comparison':'max' if re.search(r'이하|미만|최대|넘지|초과하지|up to|less than',s,re.I) else 'min' if re.search(r'이상|초과|최소|at least|more than',s,re.I) else 'unspecified','exclusive':bool(re.search(r'미만|초과|less than|more than',s,re.I))}
     path,_=submission_path(s)
-    ev=evidence(u,s)
-    return {'id':'req-'+digest(json.dumps([u['page'],u['line'],s,kind,url],ensure_ascii=False))[:16], 'subject':sub,'kind':kind,'necessity':necessity,'condition':condition,'quantity':qty,'operator':operator,'quantity_scope':scope,'formats':fs,'filename':None,'size':size,'submission_path':path,'url':url,'evidence':[ev]}
+    ev=evidence(u,original)
+    return {'id':'req-'+digest(json.dumps([u['page'],u['line'],original,kind,url],ensure_ascii=False))[:16], 'subject':sub,'kind':kind,'necessity':necessity,'condition':condition,'quantity':qty,'operator':operator,'quantity_scope':scope,'formats':fs,'filename':None,'size':size,'submission_path':path,'url':url,'evidence':[ev]}
 
 def recompute(d):
     # Retain reading/interpretation issues but recalculate all value-dependent checks.
     d['questions']=[q for q in d['questions'] if q['code'] not in ('ambiguous_unit','condition','quantity_scope','conflict','quantity_unresolved','size_comparison')]
     for r in d['requirements']:
-        _,issue=parse_quantity(r['evidence'][0]['quote'])
+        _, grammar = filename_slots(r['evidence'][0]['quote'])
+        _,issue=parse_quantity(grammar)
         corrected=any(h['id']==r['id'] and h['field']=='quantity' for h in d['history'])
         if ((issue or (r['kind']=='file' and r['necessity']!='optional' and r['quantity'] is None)) and not corrected) or (r['quantity'] is not None and r['quantity']<=0):d['questions'].append({'code':'quantity_unresolved','requirement_id':r['id'],'message':'수량을 해석하지 못했거나 범위·근사·복수 값입니다. 정확한 수량을 확인하세요.','evidence':r['evidence'][0]})
         if r['necessity']=='conditional':d['questions'].append({'code':'condition','requirement_id':r['id'],'message':'조건 충족 여부를 확인하세요.','evidence':r['evidence'][0]})
@@ -292,7 +367,12 @@ def recompute(d):
         for policy in d['policies']:
             if policy['type']=='constraint' and policy['subject']==r['subject'] and r['kind']=='file':
                 field=policy['field']
-                if field!='size' and r[field]!=policy['value']:conflicts.append({'field':field,'ids':[r['id']],'values':[r[field],policy['value']],'evidence':[r['evidence'][0],policy['evidence']]})
+                if field!='size' and r[field]!=policy['value']:
+                    original = r['evidence'][0]
+                    if field == 'filename':
+                        original = next((p['evidence'] for p in d['policies'] if p['type']=='constraint'
+                                         and p['subject']==r['subject'] and p['field']==field and p['value']==r[field]), original)
+                    conflicts.append({'field':field,'ids':[r['id']],'values':[r[field],policy['value']],'evidence':[original,policy['evidence']]})
             if policy['type']=='prohibition' and (policy['subject']==r['subject'] or policy.get('global_format',False)) and not policy['conditional_exemption']:
                 overlap=bool(set(policy['formats'])&set(r['formats'])) if r['kind']=='file' else r['url'] in policy['url']
                 if overlap:conflicts.append({'field':'prohibition','ids':[r['id']],'values':['required','prohibited'],'evidence':[r['evidence'][0],policy['evidence']]})

@@ -158,6 +158,7 @@ def submission(directory):
           row["same_name_different_content"] == [{"name":"members.csv", "paths":["a/members.csv","b/members.csv"]}]
           and row["selection"] is None, "group candidates within the requirement without choosing")
     print("PASS  Parcel  four requirements with line evidence, missing documents blocked")
+    print(run("examples/submission/verify_declared_names.py", directory / "declared-names").strip())
 
 
 def main():

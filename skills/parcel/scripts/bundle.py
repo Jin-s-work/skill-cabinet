@@ -61,6 +61,14 @@ def verify_requirements(up,resolutions=(),allow_unresolved=False):
     if rebuilt!=up:raise ValueError('요구사항·근거·정정 이력 재구성 불일치')
     resolved={x['requirement_id'] for x in resolutions}
     remaining=[q for q in up.get('questions',[]) if not (q.get('code')=='condition' and q.get('requirement_id') in resolved)]
+    if not allow_unresolved:
+        for conflict in up.get('conflicts', []):
+            if conflict['field']=='filename':
+                lines = ' / '.join(cited({'evidence':ev}) for ev in conflict['evidence'])
+                raise ValueError(lines + ' · 서로 다른 제출 파일명 중 어떤 안내가 맞는지 확인하세요.')
+        for question in remaining:
+            if question['code'] in ('ambiguous_filename','unattached_filename'):
+                raise ValueError(cited(question) + ' · ' + question['message'])
     if not allow_unresolved and (remaining or up.get('conflicts') or up.get('status') not in ('draft','blocked') or (up.get('status')=='blocked' and not up.get('questions'))):raise ValueError('상위 보류/미해결 요구사항: 생성 금지')
 
 PACK_NAME = r'(?:(?:ZIP|압축)\s*(?:파일\s*)?(?:이름|명)|ZIP|압축\s*파일)'
