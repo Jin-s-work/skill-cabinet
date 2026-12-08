@@ -1,5 +1,7 @@
 # Skill Cabinet · Whet
 
+<a href="https://royces.space/play/skills/whet/dashboard.html"><img align="right" width="104" height="104" src="gallery/dist/assets/whet-logo.png" alt="Whet 검증 대시보드 열기"></a>
+
 **Whet은 AI가 요청에 맞는 스킬을 골랐는지 검사하고, 스킬 설명을 바꿔도 되는지 판단할 근거를 보여줍니다.** 빈자리를 조회하는 기능과 예약을 확정하는 기능이 있다면, 빈자리만 물은 요청에서 AI가 어느 쪽을 골랐는지 변경 전후로 비교합니다.
 
 **[검증 대시보드 열기](https://royces.space/play/skills/whet/dashboard.html)** · [Whet 작업실](https://royces.space/play/skills/) · [내 결과 열기](https://royces.space/play/skills/whet-open.html) · [로컬 실행과 검증 방법](docs/whet/) · [함께 써 보는 다섯 가지 스킬](#함께-써-보는-다섯-가지-스킬)
