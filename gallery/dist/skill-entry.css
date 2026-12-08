@@ -1,0 +1,106 @@
+/* Workshop entrances use the system typeface and the same action color. */
+.cabinet-index a, .entry-actions a, .cabinet-actions a, .lab nav a {
+  text-underline-offset: .22em;
+}
+.play-page [aria-labelledby="skill-cabinet-title"] {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 5vw, 4.5rem); border-bottom: 1px solid var(--ws-rule);
+}
+#skill-cabinet-title, .anmok-intro h1, body[data-tool] .lab-title h1 {
+  margin: 0; color: var(--ws-ink); font-weight: 650;
+  font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.06; letter-spacing: -.045em;
+}
+.game-intro .cabinet-name, .anmok-intro .korean-name {
+  margin: .5rem 0 0; font-size: 1.12rem; line-height: 1.5; color: var(--ws-secondary);
+}
+.play-page .game-intro .cabinet-lead {
+  max-width: 25em; margin: 1.4rem 0; font-size: 1.06rem; line-height: 1.7; color: var(--ws-ink);
+}
+.cabinet-actions, .entry-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem;}
+.cabinet-actions .play-link, .entry-actions .entry-primary {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: .65rem 1.1rem;
+  border-radius: .45rem; background: var(--ws-action); color: white; text-decoration: none; font-weight: 650;
+}
+.cabinet-actions nav {display: flex; flex-wrap: wrap; gap: .35rem 1rem;}
+.cabinet-actions nav a, .entry-actions > a, .anmok-intro + section .figure-links a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--ws-action);
+}
+.cabinet-index ul {list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ws-ink);}
+.cabinet-index li {margin: 0; border-bottom: 1px solid var(--ws-rule);}
+.cabinet-index li a {
+  display: grid; grid-template-columns: 5.4rem minmax(0,1fr) auto; align-items: center;
+  min-height: 56px; gap: .75rem; padding: .65rem .2rem; color: var(--ws-ink); text-decoration: none;
+}
+.cabinet-index li a:hover span:first-of-type {text-decoration: underline;}
+.cabinet-index strong {font-size: 1.12rem; line-height: 1.2;}
+.cabinet-index strong small, #shelf .anmok-name small {display: block; margin-top: .25rem; color: var(--ws-secondary); font-size: .82rem; font-weight: 500;}
+.cabinet-index li span {font-size: .95rem;}
+.cabinet-index .index-arrow {color: var(--ws-action);}
+body:has(.anmok-intro) {background: white; color: var(--ws-ink); --line: var(--ws-rule); --accent: var(--ws-action);}
+body:has(.anmok-intro) main > nav {justify-content: space-between; border-bottom: 1px solid var(--line); padding-block: 0 .5rem;}
+body:has(.anmok-intro) main > nav a, main:has(.anmok-intro) figcaption a {display: inline-flex; align-items: center; min-height: 44px;}
+.anmok-intro {display: grid; grid-template-columns: minmax(12rem,.6fr) minmax(0,1fr); gap: 2rem; padding-block: clamp(2rem,4vw,3.5rem) .5rem;}
+.anmok-intro h2 {margin: 0; font-size: clamp(1.3rem,2.3vw,1.85rem);}
+.anmok-intro p {max-width: 36em;}
+.anmok-intro .entry-actions {margin-top: 1.2rem;}
+main:has(.anmok-intro) section[aria-labelledby="event"] {border-top: 1px solid var(--ws-rule);}
+main:has(.anmok-intro) figcaption {align-items: center; padding: .4rem 0;}
+body[data-tool] {--accent: var(--ws-action); --muted: var(--ws-secondary); --rule: var(--ws-rule); color: var(--ws-ink);}
+body[data-tool] .lab-title {display: grid; grid-template-columns: minmax(8rem,.6fr) minmax(0,1fr); align-items: center; gap: 2rem; padding-block: clamp(1.75rem,4.5vw,3.25rem);}
+.lab-title .lead {max-width: 34em;}
+.lab .project-picker {border: 0; padding: 0; min-width: 0; margin: 0 0 1.4rem;}
+.lab .project-picker legend, .lab #experiment label {font-size: 1.03rem; font-weight: 650; padding: 0;}
+.lab #writing-projects {display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; margin: .35rem 0 0;}
+.lab .dint-links a, .lab #writing-questions label {display: inline-flex; min-height: 44px; align-items: center; padding: .35rem 0;}
+.lab #writing-projects a {color: var(--ws-secondary); text-decoration: none;}
+.lab #writing-projects a[aria-current], .lab #writing-projects a:hover {color: var(--ws-action); text-decoration: underline; text-underline-offset: .35em;}
+.lab #dint-rows label:has(input:checked) {background: transparent; box-shadow: inset 2px 0 var(--ws-action);}
+.lab #dint-rows label {padding: .65rem .8rem;}
+.lab #seme-question-id {display: block; font-size: .82rem; color: var(--ws-secondary); margin-top: -.5rem;}
+.lab .model-references {margin-top: 2rem; border-top: 1px solid var(--ws-rule);}
+.lab .model-references > details, .lab #relation-book, .lab #ontology-call:not([hidden]) {
+  background: transparent; border: 0; border-bottom: 1px solid var(--ws-rule); margin: 0; padding: .55rem 0;
+}
+.lab summary {align-content: center;}
+.lab #evidence .proof p {display: flex; flex-wrap: wrap; align-items: center; gap: .65rem;}
+.lab #experiment .privacy {margin: .8rem 0 1.5rem;}
+.lab #parcel-example {margin-top: 1.5rem; padding-top: 0;}
+.lab #parcel-example h2 {font-size: 1.35rem; margin: 0 0 .45rem;}
+.lab #parcel-example h2 + p {margin: 0; max-width: 42em;}
+.lab #parcel-example h3 {margin: 1.6rem 0 .5rem;}
+.lab #parcel-covers {grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.7rem,2vw,1.5rem); max-width: 44rem;}
+.lab #parcel-covers label {color: var(--ws-ink); border-radius: .35rem; overflow: hidden;}
+.lab #parcel-covers label:has(input:checked) {outline-color: var(--ws-action);}
+.lab #parcel-covers a, .lab .parcel-links a {min-height: 44px; display: inline-flex; align-items: center;}
+.lab #parcel-covers .cover-team {display: none;}
+.lab #parcel-roster pre {padding: .6rem 0; background: transparent;}
+.lab .parcel-links {border-top: 1px solid var(--ws-rule); border-bottom: 0; gap: .3rem 1.5rem;}
+body:has(#workspace) {background: white; color: var(--ws-ink);}
+#workspace > label {margin: 1.4rem 0 .5rem;}
+#workspace #scan {margin-block: .5rem 1rem;}
+@media(max-width: 46rem) {
+  .play-page [aria-labelledby="skill-cabinet-title"], .anmok-intro, body[data-tool] .lab-title {grid-template-columns: minmax(0,1fr);}
+  .play-page [aria-labelledby="skill-cabinet-title"] {gap: 1.5rem;}
+  .cabinet-actions {align-items: flex-start; flex-direction: column; gap: .65rem;}
+  .anmok-intro {gap: 1.2rem; padding-block: 1.65rem 0;}
+  .anmok-intro .entry-actions {gap: .5rem 1rem;}
+  body[data-tool] .lab-title {gap: .65rem; padding-block: 1.35rem;}
+  body[data-tool] .lab-title .lead {margin: 0;}
+  .lab #parcel-covers .cover-team {display: block; font-size: .92rem; padding: .45rem .55rem 0;}
+  .lab #parcel-covers label span {align-items: flex-start; gap: .35rem; padding: .55rem; border: 0;}
+  .lab #parcel-covers label input {margin-top: .22em;}
+  .lab #parcel-covers code {font-size: .8rem; overflow-wrap: anywhere;}
+  .lab #parcel-covers {align-items: start;}
+}
+.cabinet-index {display: block; min-width: 0; width: 100%;}
+.cabinet-index li a {justify-items: stretch; text-align: left;}
+.name-ko, .lab nav .nav-anmok small {display: block; font-size: .8rem; font-weight: 500; line-height: 1.3; color: var(--ws-secondary);}
+.lab nav .nav-anmok {display: flex; flex-direction: column; justify-content: center; align-items: flex-start;}
+.lab .personal-route {display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; color: var(--ws-action);}
+#parcel-example legend small {font: normal .9rem/1.5 ui-monospace, monospace; color: var(--ws-secondary); margin-left: .5rem;}
+.lab #parcel-covers .cover-folder {display: none;}
+@media(max-width: 46rem) {
+  .lab #parcel-covers .cover-path {display: none;}
+  .lab #parcel-covers .cover-folder {display: inline;}
+}

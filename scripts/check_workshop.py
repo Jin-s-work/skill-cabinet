@@ -51,7 +51,8 @@ def check_anmok(send, endpoint, js):
         send(endpoint + '/element/' + element_id(selector) + '/value', {'text':text})
 
     click('a[href="anmok-before-after.html"]')
-    assert js("return document.querySelector('h1').textContent") == '서점 화면 전후 보기'
+    assert js("return document.querySelector('h1').textContent") == 'Anmok'
+    assert js("return document.querySelector('h1 + p').textContent") == '안목'
     assert js("return !!document.querySelector('a[href=\"anmok.zip\"][download]')")
     click('a[href="anmok-monthly.html"]')
     click('a[href="#day-2026-12-06"]')
@@ -84,7 +85,8 @@ def check_anmok(send, endpoint, js):
     assert js("return document.querySelector('#note-B').value") == '마감 사유를 읽고 중단했다.'
     record = js("return sessionStorage.getItem('anmok.r2-comparison.v1')")
     send(endpoint + '/back', {})
-    assert js("return document.querySelector('h1').textContent") == '서점 화면 전후 보기'
+    assert js("return document.querySelector('h1').textContent") == 'Anmok'
+    assert js("return document.querySelector('h1 + p').textContent") == '안목'
     click('#compare-start')
     assert js("return sessionStorage.getItem('anmok.r2-comparison.v1')") == record
     assert js("return document.querySelector('#saved-text').textContent") == 'A 일정안 · 날짜로 대기를 찾기 쉬웠다.'

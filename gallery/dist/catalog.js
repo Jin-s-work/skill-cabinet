@@ -1,6 +1,6 @@
 // Add a concept by describing one pain, its inputs, and a checkable result.
 const CATALOG = [
-  {id:'anmok', aliases:['weft'], name:'안목 · 한국어 화면 다듬기', area:'디자인', state:'live', brand:'안목', symbol:'◉', theme:'mint',
+  {id:'anmok', aliases:['weft'], name:'Anmok · 안목', area:'디자인', state:'live', brand:'Anmok', symbol:'◉', theme:'mint',
    pain:'내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다.', lead:'서점 화면 전후를 보고, 내 프로젝트에서는 한국어 화면 파일과 사용자의 첫 행동을 지정해 수정본을 받으세요.',
    input:'화면 파일과 첫 행동 또는 리뷰할 캡처', output:'수정본이나 diff와 전후 검증 · 캡처는 리뷰', steps:['첫 행동 확인','화면 수정','전후 검증']},
   {id:'whet', name:'Whet', area:'AI · 개발', state:'live', brand:'Whet', symbol:'↗', theme:'blue',

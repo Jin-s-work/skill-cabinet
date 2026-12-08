@@ -6,6 +6,9 @@ let filter = 'all';
 const category = $('#category'), query = $('#query'), details = $('#details');
 for (const area of new Set(CATALOG.map(item => item.area))) category.add(new Option(area,area));
 
+function displayName(item) {
+  return item.id === 'anmok' ? '<span lang="en">Anmok</span><small class="name-ko" lang="ko">안목</small>' : esc(item.name);
+}
 function artwork(item) {
   if (item.id === 'whet') return '<div class="art art-whet" aria-hidden="true"><div class="score-tile old"><small>BEFORE</small><b>10<span>/12</span></b></div><i>→</i><div class="score-tile"><small>AFTER</small><b>11<span>/12</span></b></div><span class="flag">새 오답 1</span></div>';
   if (item.id === 'ganum') return '<div class="art art-hunch" aria-hidden="true"><span class="paper-note back-note">허용 답</span><span class="paper-note front-note">내 예측<b>?</b></span></div>';
@@ -19,7 +22,7 @@ function cards() {
       ...(item.id==='whet' ? whetTopics.flatMap(topic=>[topic.label,...topic.tasks.flat()]) : [])].join(' ').toLocaleLowerCase('ko').includes(term));
   $('#cards').innerHTML = list.map(item => `<a class="card ${item.state}" href="#skill/${item.id}">
     ${artwork(item)}<div class="card-body"><div class="meta"><span class="state ${item.state}">${displayState(item)}</span><span>${item.area}</span></div>
-    <h3>${item.name}</h3><p>${item.pain}</p><div class="card-foot"><span>${item.steps.join(' · ')}</span><b aria-hidden="true">↗</b></div></div></a>`).join('');
+    <h3>${displayName(item)}</h3><p>${item.pain}</p><div class="card-foot"><span>${item.steps.join(' · ')}</span><b aria-hidden="true">↗</b></div></div></a>`).join('');
   $('#empty').hidden = !!list.length;
   $('#found').textContent = list.length+'개 도구';
   for (const btn of document.querySelectorAll('[data-filter]')) btn.setAttribute('aria-pressed',String(filter === btn.dataset.filter));
@@ -72,7 +75,7 @@ function navigate(focus=false) {
   if(id) {
     details.innerHTML='<a class="return" href="#library">← 도구 컬렉션</a>';
     if(item){
-      details.insertAdjacentHTML('beforeend',`<div class="detail-head"><div class="meta"><span class="state ${item.state}">${displayState(item)}</span> ${item.area}</div><h1>${item.name}</h1><p>${item.lead}</p></div>`);
+      details.insertAdjacentHTML('beforeend',`<div class="detail-head"><div class="meta"><span class="state ${item.state}">${displayState(item)}</span> ${item.area}</div><h1>${displayName(item)}</h1><p>${item.lead}</p></div>`);
       if(id==='anmok') {
         details.insertAdjacentHTML('beforeend', `<section class="tool"><h2>물결서점 낭독회</h2>
           <p><a class="primary" href="anmok-before-after.html">서점 화면 전후 보기</a></p>

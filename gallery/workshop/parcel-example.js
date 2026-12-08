@@ -61,8 +61,15 @@ function startParcelExample() {
     img.alt = candidate.cover.split('\n').join(' · ');
     img.width = 650; img.height = 276;
     const caption = el('span');
-    caption.append(radio, el('code', candidate.path));
-    label.append(img, caption);
+    const source = el('code', candidate.path);
+    const folder = el('code', candidate.path.slice(0, candidate.path.lastIndexOf('/')));
+    source.className = 'cover-path';
+    folder.className = 'cover-folder';
+    caption.append(radio, source, folder);
+    const team = el('small', candidate.cover.split('\n')[1]);
+    radio.setAttribute('aria-label', candidate.cover.replaceAll('\n', ' · ') + ' · ' + candidate.path);
+    team.className = 'cover-team';
+    label.append(img, team, caption);
     const original = el('a', '발표 PDF 열기');
     original.href = asset(candidate.path) + '#page=1';
     original.target = '_blank'; original.rel = 'noopener';

@@ -50,7 +50,7 @@ python3 -B gallery/server.py --port 8765
 | 스킬 | 이럴 때 씁니다 | 작업실에서 해보기 |
 | --- | --- | --- |
 | [Ganum · 실행 결과 예측 연습](skills/ganum/SKILL.md) | 팀의 요청과 허용하는 기능을 넣고, 변경 전후 선택이 어떤 판정을 받을지 예측합니다. 첫 답을 남기고 허용 기능 하나를 더하거나 빼서 두 판정과 이유를 비교해 보세요. | [내 사례 예측하기](https://royces.space/play/skills/practice/index.html#skill/ganum/personal) |
-| [안목 · 한국어 화면 다듬기](skills/anmok/SKILL.md) | 내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다. | [서점 화면 전후 보기](https://royces.space/play/skills/anmok-before-after.html) |
+| [Anmok · 안목](skills/anmok/SKILL.md) | 내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다. | [서점 화면 전후 보기](https://royces.space/play/skills/anmok-before-after.html) |
 | [Dint](skills/dint/SKILL.md) | 프로젝트 메모로 문항에 맞는 자기소개서 문단을 쓰고, 메일·일반 초안은 작성자의 말투에 맞게 다듬습니다. | [자기소개서 문단 읽기](https://royces.space/play/skills/lab.html?skill=dint) |
 | [Seme](skills/seme/SKILL.md) | 팀에서 쓰는 용어와 업무 규칙을 온톨로지로 만듭니다. 질문하면 어떤 관계와 원문을 근거로 답했는지 따라갈 수 있습니다. | [운영 기록에 질문하기](https://royces.space/play/skills/lab.html?skill=seme) |
 | [Parcel](skills/parcel/SKILL.md) | 제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다. | [제출 안내 분석하기](https://royces.space/play/skills/lab.html?skill=parcel) |
