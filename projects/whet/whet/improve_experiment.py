@@ -65,6 +65,11 @@ def preflight(spec):
  identity=dict(baseline_reference=spec.get('baseline_reference'),version='E2-offline-strict-v2',catalog=sorted(cat),generation_prompt=plan['prompts']['generate'],paths=inputs,
   dev=p.digest(dev),observations=p.digest(obs),config=p.digest(c),freeze=p.digest(p.read(spec['freeze'])),
   approval=p.digest(approval),proposal_source=p.digest(proposal),stage1_plan=p.digest(plan),target=target)
+ if spec.get('presentation'):
+  from .integration import load
+  path=regular(spec['presentation']);notes=load(path)
+  if set(notes)!={'catalog','original_ko','description_ko','source'} or set(notes['catalog'])!=set(cat) or any(not isinstance(v,str) or not v.strip() for v in [*notes['catalog'].values(),notes['original_ko'],notes['description_ko'],notes['source']]):raise ValueError('invalid presentation provenance')
+  identity['presentation']=dict(path=str(path),sha256=p.digest(notes))
  return dev,obs,target,cat,c,diagnostics,plan,approval,proposal,identity
 
 

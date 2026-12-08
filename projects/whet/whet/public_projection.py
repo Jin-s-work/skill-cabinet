@@ -18,6 +18,7 @@ def impact(e):
  a=aliases(e['original_labels'],'IMP-R')
  result={k:e[k] for k in ('decision','reasons','catalog_before','catalog_after','labels_hash','source','target','catalog_hash','input_fingerprint','scope_fingerprint','policy')}
  for k in ('unique_loss','related','new_wrong','forbidden'):result[k]=[a[v] for v in e.get(k,[])]
+ result['preview']=[dict(alias=a[r['case_id']],allowed=r['allowed'],remaining=r['remaining'],kind=r['kind'])for r in e.get('preview',[])]
  result['original_labels']={a[k]:{field:v[field] for field in ('allowed','forbidden','none_reason') if field in v} for k,v in e['original_labels'].items()}
  result.update({k:e[k] for k in ('before_file_hash','after_file_hash','before_correct','after_correct','description_strict') if k in e})
  if 'settings' in e:result['settings_sha256']=digest(e['settings'])

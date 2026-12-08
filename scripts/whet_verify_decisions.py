@@ -5,7 +5,7 @@ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.a
 def read(p):return json.loads(Path(p).read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def invoke(args,code):
- t=time.perf_counter();q=subprocess.run([sys.executable,'-B',str(R/'projects/whet/whet-skills'),'improve','decision',*args],cwd=R,capture_output=True,text=True,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(R/'scripts/offline_policy')+os.pathsep+str(R/'projects/whet')));calls.append(dict(argv=q.args,exit=q.returncode,wall=time.perf_counter()-t,stdout=q.stdout,stderr=q.stderr));assert q.returncode==code,(q.args,q.returncode,q.stderr);return json.loads(q.stdout)
+ t=time.perf_counter();q=subprocess.run([sys.executable,'-B',str(R/'projects/whet/whet-skills'),'improve','decision',*args],cwd=R,capture_output=True,text=True,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(R/'scripts/offline_policy')+os.pathsep+str(R/'projects/whet')));calls.append(dict(command=['improve','decision'],exit=q.returncode,wall=time.perf_counter()-t,stdout_sha256=hashlib.sha256(q.stdout.encode()).hexdigest(),stderr_sha256=hashlib.sha256(q.stderr.encode()).hexdigest(),stdout_bytes=len(q.stdout.encode()),stderr_bytes=len(q.stderr.encode())));assert q.returncode==code,(q.args,q.returncode,q.stderr);return json.loads(q.stdout)
 for kind,s in S.items():
  raw=Path(s['raw']);d=read(Path(s['decision'])/'export.json');target=d['target'];code=d['decision']['exit'];val=[json.loads(x) for x in (raw/'validation.jsonl').read_text().splitlines()];metrics=d['metrics'];exp=Path(s['experiment']);capture=exp/'provider-send.jsonl';pin=sha(exp/'pin.json') if (exp/'pin.json').exists() else None
  db=R/'projects/whet/.tmp/offline-experiments-v2/experiments.sqlite';dbhash=sha(db);frozen={str(p):sha(p) for p in exp.rglob('*') if p.is_file()}
@@ -27,7 +27,7 @@ for kind,s in S.items():
   fam={r['family']:'DEC-F'+str(i+1) for i,r in enumerate(val)}
   for i,r in enumerate(val):
    b=before[r['case_id']];c=after[r['case_id']];bc=b in r['allowed'];ac=c in r['allowed'];category='고쳐짐' if not bc and ac else '새 오답' if bc and not ac else '정답 유지' if bc else '오답 유지'
-   pub=dict(alias='DEC-C'+str(i+1),family=fam[r['family']],round=1,allowed=sorted(r['allowed']),forbidden=sorted(r['forbidden']),before=b,after=c,category=category,phase='validation');rows.append(pub)
+   pub=dict(alias='DEC-C'+str(i+1),family=fam[r['family']],round=1,allowed=sorted(r['allowed']),forbidden=sorted(r['forbidden']),before=b,after=c,category=category,phase='validation',none_reason=r.get('none_reason'));rows.append(pub)
   assert {r['alias']:r for r in rows}=={r['alias']:r for r in d['cases']}
   pops={};hits={}
   for side in ('before','after'):
