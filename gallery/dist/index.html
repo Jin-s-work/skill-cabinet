@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Whet으로 AI가 선택한 스킬을 비교하고, 설명 변경의 효과와 실행·정리 근거를 확인하는 Royce의 작업실.">
 <title>Whet · Royce의 스킬 작업실</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="whet-landing.css?v=ganum1">
-<script src="whet-home.js" defer></script><script src="legacy-links.js?v=ganum1"></script><link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=1"><style>
+<script src="whet-home.js" defer></script><script src="legacy-links.js?v=ganum1"></script><link rel="stylesheet" href="workshop-layout.css?v=ganum1"><link rel="stylesheet" href="skill-entry.css?v=shelf2"><style>
 .whet-landing #whet-title{display:flex;align-items:center;column-gap:.19em}
 .whet-emblem{display:inline-block;position:relative;width:.88em;height:.88em;flex:none;overflow:hidden}
 .whet-emblem img{display:block;position:absolute;width:140%;height:140%;max-width:none;left:-19%;top:-9%}
@@ -24,11 +24,21 @@
 <details class="source-note"><summary>예제와 내 파일의 출처</summary><p>공개 예제는 고정된 합성 선택 기록을 채점합니다. 실제 모델의 개선 효과와 독립 사람 검수는 대기 중입니다. 내 파일은 이 탭에서 읽습니다. 프로젝트 요약은 공식·공통 점수를 보여 주고, 전체 결정 파일은 로컬 원장 미확인 참고값으로 표시합니다. 공개 발췌는 내용이 일치하는 예제 보고서로 연결합니다.</p></details></section>
 <section class="start-paths" aria-labelledby="start-title"><h2 id="start-title">내 결과와 비교하기</h2><p>내 Whet 결과에서 전체 점수와 같은 요청끼리 비교한 점수를 확인하세요.</p><nav aria-label="내 결과"><a class="textlink" href="whet-open.html">결과 파일 열기 →</a><a class="textlink" id="whet-start" href="whet-start.html">영수증 예제로 시작 →</a><a class="textlink" id="whet-repeat" href="whet-repeat.html">중요 사례 다시 검사 →</a></nav></section>
 <section id="shelf"><h2>스킬 작업대</h2>
-<ul class="list">
-<li><a href="practice/index.html#skill/ganum/personal"><b>Ganum <small>· 실행 결과 예측 연습</small></b><span>팀의 요청과 허용하는 기능을 넣고, 변경 전후 선택이 어떤 판정을 받을지 예측합니다. 내 첫 이유와 실제 판정을 대조해 보세요.</span><i>내 사례 예측하기</i></a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/ganum" aria-label="Ganum 소스 코드">코드 보기</a></li>
-<li><a href="anmok-before-after.html"><b class="anmok-name" lang="en">Anmok<small lang="ko">안목</small></b><span>내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다.</span><i>서점 화면 전후 보기</i></a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/anmok" aria-label="anmok 소스 코드">코드 보기</a></li>
-<li><a href="dint-seme.html#dint"><b lang="en">Dint</b><span>프로젝트에서 내가 고른 방법과 동료가 맡은 일을 자기소개서 문단으로 씁니다. 메일과 일반 글은 원래 말투를 살려 다듬습니다.</span><i>자기소개서 문단 읽기</i></a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/dint" aria-label="dint 소스 코드">코드 보기</a></li>
-<li><a href="dint-seme.html#seme"><b lang="en">Seme</b><span>업무 용어와 관계를 온톨로지로 만듭니다. 소리엽서 동아리의 관계 사전을 열고, 운영 질문에 쓰인 사실과 규칙을 따라가세요.</span><i>운영 기록에 질문하기</i></a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/seme" aria-label="seme 소스 코드">코드 보기</a></li>
-<li><a href="submission.html"><b>Parcel</b><span>제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다.</span><i>예시 제출 파일 고르기</i></a><a class="src-link" href="parcel.zip" aria-label="Parcel 스킬 받기" download>스킬 받기</a></li>
+<ul class="skill-shelf">
+<li><b>Ganum <small>· 실행 결과 예측 연습</small></b><p>팀의 요청과 허용하는 기능을 넣고, 변경 전후 선택이 어떤 판정을 받을지 예측합니다. 내 첫 이유와 실제 판정을 대조해 보세요.</p>
+  <div class="shelf-actions"><a class="shelf-try" href="practice/index.html#skill/ganum/personal" aria-label="Ganum · 내 사례 예측하기">내 사례 예측하기</a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/ganum" aria-label="Ganum 소스 코드">코드 보기</a></div>
+</li>
+<li><b class="anmok-name" lang="en">Anmok<small lang="ko">안목</small></b><p>내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다.</p>
+  <div class="shelf-actions"><a class="shelf-try" href="anmok-before-after.html" aria-label="Anmok · 서점 화면 전후 보기">서점 화면 전후 보기</a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/anmok" aria-label="anmok 소스 코드">코드 보기</a></div>
+</li>
+<li><b lang="en">Dint</b><p>프로젝트에서 내가 고른 방법과 동료가 맡은 일을 자기소개서 문단으로 씁니다. 메일과 일반 글은 원래 말투를 살려 다듬습니다.</p>
+  <div class="shelf-actions"><a class="shelf-try" href="dint-seme.html#dint" aria-label="Dint · 자기소개서 문단 읽기">자기소개서 문단 읽기</a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/dint" aria-label="dint 소스 코드">코드 보기</a></div>
+</li>
+<li><b lang="en">Seme</b><p>업무 용어와 관계를 온톨로지로 만듭니다. 소리엽서 동아리의 관계 사전을 열고, 운영 질문에 쓰인 사실과 규칙을 따라가세요.</p>
+  <div class="shelf-actions"><a class="shelf-try" href="dint-seme.html#seme" aria-label="Seme · 운영 기록에 질문하기">운영 기록에 질문하기</a><a class="src-link" href="https://github.com/Jin-s-work/skill-cabinet/tree/main/skills/seme" aria-label="seme 소스 코드">코드 보기</a></div>
+</li>
+<li><b>Parcel</b><p>제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다.</p>
+  <div class="shelf-actions"><a class="shelf-try" href="submission.html" aria-label="Parcel · 예시 제출 파일 고르기">예시 제출 파일 고르기</a><a class="src-link" href="parcel.zip" aria-label="Parcel 스킬 받기" download>스킬 받기</a></div>
+</li>
 </ul></section>
 </main><footer><a href="https://royces.space/play/">Royce’s Workshop</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">자동 검증 기록 ↗</a></footer></body></html>

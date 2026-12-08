@@ -104,3 +104,50 @@ body:has(#workspace) {background: white; color: var(--ws-ink);}
   .lab #parcel-covers .cover-path {display: none;}
   .lab #parcel-covers .cover-folder {display: inline;}
 }
+
+/* Each pair of actions shares its line box, even when the description wraps. */
+.skill-shelf {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line, var(--ws-rule));
+}
+.skill-shelf li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--line, var(--ws-rule));
+}
+.skill-shelf li > b { font-size: 1.4rem; line-height: 1.35; }
+.skill-shelf li > b small { display: block; font-size: .83rem; font-weight: 500; }
+.skill-shelf p { margin: 0; color: #405556; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.shelf-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+.shelf-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #315750;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+.shelf-actions .shelf-try { color: #285448; font-weight: 650; }
+/* The title and description still open the exercise. The resource has its own target. */
+.shelf-try::after { content: ""; position: absolute; inset: 0; }
+.shelf-actions .src-link { position: relative; flex-shrink: 0; }
+@media (max-width: 53rem) {
+  .skill-shelf li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; gap: .45rem; padding-block: 1rem; }
+  .shelf-actions { justify-content: space-between; margin-top: .25rem; }
+}

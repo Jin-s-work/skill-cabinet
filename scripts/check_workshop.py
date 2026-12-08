@@ -39,6 +39,34 @@ class WorkshopServer(ThreadingHTTPServer):
     request_queue_size = socket.SOMAXCONN
 
 
+def check_shelf_alignment(send, endpoint, js):
+    cdp = endpoint + '/goog/cdp/execute'
+    try:
+        for width in (390, 1440):
+            send(cdp, {'cmd': 'Emulation.setDeviceMetricsOverride', 'params': {
+                'width': width, 'height': 900, 'mobile': False, 'deviceScaleFactor': 1}})
+            rows = js("""
+                function textBounds(link) {
+                    const range = document.createRange();
+                    range.selectNodeContents(link);
+                    return range.getBoundingClientRect();
+                }
+                return Array.from(document.querySelectorAll('#shelf li'), row => {
+                    const [primary, resource] = row.querySelectorAll('a');
+                    const first = textBounds(primary), second = textBounds(resource);
+                    return [row.offsetHeight, Math.abs(first.top - second.top),
+                            Math.abs(first.bottom - second.bottom), first.right <= second.left,
+                            primary.offsetHeight >= 44 && resource.offsetHeight >= 44];
+                });
+            """)
+            assert len(rows) == 5, (width, rows)
+            assert max(row[0] for row in rows) - min(row[0] for row in rows) <= 1, (width, rows)
+            assert all(top <= 1 and bottom <= 1 and separate and tappable
+                       for _, top, bottom, separate, tappable in rows), (width, rows)
+    finally:
+        send(cdp, {'cmd': 'Emulation.clearDeviceMetricsOverride', 'params': {}})
+
+
 def check_anmok(send, endpoint, js):
     def element_id(selector):
         node = send(endpoint + '/element', {'using':'css selector', 'value':selector})
@@ -201,6 +229,8 @@ def verify(root, ganeum_only=False, anmok_only=False):
             items = evaluate()['requirements']
             assert len(items) == 1 and items[0]['filename'] == 'handin.pdf'
         send(endpoint + '/url', {'url':base})
+        if not ganeum_only:
+            check_shelf_alignment(send, endpoint, js)
         assert js("return document.querySelector('a[href$=\"#skill/ganum/personal\"] b').textContent") == 'Ganum · 실행 결과 예측 연습'
         js("document.querySelector('a[href$=\"#skill/ganum/personal\"]').click()")
         wait_for(lambda:js("return !!document.querySelector('#personal-example')"), "가늠 내 사례")
