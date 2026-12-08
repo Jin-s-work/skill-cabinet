@@ -95,6 +95,23 @@ def check_skill_navigation(send, endpoint, base, js):
                 assert all(abs(a[1]-b[1]) <= 1 and abs(a[2]-b[2]) <= 1
                            for a, b in zip(first, geometry)), (width, name, first, geometry)
                 assert js("return document.documentElement.scrollWidth <= innerWidth"), (width, name)
+                if name == 'Ganum':
+                    assert js("""
+                        const field = document.querySelector('#case-request');
+                        const heading = document.querySelector('.request-head');
+                        return heading.querySelector('label').control === field &&
+                               Math.abs(heading.clientWidth - field.offsetWidth) <= 2;
+                    """), (width, "요청 입력 폭")
+                if name == 'Seme':
+                    assert js("""
+                        const select = document.querySelector('#question');
+                        const text = document.querySelector('#current-question');
+                        const rect = select.getBoundingClientRect();
+                        const line = text.getBoundingClientRect();
+                        return select.labels[0].contains(text) && rect.height >= 44 &&
+                               rect.left <= line.left + 1 && rect.right >= line.right - 1 &&
+                               text.textContent === select.selectedOptions[0].textContent;
+                    """), (width, "질문 선택 영역")
                 if name == 'Anmok':
                     if width < 701:
                         js("document.querySelector('[aria-controls=monthly-figure]').click()")

@@ -21,6 +21,14 @@
 
 다듬은 뒤 같은 폭·입력·상태를 맞춰 첫 화면과 결과 화면을 비교한다. 보조 컨트롤을 덜어낸 뒤에도 자료를 찾는지, 실패 이유를 볼 수 있는지, 키보드로 재선택 후 복귀하는지 확인한다. 사람이 실제로 읽어 보고 내린 선호는 따로 기록한다.
 
+## 질문 한 줄과 조작의 자리
+
+1. **무엇을 고르는지 문장으로 읽는다.** ‘짧은 편집본은 봄 청음회 후보인가요?’는 줄바꿈을 허용하고, 선택 표시를 그 문장의 끝에 둔다. 다음 행동인 ‘답과 근거 보기’까지 관련 없는 설명이 끼어드는지 확인한다. 닫힌 선택기와 펼친 네이티브 선택기가 같은 질문을 가리켜야 한다.
+2. **작은 정보의 자리를 정한다.** ‘소리엽서 운영 메모’와 ‘L1’은 한 출처다. 제목, 원문 위치, 자료집 열기를 묶고 본문 한 대목은 보통 굵기와 충분한 행간으로 읽힌다. 반납 장부의 프로젝트 선택, PDF 표지 옆의 파일 열기에도 같은 방법을 적용해 본다. 긴 프로젝트 이름이나 200% 글씨에서 줄이 늘어나도 각 동작이 자기 대상 곁에 있어야 한다.
+3. **평상시와 조작 중의 단서를 구별한다.** 메뉴에서는 현재 항목의 굵기와 배경, 질문에서는 선택기의 화살표, 문장 속 인용에서는 밑줄이 소속이나 행동을 알려 준다. Tab을 눌러 초점 위치를 보고 원문을 닫아 눌렀던 자리로 돌아온다. 원문을 여는 링크가 문장에 섞여버리면 밑줄을 되살린다.
+
+한국어 질문과 영문 파일명을 시스템 서체에서 같이 읽는 결정에는 Apple HIG의 글자 위계와 Impeccable의 조판·배치 점검을 참고했다. 메뉴 자체가 링크임을 알려 주는 경우의 판단은 GOV.UK의 링크 지침을 따랐다. [Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [GOV.UK Links](https://design-system.service.gov.uk/styles/links/#links-without-underlines)
+
 ## 참고한 판단
 
 - Unslop의 제품별 방향 설정과 Impeccable의 복잡성 줄이기를 한국어 작업실의 세 과업에 적용했다. 예시와 문장은 새로 작성했다. [Damir Sokolovsky의 Unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md) · [Unslop 라이선스](https://creativecommons.org/licenses/by/4.0/) · [Paul Bakaus의 Impeccable](https://github.com/pbakaus/impeccable)

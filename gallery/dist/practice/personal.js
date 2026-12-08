@@ -182,14 +182,16 @@ function renderPersonal(body) {
     if (state === null) {
       body.innerHTML = `<div class="case-intro"><h2 id="personal-heading" tabindex="-1">내 사례 한 문제</h2>
         <p>요청을 한 줄로 적어 보세요. 선택한 기능이 바뀌면 결과도 달라질까요?</p>
-        <button type="button" class="secondary" id="personal-example">회의 메모 예시 넣기</button></div>
+        </div><div class="personal-fields">
+        <div class="request-head"><label for="case-request">요청</label>
+          <button type="button" class="secondary" id="personal-example">회의 메모 예시 넣기</button></div>
         <form id="personal-case">
-          <label>요청<textarea name="request" required rows="2" placeholder="예: 회의 메모를 정리해 줘."></textarea></label>
+          <textarea id="case-request" name="request" required rows="2" placeholder="예: 회의 메모를 정리해 줘."></textarea>
           <label>허용하는 기능 <small>한 줄에 하나씩</small><textarea name="allowed" required rows="2" placeholder="문서 요약&#10;할 일 추출"></textarea></label>
           <div class="personal-pair"><label>변경 전 선택<input name="before" required></label>
           <label>변경 후 선택<input name="after" required></label></div>
           <p id="personal-input-message" role="status" hidden></p>
-          <button class="primary">이 사례로 예측하기</button></form>`;
+          <button class="primary">이 사례로 예측하기</button></form></div>`;
       const form = body.querySelector('form');
       const fields = form.elements;
       const message = form.querySelector('#personal-input-message');

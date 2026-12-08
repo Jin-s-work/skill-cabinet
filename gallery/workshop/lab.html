@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js?v=interior1" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=craft1" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=craft1" defer></script><script src="hands-on.js?v=interior1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=craft1"><script defer src="workshop-nav.js?v=1"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js?v=interior1" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js?v=craft1" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=craft1" defer></script><script src="hands-on.js?v=interior1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=paper1"><link rel="stylesheet" href="skill-entry.css?v=1"><link rel="stylesheet" href="workshop-interior.css?v=reading2"><script defer src="workshop-nav.js?v=1"></script></head>
 <body><workshop-header><a href="index.html#shelf">스킬 목록</a></workshop-header>
 <main class="lab">
 <div class="lab-title"><h1 id="title">예제 체험</h1><div><p class="lead" id="lead"></p><a class="personal-route" href="parcel-personal.html?v=members1" data-panel="submission" hidden>내 제출 안내와 폴더로 시작하기</a></div></div>
@@ -66,16 +66,19 @@
 <label for="preset">비교할 예시</label><select id="preset"><option value="peer_credit">동료의 기여</option><option value="peer_paragraph">동료의 기여 · 전체 글</option><option value="invented_number">성과 수치</option><option value="invented_ownership">제안한 일과 구현한 일</option></select>
 <div class="pair"><label>경험 원문<textarea id="source" rows="3" maxlength="2000" required></textarea></label><label>다듬은 문장<textarea id="body" rows="3" maxlength="2000" required></textarea></label></div>
 </section>
-<section data-panel="seme" hidden>
-<div class="model-picker"><label for="seme-sample">예시 자료</label>
+<div class="model-picker" data-panel="seme" hidden><label for="seme-sample">예시 자료</label>
 <select id="seme-sample"><optgroup label="소리엽서 동아리"><option value="club">소리엽서 · 운영 메모 원본</option><option value="pending">순서 등록 확인 전</option><option value="f4-fall">행사 연결 검토 연습</option><option value="conflict">서로 다른 운영 기록</option><option value="locator">근거 위치 정정 예시</option></optgroup><optgroup label="장비실"><option value="equipment">장비 예약·반납 장부</option><option value="equipment-mismatch">반납 장비 연결 정정</option><option value="equipment-locator">인수표 인용 위치 변경</option></optgroup></select>
-</div><p id="seme-task" hidden></p>
-<p id="current-question"></p><label class="question-choice">다른 질문 고르기 <span aria-hidden="true">⌄</span><select id="question" aria-label="이 사례에 물어볼 질문" aria-describedby="seme-question-id"></select></label></section>
+</div>
+<section data-panel="seme" hidden><p id="seme-task" hidden></p>
+<label class="question-choice">
+  <span id="current-question"></span><span class="question-arrow" aria-hidden="true"></span>
+  <select id="question" aria-label="이 사례에 물어볼 질문" aria-describedby="seme-question-id"></select>
+</label></section>
 
 <section data-panel="submission" hidden><h2>내 안내에서 제출 항목 찾기</h2><label for="notice">제출 안내문</label><textarea id="notice" rows="6" maxlength="4000" required></textarea><p>예시에서 명단 CSV 줄을 지우고 다시 분석해 보세요. 필요한 자료와 근거 줄이 함께 바뀝니다.</p></section>
-<button type="submit" id="run">실행하기</button><p class="privacy">입력은 이 탭에서 처리합니다.</p><aside class="memo-excerpt" data-panel="seme" hidden aria-labelledby="memo-caption"><h2 id="memo-caption"><span id="memo-name">운영 메모에서</span> <small id="memo-position"></small></h2>
-<blockquote id="memo-excerpt"></blockquote>
-<button type="button" id="open-library" aria-haspopup="dialog">원문과 관계 사전 읽기</button></aside></form>
+<button type="submit" id="run">실행하기</button><aside class="memo-excerpt" data-panel="seme" hidden aria-labelledby="memo-caption"><div class="excerpt-heading"><h2 id="memo-caption"><span id="memo-name">운영 메모에서</span> <small id="memo-position"></small></h2>
+<button type="button" id="open-library" aria-haspopup="dialog" aria-label="자료집 열기 · 원문과 관계 사전 읽기">자료집 열기</button></div>
+<blockquote id="memo-excerpt"></blockquote></aside></form>
 <p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title"></h2><p id="summary"></p><div id="evidence"></div><details><summary>실행 결과 JSON</summary><pre id="raw"></pre></details></section>
 
 <section id="seme-review" hidden aria-labelledby="review-heading">
@@ -109,4 +112,4 @@
 </section>
 </div></div>
 <details class="local-call" data-panel="dint" hidden><summary>내 글로 Dint 호출하기</summary><p id="writing-call"></p></details>
-<p id="startup" role="status">예제를 여는 중입니다.</p><footer><a id="source-link" href="https://github.com/Jin-s-work/skill-cabinet">소스 코드</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">공개 검증 결과</a></footer></main></body></html>
+<p id="startup" role="status">예제를 여는 중입니다.</p><footer><p class="privacy">입력은 이 탭에서 처리합니다.</p><nav aria-label="스킬 자료"><a id="source-link" href="https://github.com/Jin-s-work/skill-cabinet">소스 코드</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">공개 검증 결과</a></nav></footer></main></body></html>
