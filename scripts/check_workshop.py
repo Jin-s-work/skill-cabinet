@@ -231,7 +231,7 @@ def verify(root, ganeum_only=False, anmok_only=False):
         send(endpoint + '/url', {'url':base})
         if not ganeum_only:
             check_shelf_alignment(send, endpoint, js)
-        assert js("return document.querySelector('a[href$=\"#skill/ganum/personal\"] b').textContent") == 'Ganum · 실행 결과 예측 연습'
+        assert js("return document.querySelector('a[href$=\"#skill/ganum/personal\"]').closest('li').querySelector('b').textContent") == 'Ganum · 실행 결과 예측 연습'
         js("document.querySelector('a[href$=\"#skill/ganum/personal\"]').click()")
         wait_for(lambda:js("return !!document.querySelector('#personal-example')"), "가늠 내 사례")
         js("document.querySelector('#personal-example').click()")
