@@ -76,7 +76,7 @@ body[data-tool] .lab-title {display: grid; grid-template-columns: minmax(8rem,.6
 .lab #parcel-covers .cover-team {display: none;}
 .lab #parcel-roster pre {padding: .6rem 0; background: transparent;}
 .lab .parcel-links {border-top: 1px solid var(--ws-rule); border-bottom: 0; gap: .3rem 1.5rem;}
-body:has(#workspace) {background: white; color: var(--ws-ink);}
+body:has(#workspace) {color: var(--ws-ink);}
 #workspace > label {margin: 1.4rem 0 .5rem;}
 #workspace #scan {margin-block: .5rem 1rem;}
 @media(max-width: 46rem) {

@@ -1,5 +1,6 @@
 /* Workshop pages share a reading rhythm. Examples keep their own document styles. */
 :root {
+  --ws-paper: #faf9f6;
   --ws-ink: #202124;
   --ws-secondary: #555b62;
   --ws-rule: #d6d8db;
@@ -18,6 +19,8 @@
 }
 .workshop-resources a, .lab nav a, .figure-links a { display: inline-flex; align-items: center; min-height: 44px; }
 :where(main,nav,footer) :focus-visible { outline: 3px solid #1764a1; outline-offset: 3px; }
+
+html:has(body.whet-landing), body.whet-landing { background-color: var(--ws-paper); }
 
 /* The two ways to open a result share a baseline with the feature index. */
 .whet-landing section.start-paths {
@@ -39,13 +42,14 @@
 .whet-landing #shelf .list .src-link { align-self: center; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Ganum is a worksheet: the case and the learner's answer are facing columns. */
-body:has(.personal-body, #practice-panel) { background: #fff; color: var(--ws-ink); }
+html:has(.personal-body, #practice-panel), body:has(.personal-body, #practice-panel) { background-color: var(--ws-paper); }
+body:has(.personal-body, #practice-panel) { color: var(--ws-ink); }
 .details:has(.practice,.personal) { max-width: 61rem; }
 .details:has(.practice,.personal) .detail-head { margin-block: 1.75rem 1rem; }
 .details:has(.practice,.personal) .detail-head h1 { font-weight: 650; letter-spacing: -.045em; line-height: 1.08; }
 .details:has(.practice,.personal) .lab-nav { gap: .5rem 1.5rem; margin: .75rem 0 1.75rem; }
 .details .lab-nav [aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.details .bench:is(.practice,.personal) { border: 0; border-radius: 0; background: #fff; overflow: visible; }
+.details .bench:is(.practice,.personal) { border: 0; border-radius: 0; background: transparent; overflow: visible; }
 .bench.practice .bench-cap {
   background: transparent;
   color: var(--ws-ink);
@@ -100,7 +104,7 @@ body:has(.personal-body, #practice-panel) { background: #fff; color: var(--ws-in
 }
 
 /* Lab work is read as a draft, a chain of evidence, or a checklist. */
-html:has(.lab), body[data-tool] { background: #fff; }
+html:has(.lab), body[data-tool], html:has(#noticeFile), body:has(#noticeFile) { background-color: var(--ws-paper); }
 body[data-tool] .lab-title { padding-block: var(--ws-space); border-bottom: 1px solid var(--ws-rule); }
 body[data-tool] .lab :is(button, select, summary) { min-height: 44px; }
 .lab .manuscript .source-note, .lab .manuscript .draft-page {
@@ -112,7 +116,6 @@ body[data-tool] .lab :is(button, select, summary) { min-height: 44px; }
 .lab #review-fields { padding: 1rem var(--ws-space); }
 .lab #parcel-covers label { border-radius: 6px; overflow: hidden; }
 .lab #dint-rows label:has(input:checked) { background: #f4f5f6; }
-body:has(#noticeFile) { background: #fff; }
 #workspace, #workspace #items fieldset { padding-inline: 0; border-inline: 0; }
 #workspace #items fieldset { padding-block: 1.25rem; border-block: 0; border-top: 1px solid var(--ws-rule); }
 #workspace .candidate { padding: .75rem; min-height: 44px; }
@@ -137,3 +140,16 @@ body[data-report-mode] :is(.report-tools, .report-story) :is(button,summary) { m
 .play-page .game-intro > p, .play-page .game-screen figcaption, .play-page .game-intro .eyebrow { color: var(--ws-secondary); }
 .play-page .game-screen img { border-color: var(--ws-rule); border-radius: 6px; }
 .play-page .play-link { background: var(--ws-action); color: white; border-radius: 6px; }
+
+@media (prefers-color-scheme: light) {
+  body:has(.play-page), .page-surface:has(.play-page) { background-color: var(--ws-paper); }
+}
+@media (prefers-color-scheme: dark) {
+  .play-page {
+    --ws-ink: var(--ink);
+    --ws-secondary: var(--muted);
+    --ws-rule: var(--line);
+    --ws-action: var(--blue);
+  }
+  .play-page a.play-link { color: var(--paper); }
+}
