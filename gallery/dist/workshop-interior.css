@@ -59,7 +59,7 @@ body:has(> workshop-header) .lab {padding-bottom: 2rem;}
 .lab footer, .lab .local-call {max-width: var(--studio-width);}
 @media (max-width: 44rem) {
   .ws-bar {display: block;} .ws-bar .ws-home {min-height: 45px;}
-  .ws-bar nav.ws-skills {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; overflow-x:auto; grid-template-columns:repeat(5,minmax(max-content,1fr));} .ws-skills a {width:100%; min-width:0; min-height:44px; white-space:nowrap; padding-inline:0;}
+  .ws-bar nav.ws-skills {display:grid; grid-template-columns:repeat(5,minmax(3.2em,1fr)); gap:0; overflow-x:auto;} .ws-skills a {width:100%; min-width:0; min-height:44px; white-space:nowrap; padding-inline:0;}
   body:has(> workshop-header) :is(.lab-title,.anmok-intro,#details .detail-head) {grid-template-columns: 1fr; gap: .8rem;}
   .lab .word-options {grid-template-columns: 1fr; gap: .1rem;}
 }
