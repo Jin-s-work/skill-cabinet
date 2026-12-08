@@ -15,7 +15,7 @@ async function trial(browser,width) {
     const errors=[],requests=[],cases=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(base+'/lab.html?skill=parcel');
-    await page.getByRole('link',{name:'내 제출 안내와 폴더로 ZIP 만들기'}).click();
+    await page.getByRole('link',{name:'내 제출 안내와 폴더로 시작하기',exact:true}).click();
     await page.waitForFunction(()=>!document.getElementById('workspace').disabled);
     context.on('request',req=>{if (/^https?:/.test(req.url())) requests.push(req.url());});
     if(width===390)await context.setOffline(true);

@@ -21,7 +21,7 @@ async function trial(browser,width) {
   page.on('download', d=>downloads.push(d.suggestedFilename()));
   try {
     await page.goto(base+'/lab.html?skill=parcel');
-    await page.getByRole('link',{name:'내 제출 안내와 폴더로 ZIP 만들기'}).click();
+    await page.getByRole('link',{name:'내 제출 안내와 폴더로 시작하기',exact:true}).click();
     await page.waitForFunction(()=>!document.querySelector('#workspace').disabled);
     await page.evaluate(()=>{
       window.violations=[];
