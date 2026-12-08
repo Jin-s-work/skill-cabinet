@@ -1,0 +1,1 @@
+../../ganum/scripts/personal.py

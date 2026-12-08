@@ -1,0 +1,24 @@
+/* System faces follow the reader's platform. No downloadable font is required. */
+:root {
+  --workshop-text: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+html:root, html body, html body[data-tool],
+html body :is(h1,h2,h3,h4,h5,h6,.brand,.headline,.role-label,.date-number,.event-heading),
+html body :is(button,input,textarea,select,option) {
+  font-family: var(--workshop-text);
+}
+html body { --display: var(--workshop-text); --ui: var(--workshop-text); }
+html body :is(h1,h2,h3,.headline) { letter-spacing: -.025em; }
+html body[data-tool] .lab-title h1, html body[data-tool] .draft-page h2,
+html body[data-tool] #writing-body, html body #pin-draft, html body #dint-body, html body #dint-preview-text {
+  font-family: var(--workshop-text);
+}
+html body[data-tool] #writing-body, html body #dint-body, html body #dint-preview-text {
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 44rem) {
+  .mast .nav { flex-wrap: wrap; height: auto; min-height: 52px; gap: .2rem .8rem; padding-block: .25rem; }
+  .mast .nav nav { flex-wrap: wrap; max-width: 100%; }
+}

@@ -100,7 +100,7 @@ function mountResultReader(root) {
     <p>작업실 JSON을 지원하는 Whet에서 실행하세요. TEAM과 CHANGE는 내 프로젝트 경로와 변경 ID로 바꾸세요.</p>
     <pre>./whet-skills project export --dir TEAM --change CHANGE --format json --out review.json</pre>
     <a href="./workshop-t4.json" download>T4 합성 JSON 내려받기</a> · <a href="./workshop-t2.json" download>T2 대조 JSON 내려받기</a></details>
-    <a class="reader-next" href="#skill/hunchrun">HunchRun에서 판정 설명 연습하기 →</a>`;
+    <a class="reader-next" href="#skill/ganum">Ganum에서 판정 설명 연습하기 →</a>`;
   root.append(section);
   const input=section.querySelector('input'), status=section.querySelector('.reader-status'), card=section.querySelector('.reader-card');
   const button=section.querySelector('.reader-open'), reset=section.querySelector('.reader-reset');

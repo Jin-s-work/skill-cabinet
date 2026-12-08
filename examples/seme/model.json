@@ -26,14 +26,20 @@
       "labels": [
         "새벽 종 원본",
         "종"
-      ]
+      ],
+      "label_sources": {
+        "종": "L5"
+      }
     },
     "bell": {
       "type": "RoomObject",
       "labels": [
         "방의 종",
         "종"
-      ]
+      ],
+      "label_sources": {
+        "종": "L5"
+      }
     },
     "lane": {
       "type": "Slot",
@@ -60,7 +66,7 @@
       "Original"
     ],
     "listed": [
-      "Audio",
+      "Cut",
       "Slot"
     ],
     "partOf": [
@@ -75,6 +81,13 @@
       "Audio",
       "Event"
     ]
+  },
+  "predicate_labels": {
+    "from": "편집 원본",
+    "listed": "등록된 순서",
+    "partOf": "속한 행사",
+    "eligible": "재생 후보",
+    "played": "실제 재생"
   },
   "sources": {
     "L1": {

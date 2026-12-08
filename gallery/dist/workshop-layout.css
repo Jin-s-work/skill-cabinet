@@ -1,0 +1,139 @@
+/* Workshop pages share a reading rhythm. Examples keep their own document styles. */
+:root {
+  --ws-ink: #202124;
+  --ws-secondary: #555b62;
+  --ws-rule: #d6d8db;
+  --ws-action: #174f76;
+  --ws-space: clamp(1.25rem, 3vw, 2.5rem);
+}
+.workshop-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  max-width: 72rem;
+  margin: 2rem auto 0;
+  padding: 1rem var(--ws-space);
+  border-top: 1px solid var(--ws-rule);
+}
+.workshop-resources a, .lab nav a, .figure-links a { display: inline-flex; align-items: center; min-height: 44px; }
+:where(main,nav,footer) :focus-visible { outline: 3px solid #1764a1; outline-offset: 3px; }
+
+/* The two ways to open a result share a baseline with the feature index. */
+.whet-landing section.start-paths {
+  display: grid;
+  grid-template-columns: minmax(12rem,1fr) minmax(0,1.35fr);
+  gap: .5rem var(--ws-space);
+  align-items: start;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--ws-rule);
+  padding: var(--ws-space) 0 0;
+}
+.whet-landing section.start-paths h2 { grid-row: span 2; margin: 0; }
+.whet-landing section.start-paths p { margin: 0; max-width: 38em; }
+.whet-landing section.start-paths nav { gap: .25rem 1.5rem; }
+.whet-landing .case-preview { background: transparent; padding: 0; }
+.whet-landing .case-slip { box-shadow: none; border: 1px solid var(--ws-rule); border-radius: 8px; padding: var(--ws-space); }
+.whet-landing #shelf .list li { padding-block: .35rem; }
+.whet-landing #shelf .list .src-link { align-self: center; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Ganum is a worksheet: the case and the learner's answer are facing columns. */
+body:has(.personal-body, #practice-panel) { background: #fff; color: var(--ws-ink); }
+.details:has(.practice,.personal) { max-width: 61rem; }
+.details:has(.practice,.personal) .detail-head { margin-block: 1.75rem 1rem; }
+.details:has(.practice,.personal) .detail-head h1 { font-weight: 650; letter-spacing: -.045em; line-height: 1.08; }
+.details:has(.practice,.personal) .lab-nav { gap: .5rem 1.5rem; margin: .75rem 0 1.75rem; }
+.details .lab-nav [aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.details .bench:is(.practice,.personal) { border: 0; border-radius: 0; background: #fff; overflow: visible; }
+.bench.practice .bench-cap {
+  background: transparent;
+  color: var(--ws-ink);
+  border-block: 1px solid var(--ws-rule);
+  padding: .75rem 0;
+  font-size: 1rem;
+}
+.bench.practice .bench-cap span:last-child { color: var(--ws-secondary); font-size: .875rem; }
+#practice-panel { padding: var(--ws-space) 0; }
+.practice .progress-rail { gap: .75rem; margin: .65rem 0 var(--ws-space); }
+.practice .progress-rail li { column-gap: .4rem; border-top-width: 2px; padding-top: .6rem; }
+.practice .progress-rail li[aria-current], .practice .practice-meta strong { color: var(--ws-action); border-color: var(--ws-action); }
+.practice .question h2 { margin: 0 0 1.25rem; font-weight: 650; line-height: 1.28; }
+.practice .question blockquote, .personal .personal-body blockquote {
+  margin: .75rem 0 1.25rem; padding: 0; background: transparent; border: 0;
+  color: var(--ws-ink); font-size: clamp(1.12rem,1.65vw,1.5rem); line-height: 1.6; word-break: keep-all;
+}
+.practice .case-sheet { display: block; border-top: 1px solid var(--ws-rule); margin: 1.25rem 0 0; }
+.practice .case-sheet > div {
+  display: grid; grid-template-columns: 5.25rem minmax(0,1fr); align-items: baseline; gap: .8rem;
+  padding: .65rem 0; border: 0; border-bottom: 1px solid var(--ws-rule);
+}
+.practice .case-sheet dd { margin: 0; font-weight: 600; }
+.practice .question #prediction-form { padding-top: 0; margin: 0; border: 0; }
+.practice .question legend, .practice .reason-title { font-size: .95rem; margin-bottom: .5rem; }
+.practice .question fieldset { margin-bottom: 1.25rem; }
+.practice .choices { gap: .5rem; }
+.practice .choices span { display: inline-flex; align-items: center; min-height: 44px; }
+.practice .choices input:checked + span { border-color: var(--ws-action); color: #fff; background: var(--ws-action); }
+.practice :is(.privacy, .practice-meta) { font-size: .9rem; }
+.practice .question .privacy { color: var(--ws-secondary); line-height: 1.6; margin-block: .5rem 1rem; }
+.details:has(.practice,.personal) .primary { background: var(--ws-action); border-radius: 6px; color: white; min-height: 44px; }
+.details .bench.shipping-practice, .details .practice-privacy, .details .how-guide {
+  margin: var(--ws-space) 0 0; padding: 1.25rem 0; background: transparent;
+  border: 0; border-top: 1px solid var(--ws-rule); border-radius: 0; overflow: visible;
+}
+.shipping-practice > p, .practice-privacy > p { max-width: 60ch; margin-block: .65rem; line-height: 1.65; color: var(--ws-secondary); }
+.lab-foot .command-box { padding: .5rem 0; border: 0; border-block: 1px solid var(--ws-rule); border-radius: 0; }
+.lab-foot summary, .how-guide summary { min-height: 44px; align-content: center; }
+.personal .personal-body { padding: var(--ws-space) 0; border-top: 1px solid var(--ws-rule); }
+.personal .personal-pair { background: transparent; padding: 1rem 0; }
+.personal .personal-comparison { gap: var(--ws-space); }
+.personal .feedback { background: transparent; border: 0; border-top: 2px solid var(--ws-action); padding: 1rem 0; }
+@media (min-width: 50rem) {
+  .practice .question:has(#prediction-form) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2rem; }
+  .practice .question #prediction-form { border-left: 1px solid var(--ws-rule); padding-left: 2rem; }
+}
+
+@media (max-width: 40rem) {
+  .practice .progress-rail li { display: grid; grid-template-columns: auto 1fr; align-content: start; }
+  .practice .progress-rail small { grid-column: 2; margin: 0; }
+}
+
+/* Lab work is read as a draft, a chain of evidence, or a checklist. */
+html:has(.lab), body[data-tool] { background: #fff; }
+body[data-tool] .lab-title { padding-block: var(--ws-space); border-bottom: 1px solid var(--ws-rule); }
+body[data-tool] .lab :is(button, select, summary) { min-height: 44px; }
+.lab .manuscript .source-note, .lab .manuscript .draft-page {
+  margin-inline: 0; padding: 1.2rem 0; border: 0; border-top: 1px solid var(--ws-rule); background: transparent;
+}
+.lab .source-note p, .lab .draft-page p { max-width: 58ch; }
+.lab .compare-pair { gap: var(--ws-space); }
+.lab .compare-pair blockquote { margin: .85rem 0; padding: .35rem 1rem; }
+.lab #review-fields { padding: 1rem var(--ws-space); }
+.lab #parcel-covers label { border-radius: 6px; overflow: hidden; }
+.lab #dint-rows label:has(input:checked) { background: #f4f5f6; }
+body:has(#noticeFile) { background: #fff; }
+#workspace, #workspace #items fieldset { padding-inline: 0; border-inline: 0; }
+#workspace #items fieldset { padding-block: 1.25rem; border-block: 0; border-top: 1px solid var(--ws-rule); }
+#workspace .candidate { padding: .75rem; min-height: 44px; }
+#workspace :is(button,input[type=text]) { min-height: 44px; }
+body:has(#event + p) main:has(.pair) { padding-block: var(--ws-space) 4rem; }
+main:has(.pair) section[aria-labelledby="event"], main:has(.pair) section.local { padding-top: var(--ws-space); margin-top: var(--ws-space); }
+main:has(.pair) figcaption { padding-block: .75rem; }
+@media (max-width: 49.99rem) {
+  .whet-landing section.start-paths { display: block; }
+  .whet-landing section.start-paths p { margin-block: .8rem .3rem; }
+  .practice .question #prediction-form { margin-top: 1.75rem; }
+  .lab .manuscript .draft-page { margin-top: 1.5rem; }
+}
+
+/* The numbered index and its published results retain their own evidence colors. */
+#onboarding { padding-block: var(--ws-space); }
+#onboarding .result-reader { padding: var(--ws-space); border-radius: 8px; }
+body[data-report-mode] .report-tools { margin-block: var(--ws-space); padding-block: 1rem; }
+body[data-report-mode] :is(.report-tools, .report-story) :is(button,summary) { min-height: 44px; }
+.play-page .game-feature { color: var(--ws-ink); background: transparent; border-radius: 0; border-top: 1px solid var(--ws-rule); padding: var(--ws-space) 0; }
+.play-page .game-feature + .game-feature { margin-top: 1rem; }
+.play-page .game-intro > p, .play-page .game-screen figcaption, .play-page .game-intro .eyebrow { color: var(--ws-secondary); }
+.play-page .game-screen img { border-color: var(--ws-rule); border-radius: 6px; }
+.play-page .play-link { background: var(--ws-action); color: white; border-radius: 6px; }

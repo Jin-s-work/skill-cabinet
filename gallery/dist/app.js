@@ -1,14 +1,14 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const displayState = item => item.id === 'anmok' ? '검증 후보' : item.state === 'live' ? '체험 가능' : '기획 중';
+const displayState = item => item.state === 'live' ? '체험 가능' : '기획 중';
 let filter = 'all';
 const category = $('#category'), query = $('#query'), details = $('#details');
 for (const area of new Set(CATALOG.map(item => item.area))) category.add(new Option(area,area));
 
 function artwork(item) {
   if (item.id === 'whet') return '<div class="art art-whet" aria-hidden="true"><div class="score-tile old"><small>BEFORE</small><b>10<span>/12</span></b></div><i>→</i><div class="score-tile"><small>AFTER</small><b>11<span>/12</span></b></div><span class="flag">새 오답 1</span></div>';
-  if (item.id === 'hunchrun') return '<div class="art art-hunch" aria-hidden="true"><span class="paper-note back-note">허용 답</span><span class="paper-note front-note">내 예측<b>?</b></span></div>';
+  if (item.id === 'ganum') return '<div class="art art-hunch" aria-hidden="true"><span class="paper-note back-note">허용 답</span><span class="paper-note front-note">내 예측<b>?</b></span></div>';
   if (item.id === 'csv') return '<div class="art art-csv" aria-hidden="true"><div class="sheet"><span>주문번호</span><span>상품코드</span><b>000417</b><em>A-21</em><em>184932</em><em>B-17</em></div><span class="loupe">0</span></div>';
   return '<div class="idea-art '+item.theme+'" aria-hidden="true"><b>'+item.symbol+'</b><span>'+item.brand+'</span></div>';
 }
@@ -56,6 +56,10 @@ function csv() {
 }
 showWhetGuide($('#home-guide'));
 function navigate(focus=false) {
+  if (/^#skill\/(?:ganum|hunchrun)(?:\/|$)/.test(location.hash)) {
+    location.replace('practice/index.html' + location.hash.replace('#skill/hunchrun', '#skill/ganum'));
+    return;
+  }
   if(location.hash === '#skill/weft' || location.hash.startsWith('#skill/weft/')) {
     location.replace(location.href.replace('#skill/weft', '#skill/anmok')); return;
   }
@@ -70,14 +74,17 @@ function navigate(focus=false) {
     if(item){
       details.insertAdjacentHTML('beforeend',`<div class="detail-head"><div class="meta"><span class="state ${item.state}">${displayState(item)}</span> ${item.area}</div><h1>${item.name}</h1><p>${item.lead}</p></div>`);
       if(id==='anmok') {
-        details.insertAdjacentHTML('beforeend', '<section class="tool"><h2>안목 패키지</h2><p>로컬 검증 후보 · 새 업무의 최초 생성 결과 0/7. 제품 행동과 일반화는 미검증입니다.</p><p><a class="primary" href="anmok.zip" download="anmok.zip">안목 ZIP 다운로드</a></p><p>사진 비교·좌석 선택·반품 마감 사례는 실제 최초 결과를 확보한 뒤 연결합니다. 현재 공개된 새 사례는 없습니다.</p></section>');
+        details.insertAdjacentHTML('beforeend', `<section class="tool"><h2>물결서점 낭독회</h2>
+          <p><a class="primary" href="anmok-before-after.html">서점 화면 전후 보기</a></p>
+          <p><a href="anmok-before-after.html#local">내 화면 다듬기 · 로컬 호출 예</a> · <a href="anmok.zip" download>안목 설치 ZIP 받기</a></p></section>`);
       } else if(id==='whet'){
-        details.insertAdjacentHTML('beforeend','<nav aria-label="Whet 둘러보기" class="lab-nav"><a href="#skill/whet/open">내 결과 열기</a><a href="#skill/whet/demo">비교 데모</a><a href="#skill/whet/guide">전체 기능 안내</a></nav>');
+        details.insertAdjacentHTML('beforeend','<nav aria-label="Whet 둘러보기" class="lab-nav"><a href="#skill/whet/start">처음 시작</a><a href="#skill/whet/open">내 결과 열기</a><a href="#skill/whet/demo">비교 데모</a><a href="#skill/whet/guide">전체 기능 안내</a></nav>');
         if (section === 'open') mountResultReader(details);
+        else if(section === 'start') mountWhetStart(details);
         else {mountWhetLab(details, section); showWhetGuide(details, section);}
-      } else if(id==='hunchrun')mountPracticeLab(details); else if(id==='csv')csv(); else details.insertAdjacentHTML('beforeend',`<section class="tool"><h2>${item.pain}</h2><dl class="facts"><dt>준비할 입력</dt><dd>${item.input}</dd><dt>기획한 결과물</dt><dd>${item.output}</dd></dl><ol class="steps">${item.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${item.trial ? `<p class="idea-test"><strong>첫 검증 예제</strong> ${item.trial}</p>` : ''}${item.source ? `<a class="ref" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${item.source[0]} ↗</a>` : ''}</section>`);
+      } else if(id==='ganum')mountPracticeLab(details); else if(id==='csv')csv(); else details.insertAdjacentHTML('beforeend',`<section class="tool"><h2>${item.pain}</h2><dl class="facts"><dt>준비할 입력</dt><dd>${item.input}</dd><dt>기획한 결과물</dt><dd>${item.output}</dd></dl><ol class="steps">${item.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>${item.trial ? `<p class="idea-test"><strong>첫 검증 예제</strong> ${item.trial}</p>` : ''}${item.source ? `<a class="ref" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${item.source[0]} ↗</a>` : ''}</section>`);
     }else details.insertAdjacentHTML('beforeend','<h1>이 도구를 찾을 수 없습니다.</h1>');
-    const practiceGuide = id === 'hunchrun' && (section === 'method' ? details.querySelector('.how-guide') :
+    const practiceGuide = id === 'ganum' && (section === 'method' ? details.querySelector('.how-guide') :
       section === 'exam' ? details.querySelector('.lab-foot .command-box') : null);
     if (practiceGuide) practiceGuide.open = true;
     const jump = practiceGuide ? practiceGuide.querySelector('summary') : id === 'whet' && item && ((section === 'guide' || whetTopics.some(topic=>topic.id===section)) ? details.querySelector('.cap-title h2') :

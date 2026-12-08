@@ -1,0 +1,77 @@
+[
+  {
+    "id": "reserve-recorder",
+    "label": "김민서는 휴대 녹음기 1호를 예약했나요?",
+    "kind": "ask",
+    "args": [
+      "kim",
+      "reserved",
+      "recorder"
+    ]
+  },
+  {
+    "id": "return-recorder",
+    "label": "예약한 녹음기 1호를 실제로 반납했나요?",
+    "kind": "ask",
+    "args": [
+      "kim",
+      "returned",
+      "recorder"
+    ]
+  },
+  {
+    "id": "return-tripod",
+    "label": "삼각대 2호 반납은 확인됐나요?",
+    "kind": "ask",
+    "args": [
+      "kim",
+      "returned",
+      "tripod"
+    ]
+  },
+  {
+    "id": "return-camera",
+    "label": "같은 마감 시각에 카메라 3호는 반납됐나요?",
+    "kind": "ask",
+    "args": [
+      "kim",
+      "returned",
+      "camera"
+    ]
+  },
+  {
+    "id": "member-alias",
+    "label": "‘민서’는 누구인가요?",
+    "kind": "resolve",
+    "args": [
+      "민서"
+    ]
+  },
+  {
+    "id": "member-context",
+    "label": "R-17 신청자 칸의 ‘민서’는 누구인가요?",
+    "kind": "resolve",
+    "args": [
+      "민서",
+      "E4"
+    ]
+  },
+  {
+    "id": "recorder-alias",
+    "label": "‘필드레코더 1호’는 어느 장비인가요?",
+    "kind": "resolve",
+    "args": [
+      "필드레코더 1호"
+    ]
+  },
+  {
+    "id": "return-light",
+    "label": "조명 4호를 반납했나요?",
+    "kind": "ask",
+    "args": [
+      "kim",
+      "returned",
+      "light"
+    ]
+  }
+]

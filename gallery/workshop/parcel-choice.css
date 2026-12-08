@@ -1,0 +1,23 @@
+#parcel-example {border-bottom:1px solid var(--rule,#bec6c0);padding:.4rem 0 1.4rem;margin-bottom:2rem}
+#parcel-example fieldset {min-width:0;padding:0;border:0;margin:1.5rem 0 .5rem}
+#parcel-example legend,#parcel-example h3 {font-weight:700;font-size:1.12rem;margin:.7rem 0}
+#parcel-covers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#parcel-covers label {display:block;margin:0;border:1px solid #a4ada6;cursor:pointer;background:#fff;color:#162d23}
+#parcel-covers label:has(input:checked) {outline:2px solid #245749;outline-offset:-2px}
+#parcel-covers label:focus-within {box-shadow:0 0 0 3px #7eaccc}
+#parcel-covers img {display:block;width:100%;height:auto}
+#parcel-covers label span {display:flex;align-items:center;gap:.5rem;padding:.65rem .75rem;border-top:1px solid #d9ddda}
+#parcel-example input {width:auto;margin:0;accent-color:#245749}
+#parcel-covers a {display:inline-block;font-size:.9rem;margin:.45rem 0}
+#parcel-example button {margin:.4rem 0 .55rem}
+#parcel-example button:disabled {opacity:.62;cursor:default}
+#parcel-roster pre {white-space:pre-wrap;padding:.7rem 1rem;background:#f2f4f1;color:#172d24}
+#parcel-roster label {display:inline-flex;gap:.5rem;align-items:center;margin-right:1rem}
+#parcel-list ul {padding:0;list-style:none}
+#parcel-list li {border-top:1px solid var(--rule,#bac3bd);padding:.7rem 0}
+#parcel-list strong,#parcel-list span {display:block}
+#parcel-list details {border:0;margin:.2rem 0;padding:0}
+#parcel-example code,#parcel-list li {overflow-wrap:anywhere}
+#parcel-list code {font-size:.85em}
+#parcel-example .parcel-links {margin-top:1rem}
+@media(max-width:650px){#parcel-covers {grid-template-columns:1fr;gap:.6rem}}

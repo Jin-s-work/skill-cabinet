@@ -1,0 +1,11 @@
+[
+  {"id":"spring-eligible","label":"짧은 편집본은 봄 청음회 후보인가요?","kind":"ask","args":["short","eligible","spring"]},
+  {"id":"spring-played","label":"그 파일을 봄 청음회에서 실제로 재생했나요?","kind":"ask","args":["short","played","spring"]},
+  {"id":"long-eligible","label":"긴 편집본도 봄 청음회 후보인가요?","kind":"ask","args":["long","eligible","spring"]},
+  {"id":"bell-alias","label":"문맥 없이 ‘종’이라고 하면 무엇인가요?","kind":"resolve","args":["종"]},
+  {"id":"bell-context","label":"소리 목록에서 ‘종’이라고 하면 무엇인가요?","kind":"resolve","args":["종","L6"]},
+  {"id":"fall-eligible","label":"짧은 편집본은 가을 청음회 후보인가요?","kind":"ask","args":["short","eligible","fall"]},
+  {"id":"long-original","label":"긴 편집본은 새벽 종 원본에서 만들었나요?","kind":"ask","args":["long","from","recording"]},
+  {"id":"original-eligible","label":"짧은 편집본을 만든 원본 녹음도 봄 청음회 후보인가요?","kind":"ask","args":["recording","eligible","spring"]},
+  {"id":"short-listed","label":"짧은 편집본의 골목 순서 등록이 확인됐나요?","kind":"ask","args":["short","listed","lane"]}
+]

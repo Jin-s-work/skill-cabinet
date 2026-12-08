@@ -1,0 +1,149 @@
+{
+  "notice": "대상 팀은 Pine입니다.\n발표 PDF 1개를 파일명 presentation.pdf로 제출하세요.\n명단 CSV 1개를 파일명 members.csv로 제출하세요.\n보충 설명 Markdown은 선택이며 기본적으로 제외합니다.\n결과 링크 https://results.example.invalid/pine 제출.\n꾸러미: ZIP archive.zip; 내부경로: final/\n",
+  "initial": {
+    "items": [
+      {
+        "name": "presentation.pdf",
+        "status": "needs_selection",
+        "selected": null,
+        "line": 2,
+        "candidates": [
+          {
+            "path": "round-a/presentation.pdf",
+            "title": "River Study",
+            "cover": "River Study\nTeam Pine\nSynthetic education demo",
+            "sha256": "e3916313ed6bb566f637c7ac982467f55adb7fd299a18834ebe2f0c6fb38a80a",
+            "favorable": [
+              "실제 형식과 확장자가 요구 형식에 일치",
+              "표지 팀명 일치: Pine"
+            ],
+            "unfavorable": []
+          },
+          {
+            "path": "round-b/presentation.pdf",
+            "title": "Sky Archive",
+            "cover": "Sky Archive\nTeam Cloud\nSynthetic education demo",
+            "sha256": "4accf9be513a38edaceb7f004cd5b93d84531d45cca30d7d9838a9cba72f3df4",
+            "favorable": [
+              "실제 형식과 확장자가 요구 형식에 일치"
+            ],
+            "unfavorable": [
+              "표지 팀명 불일치: Cloud"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "members.csv",
+        "status": "missing",
+        "selected": null,
+        "line": 3,
+        "candidates": []
+      },
+      {
+        "name": "보충",
+        "status": "optional_excluded",
+        "selected": null,
+        "line": 4,
+        "candidates": []
+      }
+    ],
+    "duplicates": [
+      {
+        "name": "presentation.pdf",
+        "paths": [
+          "round-a/presentation.pdf",
+          "round-b/presentation.pdf"
+        ]
+      }
+    ],
+    "files": [
+      "round-a/presentation.pdf",
+      "round-b/presentation.pdf",
+      "source/presentation.pptx",
+      "supplement/notes.md"
+    ],
+    "form_pending": true
+  },
+  "supplemented": {
+    "items": [
+      {
+        "name": "presentation.pdf",
+        "status": "selected",
+        "selected": "round-a/presentation.pdf",
+        "line": 2,
+        "candidates": [
+          {
+            "path": "round-a/presentation.pdf",
+            "title": "River Study",
+            "cover": "River Study\nTeam Pine\nSynthetic education demo",
+            "sha256": "e3916313ed6bb566f637c7ac982467f55adb7fd299a18834ebe2f0c6fb38a80a",
+            "favorable": [
+              "실제 형식과 확장자가 요구 형식에 일치",
+              "표지 팀명 일치: Pine"
+            ],
+            "unfavorable": []
+          },
+          {
+            "path": "round-b/presentation.pdf",
+            "title": "Sky Archive",
+            "cover": "Sky Archive\nTeam Cloud\nSynthetic education demo",
+            "sha256": "4accf9be513a38edaceb7f004cd5b93d84531d45cca30d7d9838a9cba72f3df4",
+            "favorable": [
+              "실제 형식과 확장자가 요구 형식에 일치"
+            ],
+            "unfavorable": [
+              "표지 팀명 불일치: Cloud"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "members.csv",
+        "status": "needs_selection",
+        "selected": null,
+        "line": 3,
+        "candidates": [
+          {
+            "path": "members.csv",
+            "title": "",
+            "cover": "",
+            "sha256": "1519bc81ac7a442960046af597514aea75572a1707f5087f14c9230b6c291d68",
+            "favorable": [
+              "실제 형식과 확장자가 요구 형식에 일치"
+            ],
+            "unfavorable": []
+          }
+        ]
+      },
+      {
+        "name": "보충",
+        "status": "optional_excluded",
+        "selected": null,
+        "line": 4,
+        "candidates": []
+      }
+    ],
+    "duplicates": [
+      {
+        "name": "presentation.pdf",
+        "paths": [
+          "round-a/presentation.pdf",
+          "round-b/presentation.pdf"
+        ]
+      }
+    ],
+    "files": [
+      "members.csv",
+      "round-a/presentation.pdf",
+      "round-b/presentation.pdf",
+      "source/presentation.pptx",
+      "supplement/notes.md"
+    ],
+    "form_pending": true
+  },
+  "zip": {
+    "name": "archive.zip",
+    "prefix": "final"
+  }
+}

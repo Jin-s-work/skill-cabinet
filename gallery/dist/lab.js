@@ -51,7 +51,7 @@ function mountWhetLab(root, initialDataset) {
     './whet-skills compare --skills whet-example/skills --cases whet-example/cases.jsonl --before whet-example/before.json --after whet-example/after.json')}
     ${commandBox('회의 도구 데모 재현하기', 'Whet 프로젝트 폴더에서 실행하세요. 첫 명령의 종료코드 1은 변경 보류, 두 번째의 0은 통과입니다.',
     './whet-skills demo\n./whet-skills demo --scenario improved')}
-    <a href="#skill/hunchrun">HunchRun에서 내 판정 연습하기 →</a></div>`);
+    <a href="#skill/ganum">Ganum에서 내 판정 연습하기 →</a></div>`);
   function render() {
     const data = datasets[dataset].runs[scenario];
     const ex = data.examples.find(row => row.id === example);
@@ -119,12 +119,12 @@ function mountPracticeLab(root) {
   }
   root.insertAdjacentHTML('beforeend', `<details class="how-guide"><summary>혼자 연습할 때와 에이전트와 진행할 때</summary>
     <ol class="guide-steps"><li><b>요청 읽기</b>허용된 답과 변경 전후에 고른 스킬을 확인해요.</li><li><b>첫 판단 남기기</b>예측과 이유를 한 문장으로 써요. 헷갈린 지점도 답이 됩니다.</li><li><b>근거 복습하기</b>판정과 내 첫 설명을 대조해요. 마지막에 세 답을 다시 펼칠 수 있어요.</li></ol>
-    <p>웹에서는 03번·10번·허용 답을 바꾼 10번을 순서대로 풉니다. 첫 이유를 보존해 같은 탭에서 이어 풀고 완료 화면에서 다시 읽을 수 있어요. 03번은 첫 이유에서 이전과 이후 선택이 각각 허용된다고 설명했는지 이 브라우저에서 바로 확인해요. 규칙이 읽기 어려운 표현은 ‘뜻 확인 필요’로 표시해요. 다른 문제도 제출할 때 직접 표시한 전후 관계를 바로 대조할 수 있어요. HunchRun이 설치된 Hermes에서는 힌트·사전 열람과 첫 제출을 따로 기록하고, 처음 보는 시험 한 건에서 예측과 전후 근거를 평가합니다. 힌트를 본 기록과 무도움 첫 답을 구분하고 연습은 미뤄 둔 문제로 돌아오거나 일시정지 후 같은 단계에서 이어갈 수 있어요.</p></details>
+    <p>웹에서는 03번·10번·허용 답을 바꾼 10번을 순서대로 풉니다. 첫 이유를 보존해 같은 탭에서 이어 풀고 완료 화면에서 다시 읽을 수 있어요. 03번은 첫 이유에서 이전과 이후 선택이 각각 허용된다고 설명했는지 이 브라우저에서 바로 확인해요. 규칙이 읽기 어려운 표현은 ‘뜻 확인 필요’로 표시해요. 다른 문제도 제출할 때 직접 표시한 전후 관계를 바로 대조할 수 있어요. Ganum이 설치된 Hermes에서는 힌트·사전 열람과 첫 제출을 따로 기록하고, 처음 보는 시험 한 건에서 예측과 전후 근거를 평가합니다. 힌트를 본 기록과 무도움 첫 답을 구분하고 연습은 미뤄 둔 문제로 돌아오거나 일시정지 후 같은 단계에서 이어갈 수 있어요.</p></details>
     <section class="bench practice" aria-labelledby="practice-heading">
-    <div class="bench-cap"><span class="pilot-dot"></span> HunchRun <span>공개 연습</span></div>
+    <div class="bench-cap"><strong lang="en">Ganum</strong><span>공개 연습</span><a href="practice/index.html#skill/ganum/personal">내 사례 예측하기</a></div>
     <div id="practice-panel"></div></section><div class="lab-foot">
-    ${commandBox('Hermes에서 독립시험까지 이어가기', 'HunchRun과 Whet이 준비된 Hermes 프로필에서 아래 내용을 보내세요. 웹 연습과 Hermes 개인 세션은 별도로 진행됩니다.',
-    '/hunchrun\n내 기존 연습을 재개해 줘. 해설을 본 사례는 사전 열람으로 표시하고, 매번 내 예측과 이유를 기다려 줘. 연습 뒤에는 처음 보는 사례 한 건으로 확인해 줘.')}
+    ${commandBox('Hermes에서 독립시험까지 이어가기', 'Ganum과 Whet이 준비된 Hermes 프로필에서 아래 내용을 보내세요. 웹 연습과 Hermes 개인 세션은 별도로 진행됩니다.',
+    '/ganum\n내 기존 연습을 재개해 줘. 해설을 본 사례는 사전 열람으로 표시하고, 매번 내 예측과 이유를 기다려 줘. 연습 뒤에는 처음 보는 사례 한 건으로 확인해 줘.')}
     <a href="#skill/whet">Whet의 전체 변경 판정 보기 →</a></div>`);
   const panel = $('#practice-panel');
   function render(moveFocus = false) {

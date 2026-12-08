@@ -68,7 +68,7 @@ function readResult(value) {
 
 function resultMarkup(value, imported) {
   const o=value.official, c=value.common, m=value.measurement;
-  const origin=imported?'가져온 기록 · '+(value.source==='synthetic'?'합성 예제':'사용자 제공'):'공개 합성 예제';
+  const origin=imported?'사용자 제공 · 로컬 원장 미확인 · 파일의 출처 표기 '+(value.source==='synthetic'?'합성':'제공 기록'):'공개 합성 예제';
   const warning={same:'이전 변경과 모델·버전·설정이 같습니다.',first_change:'첫 변경입니다. 이전 측정 조건은 없습니다.',
     unknown:'이전 측정 조건을 확인할 수 없습니다.',changed:'이전 변경 대비 '+m.changed.map(k=>({model:'모델',version:'버전',settings:'설정'})[k]).join('·')+' 변경. 점수 차이를 설명 수정의 효과로 단정할 수 없습니다.'}[m.state];
   const score=(n,d)=>'<b>'+n+'/'+d+'</b>';
@@ -82,7 +82,7 @@ function resultMarkup(value, imported) {
       (items.length>3?'<details><summary>나머지 '+(items.length-3)+'건 보기</summary><ul>'+items.slice(3).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':'') : '';
   }
   return `<div class="result-verdict"><div class="result-origin">${origin}</div><h3>${o.verdict==='보류'?'변경 보류':'변경 제안 가능'}</h3>
-    <p>${o.reasons.length?o.reasons.map(esc).join(' · '):'공식 비교 기준을 통과했습니다.'}</p></div>
+    <p>${o.reasons.length?o.reasons.map(esc).join(' · '):imported?'파일에는 비교 기준을 통과했다고 기재돼 있습니다. 로컬 원장은 미확인입니다.':'공식 비교 기준을 통과했습니다.'}</p></div>
     <p class="result-condition">측정 조건 · ${esc(warning)}</p>
     <div class="reading-columns"><section><h4>공식 판정 · 전체 ${o.total}건</h4><div class="reading-score">${score(o.before,o.total)} → ${score(o.after,o.total)}</div>
     <p>이번 변경 전후를 전체 사례로 채점합니다.</p><p>새 오답 ${o.regressed}건 · 금지 선택 ${o.forbidden}건</p>${notes(alerts)}</section>
@@ -90,43 +90,61 @@ function resultMarkup(value, imported) {
     <p>${c?'같은 요청에서 변경 후 선택을 이번·최초 정답표로 다시 채점합니다.':'최초 기록을 확인할 근거가 부족합니다.'}</p>${notes(omissions)}</section></div>`;
 }
 
+async function classifyWhetResult(value,bytes=new TextEncoder().encode(JSON.stringify(value)).length) {
+  const kind=WhetImport.kind(value);
+  if(!Number.isSafeInteger(bytes)||bytes>WhetImport.limits[kind])throw Error('형식별 파일 크기 한도 초과');
+  if(kind==='workshop')return {kind,value:readResult(value)};
+  if(kind==='decision'){await WhetImport.verify(value,true);return {kind,value};}
+  // A local allowlist is generated from exact public exports, never upload paths.
+  const digest=await WhetImport.hash(value), match=(globalThis.WHET_PUBLIC_REPORTS||{})[digest];
+  return {kind,value,report:match && /^whet\/(neighbor-harm|both-improve|zero-related|config-mismatch)\/index\.html$/.test(match)?match:null};
+}
 function mountResultReader(root) {
-  const section=document.createElement('section');
-  section.className='result-reader';
-  section.innerHTML=`<h2>내 결과 열기</h2><p>Whet CLI에서 내보낸 JSON을 골라 보류 이유와 공통 점수를 확인하세요. 파일은 이 탭의 메모리에서만 읽습니다.</p>
+  const section=document.createElement('section');section.className='result-reader';
+  section.innerHTML=`<h2 tabindex="-1">이미 결과 파일이 있음</h2><p>파일명 대신 내용을 확인합니다. 프로젝트 요약/공개 발췌 256 KiB, 전체 결정 export 20 MiB 이하 UTF-8 JSON을 이 탭의 메모리에서 읽습니다. 서버·모델 호출은 없습니다.</p>
     <div class="reader-controls"><button type="button" class="reader-open">결과 파일 선택</button><input type="file" accept=".json,application/json" hidden aria-label="작업실 결과 JSON">
-    <button type="button" class="reader-reset">합성 예제로 돌아가기</button></div><p class="reader-status" role="status"></p>
-    <div class="reader-card"></div><details class="reader-help"><summary>CLI에서 결과를 내보내려면</summary>
-    <p>작업실 JSON을 지원하는 Whet에서 실행하세요. TEAM과 CHANGE는 내 프로젝트 경로와 변경 ID로 바꾸세요.</p>
-    <pre>./whet-skills project export --dir TEAM --change CHANGE --format json --out review.json</pre>
-    <a href="./workshop-t4.json" download>T4 합성 JSON 내려받기</a> · <a href="./workshop-t2.json" download>T2 대조 JSON 내려받기</a></details>
-    <a class="reader-next" href="#skill/hunchrun">HunchRun에서 판정 설명 연습하기 →</a>`;
+    <button type="button" class="reader-reset">합성 예제로 돌아가기</button></div><p class="reader-status" role="status" tabindex="-1"></p>
+    <div class="reader-card"></div><details class="reader-help"><summary>지원 형식과 로컬 재생성</summary>
+    <ul><li>whet.workshop.v1: 기존 공식 판정·공통 점수 판독기.</li><li>whet.dashboard.v3 + whet.decision.v1 완전한 export: 실제 결정 판독기의 읽기 전용 참고 보기. 로컬 원장·승인·재채점 권한은 확인되지 않습니다.</li><li>공개 근거 발췌: schema/source/target/decision/metrics/cases/candidate/configuration/fingerprints의 구 9키 또는 현재 공개 계약. 정확히 같은 자료가 번들에 있는 경우에만 해당 보고서를 연결합니다.</li></ul>
+    <p>공개 발췌의 원장을 이 브라우저에서 복원할 수는 없습니다. 원래 설치에 등록된 실험·DB와 동일 소스가 남아 있고 사용자가 직접 확인한 경로라면 다음 고정 명령으로 새 로컬 보고서를 만드세요. 파일 속 명령·경로를 복사해 실행하지 않습니다.</p><pre>python3 -B projects/whet/whet-skills improve decision --experiment ORIGINAL_EXPERIMENT --out NEW_REPORT_DIR</pre><p>ORIGINAL_EXPERIMENT와 NEW_REPORT_DIR는 원래 설치 안의 확인한 경로와 새 경로로 직접 바꾸세요. 원장/원본이 없거나 소스 지문이 다르면 CLI가 거절하며, 이 파일은 미검증 참고 자료로만 남습니다.</p><p>단순 compare stdout과 프로젝트 summary JSON은 다릅니다. 설치 위치·허용 경로가 맞는 전체 절차는 <a href="whet-start.html">처음 시작</a> 또는 내려받은 ZIP의 README를 따르세요.</p>
+    <a href="./workshop-t4.json" download>T4 합성 JSON</a> · <a href="./workshop-t2.json" download>T2 대조 JSON</a></details>
+    <a class="reader-next" href="#skill/ganum">Ganum에서 판정 설명 연습하기 →</a>`;
   root.append(section);
-  const input=section.querySelector('input'), status=section.querySelector('.reader-status'), card=section.querySelector('.reader-card');
-  const button=section.querySelector('.reader-open'), reset=section.querySelector('.reader-reset');
-  let generation=0;
-  function sample() {
-    generation++;input.value='';button.textContent='결과 파일 선택';reset.hidden=true;status.textContent='';
-    card.innerHTML=resultMarkup(readResult(WORKSHOP_EXAMPLE),false);
-  }
-  sample();
-  // Discard private content if a page is restored from the back/forward cache.
-  window.addEventListener('pagehide',sample);
-  section.dispose=()=>{generation++;window.removeEventListener('pagehide',sample);};
-  button.onclick=()=>input.click();
-  reset.onclick=()=>{sample();button.focus();status.textContent='공개 합성 예제로 돌아왔습니다.';};
+  const input=section.querySelector('input'),status=section.querySelector('.reader-status'),card=section.querySelector('.reader-card'),button=section.querySelector('.reader-open'),reset=section.querySelector('.reader-reset');
+  let generation=0,port=null;const cancel=()=>{generation++;port?.close();port=null;input.value='';card.replaceChildren();};
+  function sample(){cancel();button.textContent='결과 파일 선택';reset.hidden=true;status.textContent='공개 합성 예제';card.innerHTML=resultMarkup(readResult(WORKSHOP_EXAMPLE),false);}
+  function pending(){cancel();reset.hidden=false;button.textContent='다른 파일 열기';status.textContent='파일 선택/확인 중…';}
+  const hide=()=>{cancel();status.textContent='개인 자료를 지웠습니다. 다시 파일을 선택하세요.';};
+  const show=e=>{if(e.persisted){hide();button.focus({preventScroll:true});}};
+  section.dispose=()=>{hide();window.removeEventListener('pagehide',hide);window.removeEventListener('pageshow',show);};window.addEventListener('pagehide',hide);window.addEventListener('pageshow',show);
+  button.onclick=()=>{pending();input.click();};reset.onclick=()=>{sample();button.focus();};
+  input.oncancel=()=>{cancel();status.textContent='선택을 취소했습니다. 파일을 다시 선택하세요.';button.focus();};
   input.onchange=async()=>{
-    const f=input.files[0];if (!f) return;
-    const ticket=++generation;input.value='';card.replaceChildren();reset.hidden=false;button.textContent='다른 파일 열기';status.textContent='파일 확인 중…';
-    try {
-      if(f.size>resultLimit) throw Error('256 KiB 이하의 작업실 JSON을 선택하세요.');
-      const bytes=await f.arrayBuffer();
-      const value=readResult(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
-      if(ticket!==generation || !section.isConnected)return;
-      card.innerHTML=resultMarkup(value,true);status.textContent='파일을 열었습니다.';
-    } catch(err) {
-      if(ticket!==generation || !section.isConnected)return;
-      status.textContent=err instanceof SyntaxError || err instanceof TypeError ? '읽을 수 없는 JSON입니다. 완전한 UTF-8 파일을 다시 선택하세요.' : err.message;
+    const f=input.files?.[0];let claimed=null;pending();const ticket=generation;if(!f){status.textContent='파일을 다시 선택하세요.';return;}
+    const current=()=>ticket===generation&&section.isConnected;
+    try{
+      if(!Number.isSafeInteger(f.size)||f.size<=0||f.size>WhetImport.limits.absolute)throw Error('비어 있지 않은 20 MiB 이하 JSON을 선택하세요.');
+      const bytes=await f.arrayBuffer();if(!current())return;if(bytes.byteLength!==f.size||bytes.byteLength>WhetImport.limits.absolute)throw Error('파일 크기 또는 읽기 상태를 확인하세요.');
+      const parsed=WhetImport.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));claimed=parsed?.input_contract==='whet.decision.v1'&&['HOLD','PROPOSAL','WAITING','INVALID'].includes(parsed?.decision?.verdict)?parsed.decision.verdict:null;const found=await classifyWhetResult(parsed,bytes.byteLength);if(!current())return;
+      if(found.kind==='workshop'){card.innerHTML=resultMarkup(found.value,true);status.textContent='사용자 제공 자료 · 로컬 원장 미확인 · 프로젝트 요약을 열었습니다.';status.focus();return;}
+      if(found.kind==='excerpt'){
+        const h=document.createElement('h3');h.textContent='공개 근거 발췌 · 전체 export가 아닙니다.';card.append(h);const note=document.createElement('p');note.textContent='파일의 replay·승인·원장 권한을 보충하지 않습니다.';card.append(note);
+        if(found.report){const a=document.createElement('a');a.href=found.report;a.textContent='내용이 정확히 같은 로컬 공개 보고서 열기';card.append(a);}else{const note=document.createElement('p');note.textContent='이 파일과 정확히 같은 로컬 보고서는 없습니다. 다른 예제로 연결하지 않습니다. 원래 설치에서 기록을 확인하고 공개 근거를 다시 생성하세요. 아래 처음 시작 절차는 새 합성 예제 전용이며 이 파일의 재채점이 아닙니다.';card.append(note);}status.textContent='공개 발췌로 식별 · 파일 자체는 로컬 재현 미확인';status.focus();return;
+      }
+      status.textContent='사용자 제공 · 로컬 원장 미확인 · 판단/승인/재채점 권한 없음';
+      const frame=document.createElement('iframe');frame.title='사용자 제공 결정 자료 · 미검증 참고 보기';frame.src='whet-decision-reference.html';frame.setAttribute('sandbox','allow-scripts');frame.style.cssText='width:100%;height:850px;border:1px solid #b8c8c0';
+      frame.onload=()=>{if(!current())return;const channel=new MessageChannel();port=channel.port1;port.onmessage=e=>{if(!current())return;if(e.data?.state==='error'){cancel();status.textContent='미확인 · 결정 차트 차단 · 새 완전한 export를 선택하세요.';}else if(e.data?.state==='ready'){status.textContent='사용자 제공 · 로컬 원장 미확인 · 결정 참고 보기를 열었습니다.';}status.focus();};frame.contentWindow.postMessage({type:'whet-reference'},'*',[channel.port2]);port.postMessage(found.value);};card.append(frame);
+    }catch(_){if(!current())return;card.replaceChildren();status.textContent=(claimed?'미확인 · 원래 파일 판정 표기 '+claimed+' (로컬 원장 미확인) · 차트 차단. ':'')+'읽을 수 없는 결과입니다. UTF-8·형식별 한도(요약/발췌 256 KiB, 전체 20 MiB)·지원 버전·중복/누락/모순 여부를 확인하세요. 이전 결과는 지웠습니다.';status.focus();}
+  };sample();
+  // Only acknowledge the actual route. Nothing from the selected file enters history.
+  try {
+    const key = 'whet-return-focus-v1';
+    const visit = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (visit?.id === 'whet-open' && visit.target === location.href && !visit.arrived) {
+      sessionStorage.setItem(key, JSON.stringify({...visit, arrived: true}));
     }
-  };
+  } catch { /* Reading files also works with session storage disabled. */ }
+}
+function mountWhetStart(root){
+ const section=document.createElement('section');section.className='whet-start';const action=globalThis.WHET_STARTER_UNPACKED===true?'<a class="starter-readme" href="../../../README.md">이미 내려받은 이 번들의 루트 README 열기</a>':'<a class="primary starter-download" href="whet-first-result.zip" download>명시적으로 합성 예제 ZIP 내려받기</a> · <a href="whet-first-result/README.md">복사할 전체 README</a>';section.innerHTML=`<h2 tabindex="-1">처음 시작</h2><p>영수증에서 금액 읽기와 경비 등록을 나눈 작은 합성 예제입니다. 조회만 허용한 요청과 두 답을 모두 허용한 요청을 비교합니다.</p><p>전후 선택은 고정합니다. 정답표의 허용 답 한 셀만 바꿔 새 오답이 정답 유지로 바뀌고 보류가 제안 가능으로 바뀝니다. 모델 개선이 아닌 규칙 변화입니다. 실제 사용자 자료를 채우거나 보내지 않습니다.</p><p>${action}</p><ol><li>ZIP을 새 빈 설치 폴더에 풉니다.</li><li>README의 설치 경로와 명령으로 빈 init을 만듭니다. init 자체는 비어 있습니다.</li><li>샘플 입력을 명시적으로 복사하고 기존 CLI로 compare → project export JSON.</li><li><a href="whet-open.html">이미 결과 파일이 있음</a>에서 만든 JSON을 고릅니다.</li></ol><p>CLI compare의 exit1은 보류, 제안 가능은 exit0입니다. export 종료0은 파일 생성 성공이며 판정 통과를 뜻하지 않습니다. 기존 파일과 카드는 덮어쓰지 않습니다.</p>`;root.append(section);
 }

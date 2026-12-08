@@ -28,4 +28,18 @@
 
 웹폰트 파일을 차단하자 A의 제목은 Helvetica와 Apple SD Gothic Neo로 그려졌고, 견본 문자열은 모두 남았다. 이 견본에는 조작 요소가 없어 행동 유지는 확인하지 않았다.
 
-권장 조합은 다음과 같다. 작품 제목처럼 **읽을 대상에는 B**를, 시각·가격·결과·오류처럼 **빠르게 비교할 값에는 A의 숫자 또는 시스템 고딕**을 쓴다. 화면 전체를 한 서체로 통일하는 것을 기본값으로 강제하지 않는다. 프로젝트가 긴 한글 제목에 SUIT를 쓰려면 원본 SUIT에서 필요한 글자를 넣어 서브셋을 다시 만든다(원본 서체 파일은 이 패키지에 없다).
+## 시스템 산세리프를 요청한 화면
+
+‘첫 가게를 연 날’과 ‘15:00 · 대기 3명’을 같은 글꼴로 놓고 제목은 크기·굵기로, 값은 위치와 필요한 경우 고정폭 숫자로 구분한다. 화면 본문이 산세리프여도 코드·식별자를 대조하는 곳에서는 고정폭 글꼴이 도움이 된다. 서점의 기존 원본과 과거 서체 실험의 캡처는 비교 기준으로 남긴다.
+
+```css
+:root {
+  --ui: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+body { font-family: var(--ui); }
+button, input, select, textarea { font-family: inherit; }
+```
+
+브라우저의 렌더링된 글꼴 목록에서 한글 제목과 라틴 숫자에 적용된 글꼴을 따로 확인한다. 웹폰트를 막아도 읽히는지 보고, 좁은 폭과 큰 글자에서 ‘대기 접수 중’과 버튼이 잘리지 않는지 확인한다. 스크린샷만 있다면 실제 글꼴명은 미확인으로 남긴다.
+
+Apple은 글의 계층을 크기·굵기·색으로 구분하고 큰 글자에서도 유지하도록 권한다. 웹에서는 운영체제 서체를 호출하고 글자 크기 변경을 시험한다. [Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [Apple Fonts](https://developer.apple.com/fonts/)

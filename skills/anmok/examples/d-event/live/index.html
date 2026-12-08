@@ -41,7 +41,7 @@ $('month').addEventListener('change',()=>{$('date').value='all';filter();});
 for(const key of ['date','status'])$(key).addEventListener('change',filter);
 for(const key of ['reset-filters','empty-reset'])$(key).addEventListener('click',()=>{reset();$('month').focus();});
 $('other-dates').addEventListener('click',()=>{reset();$('date').focus();});
-document.querySelector('nav').addEventListener('click',event=>{const a=event.target.closest('a');if(!a)return;event.preventDefault();$('date').value=a.getAttribute('href').slice(5);filter();const first=document.querySelector('article:not([hidden]) [data-apply]');first?.focus();});
+document.querySelector('nav[aria-label="날짜 탐색"]').addEventListener('click',event=>{const a=event.target.closest('a');if(!a)return;event.preventDefault();$('date').value=a.getAttribute('href').slice(5);filter();const first=document.querySelector('article:not([hidden]) [data-apply]');first?.focus();});
 function clearError(id){$('error-'+id).textContent='';$('name-'+id).removeAttribute('aria-invalid');$('email-'+id).removeAttribute('aria-invalid');$('submit-'+id).textContent=id==='R2'?'모의 대기 신청 완료':'모의 신청 완료';}
 function focusResult(region){region.focus({preventScroll:true});region.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});}
 function close(id){clearError(id);$('form-'+id).hidden=true;document.querySelector(`[data-apply="${id}"]`).focus();}

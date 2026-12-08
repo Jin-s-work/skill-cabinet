@@ -1,0 +1,279 @@
+{
+  "synthetic": true,
+  "stage": "final_polish",
+  "mode": "polish",
+  "facts": "내가 시장 상인의 인터뷰 녹취를 읽고 첫 가게를 연 날과 마지막 장날 이야기를 전시에서 들려줄 대목으로 골랐다.\n안내지에 인터뷰 전문을 싣는 방법도 있었다. 관람객이 녹음을 처음부터 듣지 않고 원하는 대목을 찾아 들을 수 있도록, 내가 질문과 재생 시각을 싣기로 했다.\n나는 음원을 들으며 두 대목의 시작 시각을 적고 안내지에 쓸 질문 문구를 써서 동료에게 건넸다.\n동료가 재생기에 바로가기 버튼을 만들고, 내가 적어 준 시각에 각각 연결했다.\n관람객이 버튼을 얼마나 썼는지, 원하는 대목을 찾았는지는 조사하지 않았다.",
+  "draft": "첫 가게를 연 날과 마지막 장날, 두 대목의 시작 시각과 질문 문구를 전해 드렸습니다. 그 시각에 맞춰 재생기의 바로가기 버튼을 연결해 주셔서 감사합니다.\n\n안내지 시각과 버튼이 재생하는 대목의 일치 여부에 대한 확인을 부탁드려도 될까요?",
+  "changes": [
+    {
+      "id": "C1",
+      "before": "첫 가게를 연 날",
+      "after": "처음 가게를 연 날",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "대목을 부르는 두 표현을 비교한다.",
+      "position": {
+        "draft_start": 0,
+        "draft_end": 9,
+        "result_start": 0,
+        "result_end": 10
+      },
+      "state": "active"
+    },
+    {
+      "id": "C2",
+      "before": "전해 드렸습니다.",
+      "after": "보내 드렸습니다.",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "전달 경로를 특정하지 않고 건넸다는 원래 표현을 선택할 수 있다.",
+      "position": {
+        "draft_start": 39,
+        "draft_end": 48,
+        "result_start": 40,
+        "result_end": 49
+      },
+      "state": "active"
+    },
+    {
+      "id": "C3",
+      "before": "안내지 시각과 버튼이 재생하는 대목의 일치 여부에 대한 확인을 부탁드려도 될까요?",
+      "after": "안내지에 넣을 시각이 버튼을 눌렀을 때 들리는 대목과 맞는지 봐 주실 수 있을까요?",
+      "rule_ids": [
+        "R25"
+      ],
+      "reason": "‘일치 여부에 대한 확인’을 상대가 직접 해 볼 행동으로 풀고 부탁의 존대를 지킨다.",
+      "position": {
+        "draft_start": 88,
+        "draft_end": 133,
+        "result_start": 89,
+        "result_end": 135
+      },
+      "state": "active"
+    }
+  ],
+  "highlights": [],
+  "sample": null,
+  "personal_voice_claim": false,
+  "voice_basis": "genre_default",
+  "assumptions": "개인 말투 샘플 없음. 합성 초안의 원래 격식을 따른다.",
+  "rule_review": [
+    {
+      "rule_id": "R01",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R02",
+      "status": "applied",
+      "reason": "대목을 부르는 두 표현을 비교한다. 전달 경로를 특정하지 않고 건넸다는 원래 표현을 선택할 수 있다.",
+      "change_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R04",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R05",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R06",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R07",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R08",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R09",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R10",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R11",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R12",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R13",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R14",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R15",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R16",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R17",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R18",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R19",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R20",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R21",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R22",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R23",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R24",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R25",
+      "status": "applied",
+      "reason": "‘일치 여부에 대한 확인’을 상대가 직접 해 볼 행동으로 풀고 부탁의 존대를 지킨다.",
+      "change_ids": [
+        "C3"
+      ]
+    },
+    {
+      "rule_id": "R26",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R27",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R28",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R29",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R30",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R31",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R32",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    }
+  ],
+  "count_spaces": true,
+  "omissions": [],
+  "body": "처음 가게를 연 날과 마지막 장날, 두 대목의 시작 시각과 질문 문구를 보내 드렸습니다. 그 시각에 맞춰 재생기의 바로가기 버튼을 연결해 주셔서 감사합니다.\n\n안내지에 넣을 시각이 버튼을 눌렀을 때 들리는 대목과 맞는지 봐 주실 수 있을까요?",
+  "body_sha256": "54656acb8f112f160338a1fd40dcbb5155a9ea815e50a8d0da2b13cb00c11bd5",
+  "reported_count": 135,
+  "pins": [
+    {
+      "id": "P1",
+      "start": 0,
+      "end": 9,
+      "text": "첫 가게를 연 날",
+      "draft_sha256": "2cb69cefa866e267903c9880aef6b9fb4b47702293dc15fb59d6ac79b7e5bd10"
+    }
+  ],
+  "selected_change_ids": [
+    "C2",
+    "C3"
+  ]
+}

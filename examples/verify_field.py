@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 
+from seme.scenarios import scenario
+
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
 SKILLS = ROOT / "skills"
@@ -72,14 +74,41 @@ def writing(tmp):
     return result
 
 
+def check_selections(tmp):
+    original = D / "packet.json"
+    frozen = original.read_bytes()
+    clean = (D / "cli-approved.txt").read_bytes()
+    draft = (D / "source.txt").read_bytes()
+    tool = SKILLS / "dint/tools/polish.py"
+    for keep, expected, body in [
+        (["C2"], 0, clean), (["C1"], 2, b""), (["C1", "C2"], 2, b""),
+        ([], 0, draft), (["C2"], 0, clean), ([], 0, draft)
+    ]:
+        code, output, error = run(tool, original, "--keep", *keep, "--body-only")
+        assert (code, output, bool(error)) == (expected, body, bool(expected)), keep
+        code, output, _ = run(tool, original, "--keep", *keep)
+        review = json.loads(output)
+        assert code == review["exit"] == expected
+        assert [c["id"] for c in review["choices"] if c["selected"]] == keep
+        assert review.get("verified_body", "").encode() == body
+    assert original.read_bytes() == frozen
+    stale = load(original)
+    stale["body_sha256"] = "0" * 64
+    write(tmp / "stale.json", stale)
+    assert run(tool, tmp / "stale.json", "--keep", "--body-only")[:2] == (1, b"")
+    assert run(tool, original, "--keep", "C9", "--body-only")[:2] == (2, b"")
+    code, out, _ = run(SKILLS / "dint/tools/revert.py", D / "conservative-packet.json",
+                       D / "cli-approved.txt", "C1", "--output", tmp / "restored.txt")
+    assert code == json.loads(out)["exit"] == 0 and (tmp / "restored.txt").read_bytes() == draft
+    print("Dint selection: C2=0, C1=2, both=2, original=0; approved bytes and single revert match")
+
+
 def knowledge(tmp):
     model=load(S/"model.json")
     raw=dict(line.split(" | ",1) for line in (S/"source.txt").read_text().splitlines()[1:])
     raw["X1"]="추가 기록에서는 짧은 편집본을 봄 청음회 재생 후보에서 제외했다고 명시했다."
-    versions={"main":model,"draft":copy.deepcopy(model),"conflict":copy.deepcopy(model)}
+    versions={"main":model,"draft":copy.deepcopy(model),"conflict":scenario(model, "conflict")}
     versions["draft"]["rules"]["R1"]["confirmed"]=False
-    versions["conflict"]["sources"]["X1"]={"quote":raw["X1"],"locator":"대조 자료 X1","confirmed":True}
-    versions["conflict"]["facts"]["N1"]=dict(s="short",p="eligible",o="spring",value=False,source="X1",confirmed=True)
     for version,m in versions.items():
         path=tmp/(version+".json")
         write(path,m)
@@ -101,8 +130,7 @@ def knowledge(tmp):
                 "대조 자료 X1" if c["source"]=="X1" else "운영 메모 "+c["source"]) for c in citations)
         )
         results.append({"label":label,"command":cmd,"matches":matches,"result":data})
-    corrupt=copy.deepcopy(model)
-    corrupt["facts"]["F4"]["o"]="fall"
+    corrupt=scenario(model, "f4-fall")
     path=tmp/"contradicts-the-source.json"
     write(path,corrupt)
     v,vo,_=run(SKILLS/"seme/scripts/model.py",path,"validate")
@@ -114,6 +142,19 @@ def knowledge(tmp):
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
+        code, _, err = run(BASE / "test_dint_workshop.py")
+        assert code == 0, err.decode()
+        print("Dint workshop: native counts, shared project packets and copy gate")
+        code, _, err = run(BASE / "test_dint_pins.py")
+        assert code == 0, err.decode()
+        print("Dint pins: document scope, overlap, release, rebind and verified export")
+        code, out, err = run(BASE / "test_seme_review.py")
+        assert code == 0, err.decode()
+        print(out.decode().strip())
+        code, _, err = run(BASE / "test_seme_compare.py")
+        assert code == 0, err.decode()
+        print("Seme comparison: registered questions, evidence, order, stale review and new-file export")
+        check_selections(tmp)
         results={
                  "dint":writing(tmp),"seme":knowledge(tmp)}
 

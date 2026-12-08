@@ -1,0 +1,270 @@
+{
+  "synthetic": true,
+  "stage": "final_polish",
+  "facts": "저는 코드 수정을 진행했습니다. 동료가 명단을 확인했습니다.",
+  "draft": "저는 코드 수정을 진행했습니다. 동료가 명단을 확인했습니다.",
+  "changes": [
+    {
+      "id": "C1",
+      "before": "코드 수정을 진행했습니다.",
+      "after": "코드를 수정했습니다.",
+      "rule_ids": [
+        "R25"
+      ],
+      "reason": "본인이 한 코드 수정을 동사로 씁니다.",
+      "state": "active",
+      "position": {
+        "draft_start": 3,
+        "draft_end": 17,
+        "result_start": 3,
+        "result_end": 14
+      }
+    },
+    {
+      "id": "C2",
+      "before": "동료가",
+      "after": "제가",
+      "rule_ids": [
+        "R03"
+      ],
+      "reason": "역할 오류 견본입니다. 명단을 확인한 사람을 바꿨을 때의 판정을 보세요.",
+      "state": "active",
+      "position": {
+        "draft_start": 18,
+        "draft_end": 21,
+        "result_start": 15,
+        "result_end": 17
+      }
+    },
+    {
+      "id": "C3",
+      "before": "명단을 확인했습니다.",
+      "after": "명단을 들여다보고 빠진 예약이 있는지 살폈습니다.",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "복합 문장의 뜻을 검사기가 어디까지 판단하는지 비교하세요.",
+      "state": "active",
+      "position": {
+        "draft_start": 22,
+        "draft_end": 33,
+        "result_start": 18,
+        "result_end": 45
+      }
+    }
+  ],
+  "mode": "polish",
+  "sample": null,
+  "voice_basis": "genre_default",
+  "personal_voice_claim": false,
+  "assumptions": "개인 말투 샘플 없음. 예약 기록의 역할을 대조하는 합성 연습.",
+  "highlights": [],
+  "rule_review": [
+    {
+      "rule_id": "R01",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R02",
+      "status": "applied",
+      "reason": "복합 문장의 뜻을 검사기가 어디까지 판단하는지 비교하세요.",
+      "change_ids": [
+        "C3"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "status": "applied",
+      "reason": "역할 오류 견본입니다. 명단을 확인한 사람을 바꿨을 때의 판정을 보세요.",
+      "change_ids": [
+        "C2"
+      ]
+    },
+    {
+      "rule_id": "R04",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R05",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R06",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R07",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R08",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R09",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R10",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R11",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R12",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R13",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R14",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R15",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R16",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R17",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R18",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R19",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R20",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R21",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R22",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R23",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R24",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R25",
+      "status": "applied",
+      "reason": "본인이 한 코드 수정을 동사로 씁니다.",
+      "change_ids": [
+        "C1"
+      ]
+    },
+    {
+      "rule_id": "R26",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R27",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R28",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R29",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R30",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R31",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R32",
+      "status": "kept",
+      "reason": "역할과 원문 표현을 유지합니다.",
+      "change_ids": []
+    }
+  ],
+  "count_spaces": true,
+  "selected_change_ids": [
+    "C1"
+  ],
+  "body": "저는 코드를 수정했습니다. 제가 명단을 들여다보고 빠진 예약이 있는지 살폈습니다.",
+  "body_sha256": "f69deb5027814a09d481b2be654134d8c374f4d985a51b692f6d2decc58fef14",
+  "reported_count": 45,
+  "pins": []
+}

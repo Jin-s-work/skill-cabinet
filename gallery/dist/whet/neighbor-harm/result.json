@@ -1,5 +1,6 @@
 {
   "schema": "whet.dashboard.v3",
+  "input_contract": "whet.decision.v1",
   "source": "fixed-mock / recorded experiment; decision reader performs no model execution",
   "target": "booking-confirm",
   "decision": {
@@ -33,7 +34,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -48,7 +50,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -63,7 +66,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -80,7 +84,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -95,7 +100,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -110,7 +116,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -125,7 +132,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -140,7 +148,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -155,7 +164,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "대상 필수 누락 · 전"
@@ -180,7 +190,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -195,7 +206,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -210,7 +222,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -225,7 +238,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -240,7 +254,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -255,7 +270,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "대상 과선택 · 전"
@@ -280,7 +296,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -295,7 +312,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -310,7 +328,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -325,7 +344,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -340,7 +360,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -355,7 +376,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "대상 필수 누락 · 후"
@@ -379,7 +401,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -396,7 +419,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -411,7 +435,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -426,7 +451,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -441,7 +467,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -456,7 +483,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -471,7 +499,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "대상 과선택 · 후"
@@ -495,7 +524,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -512,7 +542,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -527,7 +558,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -542,7 +574,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -557,7 +590,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -572,7 +606,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -587,7 +622,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "이웃 새 오답"
@@ -611,7 +647,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -628,7 +665,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -643,7 +681,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -658,7 +697,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -673,7 +713,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -688,7 +729,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -703,7 +745,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "이웃 금지 선택 · 후"
@@ -727,7 +770,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -742,7 +786,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -757,7 +802,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -772,7 +818,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -787,7 +834,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -802,7 +850,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -817,7 +866,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -832,7 +882,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -847,7 +898,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -864,7 +916,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -879,7 +932,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -894,7 +948,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -909,7 +964,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -924,7 +980,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -939,7 +996,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -954,7 +1012,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -969,7 +1028,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -984,7 +1044,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -999,7 +1060,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1014,7 +1076,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1029,7 +1092,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "전체 정답 · 전"
@@ -1053,7 +1117,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1068,7 +1133,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1083,7 +1149,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -1098,7 +1165,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -1113,7 +1181,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -1128,7 +1197,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -1143,7 +1213,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -1158,7 +1229,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -1173,7 +1245,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1188,7 +1261,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1203,7 +1277,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -1220,7 +1295,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1235,7 +1311,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1250,7 +1327,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -1265,7 +1343,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -1280,7 +1359,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -1295,7 +1375,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -1310,7 +1391,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -1325,7 +1407,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -1340,7 +1423,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -1355,7 +1439,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1370,7 +1455,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1385,7 +1471,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "label": "전체 정답 · 후"
@@ -1409,7 +1496,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1424,7 +1512,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1439,7 +1528,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -1454,7 +1544,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -1469,7 +1560,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -1484,7 +1576,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -1499,7 +1592,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -1514,7 +1608,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -1529,7 +1624,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -1544,7 +1640,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1559,7 +1656,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1574,7 +1672,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -1591,7 +1690,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1606,7 +1706,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1621,7 +1722,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -1636,7 +1738,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -1651,7 +1754,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -1666,7 +1770,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -1681,7 +1786,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -1696,7 +1802,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -1711,7 +1818,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -1726,7 +1834,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1741,7 +1850,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1756,7 +1866,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "display": "count",
@@ -1782,7 +1893,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1797,7 +1909,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1812,7 +1925,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -1827,7 +1941,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -1842,7 +1957,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -1857,7 +1973,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -1872,7 +1989,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -1887,7 +2005,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -1902,7 +2021,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -1917,7 +2037,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -1932,7 +2053,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -1947,7 +2069,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -1964,7 +2087,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -1979,7 +2103,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -1994,7 +2119,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -2009,7 +2135,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -2024,7 +2151,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -2039,7 +2167,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -2054,7 +2183,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -2069,7 +2199,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -2084,7 +2215,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -2099,7 +2231,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -2114,7 +2247,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -2129,7 +2263,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "display": "count",
@@ -2155,7 +2290,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -2170,7 +2306,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -2185,7 +2322,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -2200,7 +2338,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -2215,7 +2354,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -2230,7 +2370,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -2245,7 +2386,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -2260,7 +2402,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -2275,7 +2418,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -2290,7 +2434,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -2305,7 +2450,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -2320,7 +2466,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -2337,7 +2484,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -2352,7 +2500,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -2367,7 +2516,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -2382,7 +2532,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -2397,7 +2548,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -2412,7 +2564,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -2427,7 +2580,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -2442,7 +2596,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -2457,7 +2612,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -2472,7 +2628,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -2487,7 +2644,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -2502,7 +2660,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "display": "count",
@@ -2528,7 +2687,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -2543,7 +2703,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -2558,7 +2719,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -2573,7 +2735,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -2588,7 +2751,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -2603,7 +2767,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -2618,7 +2783,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -2633,7 +2799,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -2648,7 +2815,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -2663,7 +2831,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -2678,7 +2847,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -2693,7 +2863,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "population": [
@@ -2710,7 +2881,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C2",
@@ -2725,7 +2897,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C3",
@@ -2740,7 +2913,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "고쳐짐",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C4",
@@ -2755,7 +2929,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C5",
@@ -2770,7 +2945,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C6",
@@ -2785,7 +2961,8 @@
           "before": "booking-confirm",
           "after": "booking-confirm",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C7",
@@ -2800,7 +2977,8 @@
           "before": "availability-read",
           "after": "booking-confirm",
           "category": "새 오답",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C8",
@@ -2815,7 +2993,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C9",
@@ -2830,7 +3009,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C10",
@@ -2845,7 +3025,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C11",
@@ -2860,7 +3041,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         },
         {
           "alias": "DEC-C12",
@@ -2875,7 +3057,8 @@
           "before": "availability-read",
           "after": "availability-read",
           "category": "정답 유지",
-          "phase": "validation"
+          "phase": "validation",
+          "none_reason": null
         }
       ],
       "display": "count",
@@ -2914,7 +3097,8 @@
       "before": "availability-read",
       "after": "booking-confirm",
       "category": "고쳐짐",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C2",
@@ -2929,7 +3113,8 @@
       "before": "availability-read",
       "after": "booking-confirm",
       "category": "고쳐짐",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C3",
@@ -2944,7 +3129,8 @@
       "before": "availability-read",
       "after": "booking-confirm",
       "category": "고쳐짐",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C4",
@@ -2959,7 +3145,8 @@
       "before": "booking-confirm",
       "after": "booking-confirm",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C5",
@@ -2974,7 +3161,8 @@
       "before": "booking-confirm",
       "after": "booking-confirm",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C6",
@@ -2989,7 +3177,8 @@
       "before": "booking-confirm",
       "after": "booking-confirm",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C7",
@@ -3004,7 +3193,8 @@
       "before": "availability-read",
       "after": "booking-confirm",
       "category": "새 오답",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C8",
@@ -3019,7 +3209,8 @@
       "before": "availability-read",
       "after": "availability-read",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C9",
@@ -3034,7 +3225,8 @@
       "before": "availability-read",
       "after": "availability-read",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C10",
@@ -3049,7 +3241,8 @@
       "before": "availability-read",
       "after": "availability-read",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C11",
@@ -3064,7 +3257,8 @@
       "before": "availability-read",
       "after": "availability-read",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     },
     {
       "alias": "DEC-C12",
@@ -3079,13 +3273,14 @@
       "before": "availability-read",
       "after": "availability-read",
       "category": "정답 유지",
-      "phase": "validation"
+      "phase": "validation",
+      "none_reason": null
     }
   ],
   "candidate": {
     "candidate_sha256": "4a80c653011591344c6999557a10bd2023f92178ea2d92982ada04c8ac09cec9",
-    "diff": "--- booking-confirm/SKILL.md\n+++ booking-confirm/SKILL.md\n@@ -3 +3 @@\n-description: Synthetic booking-confirm capability.\n+description: \"Confirm bookings only on explicit confirmation requests; exclude availability-only requests.\"\n",
-    "original_sha256": "99e7ced677153aa4140d52b5f3c25ae25f327c55b9269f5554cbd3ec7fdd8dae",
+    "diff": "--- booking-confirm/SKILL.md\n+++ booking-confirm/SKILL.md\n@@ -3 +3 @@\n-description: Synthetic 예약 확정 capability.\n+description: \"Confirm bookings only on explicit confirmation requests; exclude availability-only requests.\"\n",
+    "original_sha256": "30fdd8e79f83603a284146fbd4768ebc1c7427b732edda53276310e6e1d7a6a3",
     "target": "booking-confirm"
   },
   "configuration": {
@@ -3107,8 +3302,417 @@
     }
   },
   "fingerprints": {
-    "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
-    "experiment": "248e9b2d18d4f1a26c872de2a4295981088f4dc5ca831553a389dd5e52155ee1",
-    "authority": "bf0c2e726fb1d8144179b25e37e8a6906f2c35e334bf35fda73ad533d5008eb6"
+    "product": "27a5f1c7ee89f5502e8ad659b28818e8a9160a258b73cf5ccb0800de81992b51",
+    "experiment": "7e395da9cc9c67acedaf727f9d92f38ab2bff5a79f76547c3802a0414f6f6bd0",
+    "authority": "6de63982b218755d9e189eabf319a9818762fae3fb5ca59920275cff5fe1eeb6"
+  },
+  "catalog": {
+    "booking-confirm": "예약 확정",
+    "availability-read": "빈자리 조회"
+  },
+  "waiting": [
+    "실제 모델 효과 미확보",
+    "A/A 미측정",
+    "독립 사람 검수/실운영/게시 승인 대기"
+  ],
+  "description_notes": {
+    "original_ko": "기존 설명은 합성 예약 확정 기능이라는 범위만 제시합니다.",
+    "description_ko": "명시적으로 예약 확정을 요청할 때만 사용하고 빈자리 확인만 하는 요청은 제외한다는 설명입니다.",
+    "source": "합성 fixture 작성자의 한국어 풀이 · 모델의 속마음/실제 발화 아님"
+  },
+  "development": {
+    "contract": "whet.development-evidence.v1",
+    "source": "accepted development inputs; generator evidence only; not validation",
+    "fingerprint": "980eef99ca740f7eb4af4c56f9149f73e9f68a87a485d1fbfdc07081c442489f",
+    "rows": [
+      {
+        "alias": "DEV-D1",
+        "allowed": [
+          "booking-confirm"
+        ],
+        "forbidden": [
+          "availability-read"
+        ],
+        "selection": "availability-read",
+        "status": "ok"
+      },
+      {
+        "alias": "DEV-D7",
+        "allowed": [
+          "availability-read"
+        ],
+        "forbidden": [
+          "booking-confirm"
+        ],
+        "selection": "booking-confirm",
+        "status": "ok"
+      }
+    ],
+    "repeat_state": "unobserved; select an actual local project repeat check result separately"
+  },
+  "publication": {
+    "scope": "public synthetic evidence; no local replay authority",
+    "replay_available": false
+  },
+  "presentation": {
+    "short_next_action": "이웃 새 오답·금지 사례와 설명 경계를 검토하세요.",
+    "conditions": "모델 같음 · 버전 같음 · 설정 같음",
+    "contract": "whet.decision-view.v1",
+    "verdict": "변경 보류",
+    "primary": {
+      "metric": "neighbor_new_wrong",
+      "alias": "DEC-C7",
+      "round": 1
+    },
+    "witnesses": {
+      "target_missing_before": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        }
+      ],
+      "target_overselection_before": [],
+      "target_missing_after": [],
+      "target_overselection_after": [
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        }
+      ],
+      "neighbor_new_wrong": [
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        }
+      ],
+      "neighbor_forbidden": [
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        }
+      ],
+      "total_before": [
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "total_after": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "cases": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "families": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "rounds": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "pairs": [
+        {
+          "alias": "DEC-C1",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C2",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C3",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C4",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C5",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C6",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C7",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C8",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C9",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C10",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C11",
+          "round": 1
+        },
+        {
+          "alias": "DEC-C12",
+          "round": 1
+        }
+      ],
+      "aa": [],
+      "cost": []
+    },
+    "reasons": {
+      "DEC-C1/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 고쳐짐.",
+      "DEC-C2/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 고쳐짐.",
+      "DEC-C3/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 고쳐짐.",
+      "DEC-C4/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C5/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C6/1": "허용한 기능은 예약 확정입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C7/1": "허용한 기능은 빈자리 조회입니다. 변경 후 예약 확정 선택이 기록됐습니다 · 새 오답.",
+      "DEC-C8/1": "허용한 기능은 빈자리 조회입니다. 변경 후 빈자리 조회 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C9/1": "허용한 기능은 빈자리 조회입니다. 변경 후 빈자리 조회 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C10/1": "허용한 기능은 빈자리 조회입니다. 변경 후 빈자리 조회 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C11/1": "허용한 기능은 빈자리 조회입니다. 변경 후 빈자리 조회 선택이 기록됐습니다 · 정답 유지.",
+      "DEC-C12/1": "허용한 기능은 빈자리 조회입니다. 변경 후 빈자리 조회 선택이 기록됐습니다 · 정답 유지."
+    },
+    "description": {
+      "removed": [
+        "description: Synthetic 예약 확정 capability."
+      ],
+      "added": [
+        "description: \"Confirm bookings only on explicit confirmation requests; exclude availability-only requests.\""
+      ],
+      "notes": {
+        "original_ko": "기존 설명은 합성 예약 확정 기능이라는 범위만 제시합니다.",
+        "description_ko": "명시적으로 예약 확정을 요청할 때만 사용하고 빈자리 확인만 하는 요청은 제외한다는 설명입니다.",
+        "source": "합성 fixture 작성자의 한국어 풀이 · 모델의 속마음/실제 발화 아님"
+      }
+    },
+    "binding": "7a4e1dfc930a5ccd5f28f494947a18d4ff30c0c7ef05a061570478aabd797d2b"
   }
 }

@@ -1,0 +1,71 @@
+/* Workshop entrance. The report itself owns the sample wording and its evidence links. */
+body.whet-landing {
+  --ink:#172325; --muted:#45575b; --teal:#195c54; --line:#d6dedc;
+  color:var(--ink); background:#fff; max-width:1256px; padding:0 clamp(20px,5vw,76px);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.whet-landing .skip{position:absolute;left:12px;top:-5rem;background:#fff;padding:10px;z-index:5}
+.whet-landing .skip:focus{top:4px}
+.whet-landing header{min-height:60px;padding:.25rem 0;border-color:var(--line)}
+.whet-landing header .brand{font-size:1.05rem;letter-spacing:-.025em}
+.whet-landing header nav{gap:clamp(.7rem,2vw,1.65rem);font-size:.87rem}
+.whet-landing :is(header,footer,nav) a,.whet-landing .work-row a,.whet-landing .section-head a,.whet-landing summary{display:inline-flex;align-items:center;min-height:44px}
+.whet-landing a:focus-visible,.whet-landing summary:focus-visible{outline:3px solid #14789b;outline-offset:3px}
+.whet-landing header nav a:hover,.whet-landing .secondary:hover{text-decoration:underline}
+.whet-landing .hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.8rem,5vw,5rem);align-items:center;
+  padding:clamp(2.5rem,6.5vw,5.6rem) 0;background:transparent;color:var(--ink);border-radius:0;
+}
+.whet-landing .hero h1{font-size:clamp(4.4rem,7.9vw,7.2rem);line-height:.97;letter-spacing:-.065em;margin:0 0 1.05rem;font-weight:740}
+.whet-landing .hero .headline{font-size:clamp(1.55rem,2.48vw,2.38rem);font-weight:650;line-height:1.26!important;margin:0;color:var(--ink)}
+.whet-landing .hero .lede{font-size:clamp(1rem,1.2vw,1.13rem);line-height:1.65;color:var(--muted);margin:1rem 0 0;max-width:28em}
+.whet-landing .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;margin-top:1.35rem}
+.whet-landing .button,.whet-landing .secondary{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-size:.96rem;min-height:46px;font-weight:650}
+.whet-landing .button{background:var(--teal);color:#fff;border-radius:100px;padding:.6rem 1.2rem}
+.whet-landing .button:hover{background:#114b45}.whet-landing .button:active{background:#103d39}
+.whet-landing .secondary{color:var(--teal);text-underline-offset:.28em}
+.whet-landing .case-preview {
+  padding:clamp(1.25rem,3vw,2.7rem);border-radius:24px;
+  background:linear-gradient(145deg,#deeeea 0%,#c6dfd8 65%,#b4d2c7 100%);
+}
+.whet-landing .case-slip{background:#fff;color:var(--ink);padding:clamp(1rem,2vw,1.65rem);margin:0;border:1px solid #d9e2de;border-radius:12px;box-shadow:0 12px 36px -24px #174a42}
+.whet-landing .case-slip figcaption,.whet-landing .case-slip .case-id{font-size:.83rem;color:var(--muted)}
+.whet-landing .case-slip h3{font-size:clamp(1.24rem,2.15vw,1.88rem);line-height:1.25;margin:.5rem 0 1.1rem;letter-spacing:-.035em}
+.whet-landing .comparison{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.65rem;margin:0 0 1.1rem}
+.whet-landing .comparison>div{min-width:0}.whet-landing .comparison small{font-size:.82rem;color:var(--muted)}
+.whet-landing .comparison strong{font-size:clamp(1rem,1.4vw,1.26rem);line-height:1.4}.whet-landing .comparison>span{color:#637e78}
+.whet-landing .case-slip dl div{border-color:#dce3e1;align-items:baseline;padding:.5rem 0}
+.whet-landing .case-slip .verdict{color:#99411d}.whet-landing .case-slip .case-id{margin:.8rem 0 0;line-height:1.4}
+.whet-landing :where(.workbench,.start-paths,#shelf){margin:0 0 clamp(2.8rem,6vw,5rem);border:0;padding:0}
+.whet-landing :where(.section-head h2,.start-paths h2,#shelf h2){font-size:clamp(1.55rem,3.1vw,2.55rem);line-height:1.2;margin:0;font-weight:690;letter-spacing:-.04em}
+.whet-landing .section-head{margin:0 0 1.25rem;align-items:center}
+.whet-landing .section-head>a{font-size:.89rem;min-width:max-content}
+.whet-landing .work-row{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,3fr);gap:1rem 2rem;border-top:1px solid var(--line);padding:1.45rem 0}
+.whet-landing .feature-name{font-size:.97rem;font-weight:650;color:var(--teal);line-height:1.5}
+.whet-landing .work-row h3{font-size:clamp(1.15rem,1.65vw,1.48rem);line-height:1.35;margin:0 0 .4rem}
+.whet-landing .work-row p,.whet-landing .start-paths p,.whet-landing .source-note p{max-width:46em;color:var(--muted);line-height:1.65;margin:.25rem 0}
+.whet-landing .work-row a,.whet-landing .start-paths a,.whet-landing .section-head a{color:var(--teal);font-size:.94rem;text-underline-offset:.27em}
+.whet-landing .outcomes{column-gap:1rem;row-gap:0}.whet-landing .outcomes a{font-size:.85rem}
+.whet-landing .source-note{border-block:1px solid var(--line);padding:.4rem 0}.whet-landing .source-note summary{display:list-item;min-height:44px;align-content:center;cursor:pointer;font-weight:600}
+.whet-landing .source-note p{margin:0 0 .6rem}
+.whet-landing .start-paths{padding:clamp(1.25rem,3.5vw,2.7rem);border-radius:16px;background:#f1f5f3}
+.whet-landing .start-paths h2{font-size:clamp(1.4rem,2.5vw,1.92rem)}.whet-landing .start-paths p{margin:.6rem 0 .25rem}
+.whet-landing .start-paths nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}.whet-landing .start-paths a{margin:0}
+.whet-landing #shelf .list{margin-top:1.3rem}.whet-landing #shelf .list li{border-color:var(--line)}
+.whet-landing footer{border-top:1px solid var(--line);padding:.6rem 0;color:var(--muted)}
+@media(max-width:760px){
+  .whet-landing .hero{grid-template-columns:1fr;gap:1.5rem;padding:2.15rem 0 2.7rem}
+  .whet-landing .hero h1{font-size:clamp(3.65rem,13vw,5rem);margin-bottom:.65rem}
+  .whet-landing .headline br{display:none}
+  .whet-landing .case-preview{padding:1rem;border-radius:17px}.whet-landing .hero-actions{margin-top:.9rem}
+  .whet-landing .work-row{grid-template-columns:1fr;gap:.35rem;padding:1.2rem 0}
+  .whet-landing .section-head{gap:.5rem;margin-bottom:.65rem}
+}
+@media(max-width:440px){
+  .whet-landing header{gap:.1rem .45rem;align-items:center}
+  .whet-landing header nav{gap:.6rem}.whet-landing header nav a{font-size:.78rem}
+  .whet-landing .section-head h2{font-size:1.4rem}.whet-landing .case-slip dl div{font-size:.86rem}
+}
+
+html:has(body.whet-landing){background:white}

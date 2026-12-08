@@ -1,13 +1,13 @@
 // Add a concept by describing one pain, its inputs, and a checkable result.
 const CATALOG = [
-  {id:'anmok', aliases:['weft'], name:'안목', area:'디자인', state:'idea', brand:'안목', symbol:'◉', theme:'mint',
-   pain:'화면에서 먼저 보여야 할 판단을 고릅니다.', lead:'화면의 쓰임에서 형태를 고르는 에이전트 스킬입니다. 시각 다듬기·새 설계·리뷰에 사용합니다. 현재는 로컬 검증 후보입니다.',
-   input:'화면의 사용자·첫 결정·실제 콘텐츠', output:'목적에 맞춘 구조와 선택 근거', steps:['첫 결정 확인','관계에 맞는 구조 비교','첫 조작 검증']},
+  {id:'anmok', aliases:['weft'], name:'안목 · 한국어 화면 다듬기', area:'디자인', state:'live', brand:'안목', symbol:'◉', theme:'mint',
+   pain:'내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다.', lead:'서점 화면 전후를 보고, 내 프로젝트에서는 한국어 화면 파일과 사용자의 첫 행동을 지정해 수정본을 받으세요.',
+   input:'화면 파일과 첫 행동 또는 리뷰할 캡처', output:'수정본이나 diff와 전후 검증 · 캡처는 리뷰', steps:['첫 행동 확인','화면 수정','전후 검증']},
   {id:'whet', name:'Whet', area:'AI · 개발', state:'live', brand:'Whet', symbol:'↗', theme:'blue',
    pain:'전후 선택을 채점하고, 점수가 변한 원인과 호출·비용 기록을 함께 검토합니다.', lead:'스킬 설명을 바꾼 뒤 새로 틀린 요청을 찾습니다. 아래 데모에서 보류와 통과를 비교하거나, 기능 안내에서 정답표 진단·공유 카드·사용 보고서·변경 승인 절차를 살펴보세요.',
    input:'스킬 목록·사례별 허용 답·전후 선택 기록', output:'새 오답과 보류 이유', steps:['선택 비교','허용 답 대조','변경 판정']},
-  {id:'hunchrun', name:'HunchRun', area:'AI · 개발', state:'live', brand:'HunchRun', symbol:'?', theme:'violet',
-   pain:'판정을 먼저 예측하고 이유를 써 본 뒤, 내 첫 답과 실제 결과를 대조합니다.', lead:'AI가 만든 스킬을 인수하거나 코드 리뷰를 준비할 때 사용하세요. 웹에서는 03번의 첫 이유에 전후 근거가 있는지 즉시 확인하고, 10번과 허용 답을 바꾼 변형으로 이어갑니다. Hermes에서는 힌트·첫 답 이력을 보존한 채 처음 보는 사례로 독립시험을 봅니다.',
+  {id:'ganum', name:'Ganum', area:'AI · 개발', state:'live', brand:'Ganum', symbol:'?', theme:'violet',
+   pain:'판정을 먼저 예측하고 이유를 써 본 뒤, 내 첫 답과 실제 결과를 대조합니다.', lead:'Ganum은 실행 결과를 예측하는 연습입니다. 팀에서 가져온 사례나 공개 문제로 내 첫 이유를 판정과 대조해 보세요.',
    input:'요청의 허용 답과 전후 선택', output:'내 첫 예측과 판정 근거', steps:['예측하기','이유 쓰기','판정 대조']},
   {id:'csv', name:'CSV 보내기 전 점검', area:'데이터', state:'live', brand:'Cell check', symbol:'▦', theme:'green',
    pain:'보내 준 주문번호에서 첫 자리 0이 사라졌다면?', lead:'스프레드시트에서 다르게 읽힐 수 있는 셀을 미리 찾습니다.',

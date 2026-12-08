@@ -1,0 +1,305 @@
+{
+  "synthetic": true,
+  "stage": "final_polish",
+  "mode": "polish",
+  "facts": "내가 시장 상인의 인터뷰 녹취를 읽고 첫 가게를 연 날과 마지막 장날 이야기를 전시에서 들려줄 대목으로 골랐다.\n안내지에 인터뷰 전문을 싣는 방법도 있었다. 관람객이 녹음을 처음부터 듣지 않고 원하는 대목을 찾아 들을 수 있도록, 내가 질문과 재생 시각을 싣기로 했다.\n나는 음원을 들으며 두 대목의 시작 시각을 적고 안내지에 쓸 질문 문구를 써서 동료에게 건넸다.\n동료가 재생기에 바로가기 버튼을 만들고, 내가 적어 준 시각에 각각 연결했다.\n관람객이 버튼을 얼마나 썼는지, 원하는 대목을 찾았는지는 조사하지 않았다.",
+  "draft": "나는 전시에서 들려줄 대목을 골랐다. 첫 가게를 연 날과 마지막 장날이었다. 관람객이 녹음을 처음부터 듣지 않고 원하는 대목을 골라 들을 수 있으면 좋겠다 싶었다. 그래서 안내지에는 질문과 재생 시각을 넣기로 결정했다. 내가 두 대목의 시작 시각과 질문을 건넸고, 재생기 버튼을 만들어 그 시각에 연결한 건 동료였다. 관람객이 원하는 대목을 찾았는지에 대해서는 아직 조사를 하지 않았다.",
+  "changes": [
+    {
+      "id": "C1",
+      "before": "관람객이 녹음을 처음부터 듣지 않고 원하는 대목을 골라 들을 수 있으면 좋겠다 싶었다.",
+      "after": "관람객이 듣고 싶은 대목부터 들으면 좋겠다고 생각했다.",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "편집 의도를 풀어 쓴 문장을 제안한다.",
+      "position": {
+        "draft_start": 43,
+        "draft_end": 91,
+        "result_start": 43,
+        "result_end": 73
+      },
+      "state": "active"
+    },
+    {
+      "id": "C2",
+      "before": "넣기로 결정했다.",
+      "after": "넣기로 했다.",
+      "rule_ids": [
+        "R26"
+      ],
+      "reason": "결정의 뜻이 겹치는 곳을 줄인다.",
+      "position": {
+        "draft_start": 113,
+        "draft_end": 122,
+        "result_start": 95,
+        "result_end": 102
+      },
+      "state": "active"
+    },
+    {
+      "id": "C3",
+      "before": "연결한 건 동료였다.",
+      "after": "연결한 사람은 동료였다.",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "동료가 한 일은 유지하고 회고의 말맛을 비교한다.",
+      "position": {
+        "draft_start": 166,
+        "draft_end": 177,
+        "result_start": 146,
+        "result_end": 159
+      },
+      "state": "active"
+    },
+    {
+      "id": "C4",
+      "before": "관람객이 원하는 대목을 찾았는지에 대해서는 아직 조사를 하지 않았다.",
+      "after": "관람객이 원하는 대목을 찾았는지는 아직 조사하지 않았다.",
+      "rule_ids": [
+        "R25"
+      ],
+      "reason": "조사하지 않았다는 의미와 시점을 유지하고 명사형을 풀어 쓴다.",
+      "position": {
+        "draft_start": 178,
+        "draft_end": 216,
+        "result_start": 160,
+        "result_end": 191
+      },
+      "state": "active"
+    }
+  ],
+  "highlights": [],
+  "sample": {
+    "synthetic": true,
+    "authorship": "user-synthetic",
+    "text": "우표는 색깔별로 정리했다. 서랍 하나면 충분했다."
+  },
+  "personal_voice_claim": false,
+  "voice_basis": "sample_style_only",
+  "assumptions": "합성 샘플의 짧은 평서형만 참고함.",
+  "rule_review": [
+    {
+      "rule_id": "R01",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R02",
+      "status": "applied",
+      "reason": "편집 의도를 풀어 쓴 문장을 제안한다. 동료가 한 일은 유지하고 회고의 말맛을 비교한다.",
+      "change_ids": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R04",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R05",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R06",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R07",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R08",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R09",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R10",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R11",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R12",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R13",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R14",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R15",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R16",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R17",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R18",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R19",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R20",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R21",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R22",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R23",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R24",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R25",
+      "status": "applied",
+      "reason": "조사하지 않았다는 의미와 시점을 유지하고 명사형을 풀어 쓴다.",
+      "change_ids": [
+        "C4"
+      ]
+    },
+    {
+      "rule_id": "R26",
+      "status": "applied",
+      "reason": "결정의 뜻이 겹치는 곳을 줄인다.",
+      "change_ids": [
+        "C2"
+      ]
+    },
+    {
+      "rule_id": "R27",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R28",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R29",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R30",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R31",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R32",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    }
+  ],
+  "count_spaces": true,
+  "omissions": [],
+  "style_features": {
+    "endings": "짧은 평서형 종결"
+  },
+  "body": "나는 전시에서 들려줄 대목을 골랐다. 첫 가게를 연 날과 마지막 장날이었다. 관람객이 듣고 싶은 대목부터 들으면 좋겠다고 생각했다. 그래서 안내지에는 질문과 재생 시각을 넣기로 했다. 내가 두 대목의 시작 시각과 질문을 건넸고, 재생기 버튼을 만들어 그 시각에 연결한 사람은 동료였다. 관람객이 원하는 대목을 찾았는지는 아직 조사하지 않았다.",
+  "body_sha256": "e7b4603881bc0534683decd47492db4140f5784a42c3e35bc8b3d55320850bca",
+  "reported_count": 191,
+  "pins": [
+    {
+      "id": "P1",
+      "start": 48,
+      "end": 62,
+      "text": "녹음을 처음부터 듣지 않고",
+      "draft_sha256": "4b1e2dce39166a87d62d7c4c269776c30dd111a529c846e4146bf910acbb0841"
+    }
+  ],
+  "selected_change_ids": [
+    "C2",
+    "C3",
+    "C4"
+  ]
+}

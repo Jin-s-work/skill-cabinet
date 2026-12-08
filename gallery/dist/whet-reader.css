@@ -1,0 +1,2 @@
+/* Reader focus and chooser coordinates must not inherit smooth scrolling. */
+html:has(.result-reader),html:has(.result-reader) body,.result-reader,.result-reader iframe{scroll-behavior:auto!important}

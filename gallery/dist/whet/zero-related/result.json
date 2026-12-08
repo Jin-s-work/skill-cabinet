@@ -1,5 +1,6 @@
 {
   "schema": "whet.dashboard.v3",
+  "input_contract": "whet.decision.v1",
   "source": "fixed-mock / recorded experiment; decision reader performs no model execution",
   "target": "booking-confirm",
   "decision": {
@@ -157,8 +158,67 @@
     "sides": {}
   },
   "fingerprints": {
-    "product": "9e8fc1435981f029825ee70dc3beb32c1018a6e845d3a9c4b342cb0760a87ed8",
-    "experiment": "4442a3963e3bf952b44a5078d4ba7258df0aace19e960d49142d6ff3a9483e41",
-    "authority": "978e2ef4f991fb3094c99682b762002792f74d0e6f09ee11d6bbcb72bac5d8e7"
+    "product": "27a5f1c7ee89f5502e8ad659b28818e8a9160a258b73cf5ccb0800de81992b51",
+    "experiment": "ff8cb69dfe613fd24cc1200ffcda42ab9be67edaf78d69fbf8dcef6ead2d61f0",
+    "authority": "f7a7c6ba51ccc3c8073aad484dde7658624c192b7c9d77c48846ed5a52326e3e"
+  },
+  "catalog": {
+    "booking-confirm": "예약 확정",
+    "availability-read": "빈자리 조회"
+  },
+  "waiting": [
+    "실제 모델 효과 미확보",
+    "A/A 미측정",
+    "독립 사람 검수/실운영/게시 승인 대기"
+  ],
+  "description_notes": {
+    "original_ko": "기존 설명은 합성 예약 확정 기능이라는 범위만 제시합니다.",
+    "description_ko": "명시적으로 예약 확정을 요청할 때만 사용하고 빈자리 확인만 하는 요청은 제외한다는 설명입니다.",
+    "source": "합성 fixture 작성자의 한국어 풀이 · 모델의 속마음/실제 발화 아님"
+  },
+  "development": {
+    "contract": "whet.development-evidence.v1",
+    "source": "accepted development inputs; generator evidence only; not validation",
+    "fingerprint": "90f6e456872ab555df6891d3b50b9b5f0e85f6a229da4a9503112d6d9f280c3f",
+    "rows": [],
+    "repeat_state": "unobserved; select an actual local project repeat check result separately"
+  },
+  "publication": {
+    "scope": "public synthetic evidence; no local replay authority",
+    "replay_available": false
+  },
+  "presentation": {
+    "short_next_action": "해당 개발 사례의 관련 오류를 확보하세요.",
+    "conditions": "전후 모델 설정 비교 미측정",
+    "contract": "whet.decision-view.v1",
+    "verdict": "근거 대기",
+    "primary": null,
+    "witnesses": {
+      "target_missing_before": [],
+      "target_missing_after": [],
+      "target_overselection_before": [],
+      "target_overselection_after": [],
+      "neighbor_new_wrong": [],
+      "neighbor_forbidden": [],
+      "total_before": [],
+      "total_after": [],
+      "cases": [],
+      "families": [],
+      "rounds": [],
+      "pairs": [],
+      "aa": [],
+      "cost": []
+    },
+    "reasons": {},
+    "description": {
+      "removed": [],
+      "added": [],
+      "notes": {
+        "original_ko": "기존 설명은 합성 예약 확정 기능이라는 범위만 제시합니다.",
+        "description_ko": "명시적으로 예약 확정을 요청할 때만 사용하고 빈자리 확인만 하는 요청은 제외한다는 설명입니다.",
+        "source": "합성 fixture 작성자의 한국어 풀이 · 모델의 속마음/실제 발화 아님"
+      }
+    },
+    "binding": "8511d6415c6b1884de6793898af1c13732316207d7f7dd7068e426422f571f2f"
   }
 }

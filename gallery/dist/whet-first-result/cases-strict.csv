@@ -1,0 +1,5 @@
+case_id,allowed,forbidden,none_reason,before,after
+receipt-1,receipt-read,,,receipt-read,expense-register
+receipt-2,expense-register,,,receipt-read,expense-register
+receipt-3,expense-register,,,receipt-read,expense-register
+receipt-4,receipt-read|expense-register,,,expense-register,receipt-read

@@ -55,6 +55,12 @@ def numbers(text):
     result=[]
     for m in re.finditer(r'\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)?\s*(?:'+UNIT+r')?|(?:'+ '|'.join(sorted(NATIVE,key=len,reverse=True))+r')\s*(?:'+UNIT+r')|하루|이틀|사흘|나흘',text):
         token=re.sub(r'\s','',m[0])
+        # In a modifier such as 연결한 건, 한 ends the preceding word and 건 means 것은.
+        # Keep compact counts and quantity prefixes (e.g. 총한 건), and compound numerals.
+        start = m.start()
+        if (token == '한건' and len(m[0]) > 2 and start and '가' <= text[start - 1] <= '힣'
+                and not re.search(r'(?<![가-힣])(?:총|단|약|각)$', text[max(0, start - 2):start])):
+            continue
         if token in ('하루','이틀','사흘','나흘'):token=str(('하루','이틀','사흘','나흘').index(token)+1)+'일'
         for word in sorted(NATIVE,key=len,reverse=True):
             if token.startswith(word):token=str(NATIVE[word])+token[len(word):];break

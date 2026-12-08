@@ -1,0 +1,280 @@
+{
+  "synthetic": true,
+  "stage": "final_polish",
+  "mode": "polish",
+  "facts": "내가 테스트용 예약 파일을 두 번 올려 봤더니 같은 예약이 명단에 두 줄 생겼다.\n이름이 같은 예약자가 있어서 이름으로 중복을 가리면 서로 다른 예약이 빠질 수 있었다. 중복 비교 기준은 내가 예약번호로 정했다.\n이미 등록된 예약번호가 나오면 그 행을 건너뛰도록 내가 명단을 불러오는 코드를 고쳤다.\n동료는 이름이 같고 예약번호가 다른 두 건을 파일에 넣어 시험했다. 불러온 명단에 두 예약이 다 남는 것을 동료가 확인했다.\n운영 중에 중복 예약이 얼마나 줄었는지는 집계하지 않았다.",
+  "draft": "같은 파일을 두 번 올렸더니 예약 하나가 두 줄이 됐다. 나는 예약번호를 기준으로 삼기로 결정을 내렸다. 이름으로 걸러내면 동명이인의 예약까지 빠질 수 있었다. 코드는 내가 고쳤다. 이미 등록된 번호는 건너뛰게 했다. 동료는 이름이 같고 번호가 다른 두 건으로 시험했다. 두 예약이 다 남는 건 동료가 확인했다. 운영 중에 중복 예약이 얼마나 줄었는지는 집계하지 않았다.",
+  "changes": [
+    {
+      "id": "C1",
+      "before": "예약번호를 기준으로 삼기로 결정을 내렸다.",
+      "after": "예약번호를 기준으로 삼기로 했다.",
+      "rule_ids": [
+        "R26"
+      ],
+      "reason": "‘삼기로’에 들어 있는 결정의 뜻을 한 번만 쓴다.",
+      "position": {
+        "draft_start": 35,
+        "draft_end": 58,
+        "result_start": 35,
+        "result_end": 53
+      },
+      "state": "active"
+    },
+    {
+      "id": "C2",
+      "before": "건너뛰게",
+      "after": "건너뛰도록",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "원래 회고의 짧은 말맛과 문어적인 표현을 비교한다.",
+      "position": {
+        "draft_start": 113,
+        "draft_end": 117,
+        "result_start": 108,
+        "result_end": 113
+      },
+      "state": "active"
+    },
+    {
+      "id": "C3",
+      "before": "두 예약이 다 남는 건 동료가 확인했다.",
+      "after": "동료가 두 예약이 다 남는 것을 확인했다.",
+      "rule_ids": [
+        "R05"
+      ],
+      "reason": "확인한 사람을 앞에 놓을 수 있지만 원래의 문장 끝 강조도 의미가 있다.",
+      "position": {
+        "draft_start": 152,
+        "draft_end": 174,
+        "result_start": 148,
+        "result_end": 171
+      },
+      "state": "active"
+    }
+  ],
+  "highlights": [],
+  "sample": null,
+  "personal_voice_claim": false,
+  "voice_basis": "genre_default",
+  "assumptions": "개인 말투 샘플 없음. 합성 초안의 원래 격식을 따른다.",
+  "rule_review": [
+    {
+      "rule_id": "R01",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R02",
+      "status": "applied",
+      "reason": "원래 회고의 짧은 말맛과 문어적인 표현을 비교한다.",
+      "change_ids": [
+        "C2"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R04",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R05",
+      "status": "applied",
+      "reason": "확인한 사람을 앞에 놓을 수 있지만 원래의 문장 끝 강조도 의미가 있다.",
+      "change_ids": [
+        "C3"
+      ]
+    },
+    {
+      "rule_id": "R06",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R07",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R08",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R09",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R10",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R11",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R12",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R13",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R14",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R15",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R16",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R17",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R18",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R19",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R20",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R21",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R22",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R23",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R24",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R25",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R26",
+      "status": "applied",
+      "reason": "‘삼기로’에 들어 있는 결정의 뜻을 한 번만 쓴다.",
+      "change_ids": [
+        "C1"
+      ]
+    },
+    {
+      "rule_id": "R27",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R28",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R29",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R30",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R31",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    },
+    {
+      "rule_id": "R32",
+      "status": "kept",
+      "reason": "이 규칙으로 고칠 곳은 없어 초안의 표현을 유지한다.",
+      "change_ids": []
+    }
+  ],
+  "count_spaces": true,
+  "omissions": [],
+  "body": "같은 파일을 두 번 올렸더니 예약 하나가 두 줄이 됐다. 나는 예약번호를 기준으로 삼기로 했다. 이름으로 걸러내면 동명이인의 예약까지 빠질 수 있었다. 코드는 내가 고쳤다. 이미 등록된 번호는 건너뛰도록 했다. 동료는 이름이 같고 번호가 다른 두 건으로 시험했다. 동료가 두 예약이 다 남는 것을 확인했다. 운영 중에 중복 예약이 얼마나 줄었는지는 집계하지 않았다.",
+  "body_sha256": "aa5e87eecd2438ac1a89655aeb897d06a7223a64774235888a0a8cd7bc589935",
+  "reported_count": 204,
+  "pins": [
+    {
+      "id": "P1",
+      "start": 165,
+      "end": 174,
+      "text": "동료가 확인했다.",
+      "draft_sha256": "a30ddef51efcaeefffa0b4a1c5838cc5b62c902e90ebbceb56b1988eafb184e7"
+    }
+  ],
+  "selected_change_ids": [
+    "C1",
+    "C2"
+  ]
+}

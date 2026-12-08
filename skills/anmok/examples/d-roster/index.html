@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>낭독회 신청 명단 · 물결서점 운영</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #192d32; --muted: #4b6066; --line: #c8d5d8; --strong: #849b9f;
+  --green: #145843; --wash: #eaf4f0; --amber: #82410b; --warning: #faf1df;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f5f8f8; color: var(--ink); font: 1rem/1.48 system-ui, "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+main { width: min(100% - 2rem, 84rem); margin: 0 auto; padding: 1.25rem 0 3rem; }
+h1,h2,p { margin: 0; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.25; margin: .65rem 0 .3rem; }
+h2 { font-size: 1.15rem; }
+small, .muted { color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+button { border: 1px solid var(--strong); background: white; border-radius: .2rem; padding: .35rem .75rem; min-height: 2.4rem; cursor: pointer; }
+button:disabled { background: #edf1f1; border-color: var(--line); color: #586469; cursor: default; }
+:focus-visible { outline: 3px solid #176195; outline-offset: 2px; }
+.brand { display: flex; gap: .65rem; align-items: baseline; justify-content: space-between; padding-bottom: .55rem; border-bottom: 2px solid var(--ink); }
+.brand small { font-variant-numeric: tabular-nums; }
+.tabs { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+.decision { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem 1.5rem; border-left: .32rem solid var(--green); background: var(--wash); padding: .8rem 1rem; }
+.decision[data-state="blocked"] { border-color: var(--amber); background: var(--warning); }
+.decision[data-state="empty"] { border-color: var(--strong); background: #ecf0f0; }
+.decision h2 { font-size: .85rem; color: var(--muted); }
+#verdict { font-size: 1.16rem; font-weight: 700; margin: .16rem 0; }
+#basis { font-size: .91rem; }
+.primary { background: var(--green); color: white; border-color: var(--green); font-weight: 650; }
+#feedback:not(:empty) { margin-top: .65rem; color: var(--green); }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .65rem 1.25rem; margin: 1.3rem 0 .6rem; }
+.controls { display: flex; gap: .65rem; flex-wrap: wrap; }
+.controls label { display: grid; gap: .18rem; color: var(--muted); font-size: .83rem; }
+.controls input, .controls select { min-width: 0; width: 100%; max-width: 100%; background: white; border: 1px solid var(--strong); border-radius: .15rem; padding: .35rem .55rem; min-height: 2.35rem; }
+#results, #totals { font-size: .84rem; color: var(--muted); }
+.scroll { max-width: 100%; overflow-x: auto; background: white; border-block: 1px solid var(--strong); }
+table { border-collapse: collapse; width: 100%; min-width: 64rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; }
+th,td { border-bottom: 1px solid var(--line); padding: .48rem .58rem; text-align: left; vertical-align: middle; }
+thead th { background: #e8eeef; color: #344a51; font-size: .82rem; white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: none; }
+tbody th { width: 10.8rem; font-weight: 650; }
+tbody th small { display: block; font-size: .78rem; font-weight: 400; }
+.state { min-width: 5.2rem; }
+.count { text-align: right; white-space: nowrap; }
+.consent { white-space: nowrap; }
+.no-sms { font-weight: 650; }
+.judgment { width: 17rem; min-width: 13rem; }
+.memo { width: 13rem; min-width: 9rem; }
+.when { width: 8rem; }
+tr.ready { background: #f0f8f4; }
+tr.ready .state { color: var(--green); font-weight: bold; }
+tr.blocked .state, tr.blocked .judgment { color: var(--amber); font-weight: 600; }
+.row-button { white-space: nowrap; min-height: 2rem; font-size: .84rem; }
+.scroll-hint { display: none; color: var(--muted); font-size: .83rem; margin-bottom: .4rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.empty { padding: 1.1rem .8rem; border-bottom: 1px solid var(--line); }
+.empty button { margin-top: .5rem; }
+dialog { width: min(28rem, calc(100% - 2rem)); max-height: 90vh; overflow: auto; padding: 1.25rem; border: 1px solid var(--strong); color: var(--ink); }
+dialog::backdrop { background: rgb(20 36 40 / .38); }
+dialog p { margin: .6rem 0; }
+dialog .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.error { color: #922d14; font-weight: 650; }
+@media (max-width: 66rem) { .scroll-hint { display: block; } }
+@media (max-width: 38rem) {
+  main { width: calc(100% - 1.5rem); padding-top: .75rem; }
+  .decision { grid-template-columns: 1fr; }
+  .decision button { justify-self: start; }
+  .controls { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr); }
+  .tools { margin-top: 1rem; }
+  thead th:nth-child(2), tbody th { position: sticky; left: 0; background: white; border-right: 1px solid var(--line); }
+  thead th:nth-child(2) { background: #e8eeef; }
+  tbody tr.ready th { background: #f0f8f4; }
+  tbody th { width: 8.5rem; }
+}
+@media (max-width: 18rem) { .controls { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>물결서점 운영</b><small>2026년 12월</small></div>
+<h1>낭독회 신청 명단</h1>
+<p class="muted">합성 견본 · 확정은 이 화면에서만 반영됩니다. 새로고침하면 초기화됩니다.</p></header>
+<nav class="tabs" aria-label="행사 선택">
+<button data-event="R2">R2 낭독회</button><button data-event="R1">R1 낭독회</button><button data-event="R6">R6 · 대기 마감</button>
+</nav>
+<section class="decision" aria-labelledby="decision-title">
+<div><h2 id="decision-title" tabindex="-1">다음 확정 판단</h2><p id="verdict"></p><p id="basis"></p></div>
+<button id="next" class="primary" type="button" hidden></button></section>
+<p id="feedback" role="status"></p>
+<div class="tools"><div><h2 id="list-title">신청자 명단</h2><p id="results" role="status"></p><p id="totals" class="muted"></p></div>
+<div class="controls"><label>신청 상태<select id="status"><option>전체</option><option>확정</option><option>대기</option><option>취소</option></select></label>
+<label>이름 또는 예약번호<input id="search" type="search" autocomplete="off"></label></div></div>
+<p class="scroll-hint" id="scroll-hint">표를 좌우로 움직이면 확정 판단, 신청 시각과 메모까지 읽을 수 있습니다.</p>
+<div class="scroll" role="region" tabindex="0" aria-labelledby="list-title" aria-describedby="scroll-hint"><table>
+<caption id="caption" class="sr"></caption><thead><tr><th scope="col">순번·상태</th><th scope="col">신청자 / 예약번호</th><th class="count" scope="col">인원</th><th scope="col">문자 수신</th><th scope="col">확정 판단</th><th scope="col">처리</th><th scope="col">신청 시각</th><th scope="col">메모</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div id="empty" class="empty" hidden><p id="empty-text"></p><button id="clear" type="button" hidden>검색·필터 지우기</button></div>
+</main>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-line confirm-note">
+<h2 id="confirm-title">대기 신청 확정</h2><p id="confirm-line"></p><p id="confirm-note"></p>
+<p id="error" class="error" role="alert" hidden></p><div class="actions"><button id="cancel" autofocus>돌아가기</button><button id="save" class="primary">모의 확정</button></div>
+</dialog>
+<script type="application/json" id="records">
+[
+  {
+    "no": "A-001",
+    "event": "R2",
+    "name": "김하늘",
+    "party": 2,
+    "status": "확정",
+    "applied": "2026-11-20 09:02",
+    "sms_opt_in": true,
+    "memo": ""
+  },
+  {
+    "no": "A-002",
+    "event": "R2",
+    "name": "알렉산드라 크리스티나 몬테네그로-박",
+    "party": 1,
+    "status": "확정",
+    "applied": "2026-11-20 09:05",
+    "sms_opt_in": false,
+    "memo": "휠체어로 입장 가능한지 문의"
+  },
+  {
+    "no": "A-003",
+    "event": "R2",
+    "name": "이도현",
+    "party": 3,
+    "status": "취소",
+    "applied": "2026-11-20 10:41",
+    "sms_opt_in": true,
+    "memo": "12/1 본인 취소 · 3석 발생"
+  },
+  {
+    "no": "A-004",
+    "event": "R2",
+    "name": "정서윤",
+    "party": 2,
+    "status": "대기 1",
+    "applied": "2026-11-21 13:10",
+    "sms_opt_in": true,
+    "memo": ""
+  },
+  {
+    "no": "A-005",
+    "event": "R2",
+    "name": "오세린",
+    "party": 2,
+    "status": "대기 2",
+    "applied": "2026-11-22 08:55",
+    "sms_opt_in": false,
+    "memo": "보호자 1·아이 1"
+  },
+  {
+    "no": "A-006",
+    "event": "R2",
+    "name": "문태오",
+    "party": 1,
+    "status": "대기 3",
+    "applied": "2026-11-23 19:30",
+    "sms_opt_in": true,
+    "memo": ""
+  },
+  {
+    "no": "A-007",
+    "event": "R1",
+    "name": "서지안",
+    "party": 1,
+    "status": "확정",
+    "applied": "2026-11-24 11:00",
+    "sms_opt_in": true,
+    "memo": ""
+  },
+  {
+    "no": "A-008",
+    "event": "R1",
+    "name": "백시우",
+    "party": 4,
+    "status": "확정",
+    "applied": "2026-11-24 11:20",
+    "sms_opt_in": false,
+    "memo": "단체(독서모임)"
+  }
+]
+</script>
+<script>
+const records = JSON.parse(document.getElementById('records').textContent);
+const byId = id => document.getElementById(id);
+const confirmed = new Set();
+let eventId = 'R2';
+let pending = null;
+let failNext = new URLSearchParams(location.search).get('fail') === '1';
+const rank = row => row.status.startsWith('대기 ') ? Number(row.status.slice(3)) : null;
+const status = row => confirmed.has(row.no) ? '확정' : row.status;
+const waiting = row => rank(row) !== null && !confirmed.has(row.no);
+
+function eventState() {
+  const entries = records.filter(row => row.event === eventId);
+  const first = entries.filter(waiting).sort((a,b) => rank(a) - rank(b))[0];
+  const released = entries.filter(row => row.status === '취소').reduce((n,row) => n + row.party, 0);
+  const used = entries.filter(row => confirmed.has(row.no)).reduce((n,row) => n + row.party, 0);
+  return {entries, first, seats: released - used};
+}
+
+function canConfirm(row, state) {
+  return Boolean(row && row === state.first && row.party <= state.seats);
+}
+
+function judgment(row, state) {
+  if (!waiting(row)) return confirmed.has(row.no) ? '대기에서 확정' : '—';
+  if (row !== state.first) return '앞 순번 ' + state.first.no + ' 처리 대기';
+  if (row.party > state.seats) return `대기 ${rank(row)}번 ${row.party}명 · 남은 좌석 ${state.seats}석이라 지금 확정할 수 없어요`;
+  return `남은 ${state.seats}석 중 ${row.party}석 사용 가능`;
+}
+
+function render() {
+  const state = eventState();
+  const {entries, first, seats} = state;
+  const filter = byId('status').value;
+  const term = byId('search').value.trim().toLowerCase();
+  const visible = entries.filter(row => (filter === '전체' || (waiting(row) ? '대기' : status(row)) === filter)
+    && (row.name.includes(term) || row.no.toLowerCase().includes(term)));
+  const ready = canConfirm(first, state);
+  document.querySelectorAll('[data-event]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.event === eventId)));
+  document.querySelector('.decision').dataset.state = first ? (ready ? 'ready' : 'blocked') : 'empty';
+  byId('decision-title').textContent = eventId + ' · 다음 확정 판단';
+  byId('verdict').textContent = first ? `대기 ${rank(first)}번 ${first.name} · ${ready ? '확정 가능' : '좌석 부족'}` : (eventId === 'R6' ? '대기 마감 · 신청 0건' : '다음 대기 신청 없음');
+  byId('basis').textContent = first ? `${first.no} · 남은 좌석 ${seats}석 / 신청 ${first.party}명 · 문자 ${first.sms_opt_in ? '동의' : '미동의'}`
+    : (eventId === 'R6' ? '이 행사에는 표시할 신청이 없습니다.' : '현재 확정된 신청만 있습니다.');
+  const next = byId('next');
+  next.hidden = !first || !visible.includes(first);
+  next.disabled = !ready;
+  if (first) next.textContent = first.name + (ready ? ' · ' + first.party + '명 확정' : ' · 확정 불가');
+  byId('caption').textContent = eventId + ' 낭독회 신청자 명단';
+  byId('results').textContent = `전체 ${entries.length}건 · 표시 ${visible.length}건`;
+  const admitted = entries.filter(row => status(row) === '확정');
+  const queue = entries.filter(waiting);
+  const people = rows => rows.reduce((count, row) => count + row.party, 0);
+  byId('totals').textContent = entries.length
+    ? `확정 ${admitted.length}건 ${people(admitted)}명 · 대기 ${queue.length}건 ${people(queue)}명` : '';
+  byId('rows').innerHTML = visible.map(row => {
+    const eligible = canConfirm(row,state);
+    const className = row === first ? (eligible ? 'ready' : 'blocked') : '';
+    const label = waiting(row) ? '대기 ' + rank(row) + '번' : status(row);
+    const action = waiting(row) ? `<button class="row-button" data-confirm="${row.no}" aria-label="${row.name} ${row.no} ${row.party}명 확정" ${eligible ? '' : 'disabled'}>확정</button>` : '—';
+    return `<tr data-no="${row.no}" class="${className}"><td class="state">${label}</td>
+      <th scope="row">${row.name}<small>${row.no}</small></th><td class="count">${row.party}명</td>
+      <td class="consent ${row.sms_opt_in ? '' : 'no-sms'}">${row.sms_opt_in ? '동의' : '미동의'}</td>
+      <td class="judgment">${judgment(row,state)}</td><td>${action}</td>
+      <td class="when"><time datetime="${row.applied.replace(' ','T')}">${row.applied}</time></td>
+      <td class="memo">${row.memo || '—'}</td></tr>`;
+  }).join('');
+  byId('empty').hidden = Boolean(visible.length);
+  byId('empty-text').textContent = entries.length ? '조건에 맞는 신청이 없습니다.' : 'R6 신청 기록 0건 · 대기 접수가 마감되었습니다.';
+  byId('clear').hidden = !entries.length;
+}
+
+function clearFilters() {
+  byId('search').value = '';
+  byId('status').value = '전체';
+}
+
+function openDialog(row) {
+  const state = eventState();
+  if (!canConfirm(row,state) || byId('confirm').open) return;
+  pending = row;
+  byId('confirm-line').textContent = `${row.name} (${row.no}) · 대기 ${rank(row)}번 ${row.party}명. 확정 후 남은 좌석 ${state.seats - row.party}석.`;
+  byId('confirm-note').textContent = `문자 ${row.sms_opt_in ? '동의' : '미동의'} · 이 견본에서는 문자를 발송하지 않습니다.`;
+  byId('error').hidden = true;
+  byId('save').textContent = '모의 확정';
+  byId('confirm').showModal();
+}
+
+byId('next').addEventListener('click', () => openDialog(eventState().first));
+byId('rows').addEventListener('click', e => {
+  const button = e.target.closest('[data-confirm]');
+  if (button) openDialog(records.find(row => row.no === button.dataset.confirm));
+});
+document.querySelector('.tabs').addEventListener('click', e => {
+  const tab = e.target.closest('[data-event]');
+  if (!tab) return;
+  eventId = tab.dataset.event;
+  clearFilters();
+  byId('feedback').textContent = '';
+  render();
+});
+byId('status').addEventListener('change', render);
+byId('search').addEventListener('input', render);
+byId('clear').addEventListener('click', () => { clearFilters(); render(); byId('search').focus(); });
+byId('cancel').addEventListener('click', () => {
+  pending = null;
+  byId('confirm').close();
+});
+byId('confirm').addEventListener('cancel', () => { pending = null; });
+byId('save').addEventListener('click', () => {
+  const row = pending;
+  if (!byId('confirm').open || !canConfirm(row,eventState())) return;
+  if (failNext) {
+    failNext = false;
+    byId('error').textContent = '모의 저장 실패 · 좌석과 순번은 그대로입니다. 같은 신청으로 다시 시도하세요.';
+    byId('error').hidden = false;
+    byId('save').textContent = '다시 시도';
+    byId('save').focus();
+    return;
+  }
+  confirmed.add(row.no);
+  pending = null;
+  byId('confirm').close();
+  render();
+  byId('feedback').textContent = `${row.name} ${row.party}명 확정 · 남은 좌석 ${eventState().seats}석`;
+  byId('decision-title').focus();
+});
+render();
+</script>
+</body>
+</html>

@@ -30,9 +30,16 @@ examples/same-memo/W-PORT-FULL.md
 examples/same-memo/W-PORT-THIN.json
 examples/same-memo/W-PORT-THIN.md
 examples/same-memo/compare.md
+examples/workshop/booking-mail.json
+examples/workshop/booking-retro.json
+examples/workshop/booking-role.json
+examples/workshop/market-mail.json
+examples/workshop/market-retro.json
+examples/workshop/projects.json
+examples/writing-desk.json
 references/closed-grammar.md
-references/first-use.ko.md
 references/files-r5.md
+references/first-use.ko.md
 references/polish-rules.md
 references/provenance.md
 references/rules.md
@@ -41,5 +48,7 @@ tests/closed_grammar.py
 tests/file_grammar.py
 tests/local_packet.py
 tests/public_exclude.py
+tools/pins.py
 tools/polish.py
+tools/practice.py
 tools/revert.py

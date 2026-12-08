@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "types": {
+    "Member": null,
+    "Reservation": null,
+    "Equipment": null,
+    "Recorder": "Equipment"
+  },
+  "entities": {
+    "kim": {
+      "type": "Member",
+      "labels": [
+        "음향팀 김민서",
+        "민서"
+      ],
+      "label_sources": {
+        "민서": "E3"
+      }
+    },
+    "park": {
+      "type": "Member",
+      "labels": [
+        "영상팀 박민서",
+        "민서"
+      ],
+      "label_sources": {
+        "민서": "E3"
+      }
+    },
+    "r17": {
+      "type": "Reservation",
+      "labels": [
+        "예약 R-17"
+      ]
+    },
+    "recorder": {
+      "type": "Recorder",
+      "labels": [
+        "휴대 녹음기 1호",
+        "필드레코더 1호"
+      ],
+      "label_sources": {
+        "필드레코더 1호": "E5"
+      }
+    },
+    "tripod": {
+      "type": "Equipment",
+      "labels": [
+        "삼각대 2호"
+      ]
+    },
+    "camera": {
+      "type": "Equipment",
+      "labels": [
+        "카메라 3호"
+      ]
+    },
+    "light": {
+      "type": "Equipment",
+      "labels": [
+        "조명 4호"
+      ]
+    }
+  },
+  "predicates": {
+    "booked": [
+      "Member",
+      "Reservation"
+    ],
+    "item": [
+      "Reservation",
+      "Equipment"
+    ],
+    "reserved": [
+      "Member",
+      "Equipment"
+    ],
+    "returned": [
+      "Member",
+      "Equipment"
+    ]
+  },
+  "predicate_labels": {
+    "booked": "예약 명의",
+    "item": "배정 장비",
+    "reserved": "예약한 장비",
+    "returned": "실제 반납"
+  },
+  "sources": {
+    "E1": {
+      "locator": "예약 장부 1행",
+      "quote": "음향팀 김민서의 예약 R-17에 휴대 녹음기 1호가 배정됐다.",
+      "confirmed": true
+    },
+    "E2": {
+      "locator": "장비실 운영 규정 2항",
+      "quote": "예약 명의자는 그 예약에 배정된 장비를 예약한 사람으로 본다. 반납은 장비별 인수 기록으로 확인한다.",
+      "confirmed": true
+    },
+    "E3": {
+      "locator": "연락망 3행",
+      "quote": "음향팀 김민서와 영상팀 박민서는 연락망에서 둘 다 ‘민서’로 불린다.",
+      "confirmed": true
+    },
+    "E4": {
+      "locator": "예약 장부 4행",
+      "quote": "R-17의 신청자 칸에 적힌 ‘민서’는 음향팀 김민서다.",
+      "confirmed": true,
+      "mentions": [
+        "kim"
+      ]
+    },
+    "E5": {
+      "locator": "장비 대장 5행",
+      "quote": "장비 대장의 ‘휴대 녹음기 1호’와 ‘필드레코더 1호’는 같은 기기다.",
+      "confirmed": true
+    },
+    "E6": {
+      "locator": "임시 인수 메모 6행",
+      "quote": "김민서가 삼각대 2호를 반납했다는 메모가 들어왔다. 담당자 대조 전이다.",
+      "confirmed": true
+    },
+    "E7": {
+      "locator": "창구 인수표 7행",
+      "quote": "이번 마감 시각 기준, 김민서가 카메라 3호를 반납한 것으로 창구 인수표에 기록했다.",
+      "confirmed": true
+    },
+    "E8": {
+      "locator": "마감 점검표 8행",
+      "quote": "같은 마감 시각 기준, 점검표에는 김민서의 카메라 3호가 미반납으로 기록돼 있다.",
+      "confirmed": true
+    },
+    "E9": {
+      "locator": "창고 점검표 9행",
+      "quote": "김민서의 조명 4호는 이번 마감 때 아직 반납되지 않았다.",
+      "confirmed": true
+    }
+  },
+  "facts": {
+    "B1": {
+      "s": "kim",
+      "p": "booked",
+      "o": "r17",
+      "value": true,
+      "source": "E1",
+      "confirmed": true
+    },
+    "B2": {
+      "s": "r17",
+      "p": "item",
+      "o": "recorder",
+      "value": true,
+      "source": "E1",
+      "confirmed": true
+    },
+    "B3": {
+      "s": "kim",
+      "p": "returned",
+      "o": "tripod",
+      "value": true,
+      "source": "E6",
+      "confirmed": false
+    },
+    "B4": {
+      "s": "kim",
+      "p": "returned",
+      "o": "camera",
+      "value": true,
+      "source": "E7",
+      "confirmed": true
+    },
+    "B5": {
+      "s": "kim",
+      "p": "returned",
+      "o": "camera",
+      "value": false,
+      "source": "E8",
+      "confirmed": true
+    },
+    "B6": {
+      "s": "kim",
+      "p": "returned",
+      "o": "light",
+      "value": false,
+      "source": "E9",
+      "confirmed": true
+    }
+  },
+  "rules": {
+    "BR1": {
+      "left": "booked",
+      "right": "item",
+      "then": "reserved",
+      "source": "E2",
+      "confirmed": true
+    }
+  }
+}

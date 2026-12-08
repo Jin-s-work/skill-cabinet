@@ -45,13 +45,45 @@ python3 -B gallery/server.py --port 8765
 
 | 스킬 | 이럴 때 씁니다 | 작업실에서 해보기 |
 | --- | --- | --- |
-| [HunchRun](skills/hunchrun/SKILL.md) | AI가 만든 기능을 넘겨받을 때, 실행 결과를 먼저 예측하고 실제 판정과 대조합니다. 무엇이 결과를 바꿨는지 내 말로 설명하는 연습을 합니다. | [Whet 사례 예측하기](https://royces.space/play/skills/practice/index.html#skill/hunchrun) |
-| [안목 · Anmok](skills/anmok/SKILL.md) | 만드는 서비스의 콘텐츠와 사용 흐름에 맞춰 여러 디자인 시스템의 강점을 골라 씁니다. 한글 글꼴과 여백, 버튼 배치까지 실제 화면으로 옮깁니다. | [서점 화면 써 보기](https://royces.space/play/skills/anmok-reading.html) |
-| [Dint](skills/dint/SKILL.md) | 내가 쓴 초안이나 경험 메모에서 딱딱한 표현과 번역투를 덜어냅니다. 내가 한 일과 평소 말투를 살려 자기소개서나 메일을 자연스럽게 다듬습니다. | [원문과 수정문 대조](https://royces.space/play/skills/lab.html?skill=dint) |
-| [Seme](skills/seme/SKILL.md) | 팀에서 쓰는 용어와 업무 규칙을 서로 연결해 지식 모델로 만듭니다. 질문하면 어떤 관계와 원문을 근거로 답했는지 따라갈 수 있습니다. | [운영 기록에 질문하기](https://royces.space/play/skills/lab.html?skill=seme) |
-| [제출 꾸러미](skills/submission-bundle/SKILL.md) | 제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다. | [제출 안내 분석하기](https://royces.space/play/skills/lab.html?skill=submission) |
+| [Ganum · 실행 결과 예측 연습](skills/ganum/SKILL.md) | 팀의 요청과 허용하는 기능을 넣고, 변경 전후 선택이 어떤 판정을 받을지 예측합니다. 첫 답을 남기고 허용 기능 하나를 더하거나 빼서 두 판정과 이유를 비교해 보세요. | [내 사례 예측하기](https://royces.space/play/skills/practice/index.html#skill/ganum/personal) |
+| [안목 · 한국어 화면 다듬기](skills/anmok/SKILL.md) | 내 한국어 화면에서 무엇을 먼저 읽고 누를지 정하고, 실제 콘텐츠와 동작을 살린 수정본을 전후로 확인합니다. | [서점 화면 전후 보기](https://royces.space/play/skills/anmok-before-after.html) |
+| [Dint](skills/dint/SKILL.md) | 프로젝트 메모로 문항에 맞는 자기소개서 문단을 쓰고, 메일·일반 초안은 작성자의 말투에 맞게 다듬습니다. | [자기소개서 문단 읽기](https://royces.space/play/skills/lab.html?skill=dint) |
+| [Seme](skills/seme/SKILL.md) | 팀에서 쓰는 용어와 업무 규칙을 온톨로지로 만듭니다. 질문하면 어떤 관계와 원문을 근거로 답했는지 따라갈 수 있습니다. | [운영 기록에 질문하기](https://royces.space/play/skills/lab.html?skill=seme) |
+| [Parcel](skills/parcel/SKILL.md) | 제출 안내와 내 폴더를 대조해 빠진 자료와 이름이 겹치는 후보를 찾습니다. 내가 고른 파일만 모아 제출용 폴더나 ZIP을 만듭니다. | [제출 안내 분석하기](https://royces.space/play/skills/lab.html?skill=parcel) |
 
-각 링크의 `SKILL.md`에는 에이전트가 이 스킬을 언제 호출하고 무엇을 돌려줘야 하는지 적혀 있습니다. 스킬의 `scripts`, `tools`, `references`는 같은 디렉터리에 둡니다. HunchRun CLI에는 함께 제공한 Whet의 위치를 `--whet-root`로 전달합니다.
+각 링크의 `SKILL.md`에는 에이전트가 이 스킬을 언제 호출하고 무엇을 돌려줘야 하는지 적혀 있습니다. 스킬의 `scripts`, `tools`, `references`는 같은 디렉터리에 둡니다.
+
+**내 화면 다듬기.** [안목 설치 ZIP](gallery/dist/anmok.zip)을 풀고 `anmok` 폴더를 로컬 에이전트의 스킬 폴더에 둡니다. Codex에서는 프로젝트의 `.agents/skills/anmok/`, Hermes에서는 프로필의 `skills/anmok/`을 사용합니다. 프로젝트에서 화면 파일과 첫 행동을 지정하세요.
+
+> $anmok 내 수선표.html을 다듬어줘. 손님이 수령 장소를 찾게 해줘. 표 번호와 금액은 지키고 수선표-수정.html로 저장해줘.
+
+로컬 대화에서 수정본이나 diff와 전후 검증 결과를 받습니다. 스크린샷만 건네면 보이는 범위를 리뷰합니다. Hermes의 호출명은 `/anmok`입니다.
+
+**Ganum 한 문제 풀기.** ‘내 사례 예측하기’에서 ‘회의 메모 예시 넣기’를 누르세요. 요청, 허용하는 기능, 변경 전·후 선택 중 원하는 값을 고쳐 시작합니다. 첫 예측과 이유 한 문장을 제출하면 입력 기준 판정과 전후 선택 각각의 허용 여부를 볼 수 있습니다.
+
+**짝문제로 다시 예측하기.** 원본 결과 아래에서 ‘기능 빼기 → 할 일 추출’을 골라 짝문제를 만드세요. 두 번째 예측과 이유를 제출하면 바꾼 기능의 허용 여부와 두 문제의 판정·첫 이유를 함께 볼 수 있습니다. 같은 탭에서 다시 열면 고르던 조건이나 쓰던 답을 이어갑니다. 내 사례와 짝문제는 사용자 연습으로 기록됩니다.
+
+**로컬에서 같은 사례 풀기.** 예측 화면에서 ‘로컬 대화에서 이 사례 열기’를 펼쳐 내용을 Hermes에 붙여 넣으세요. `/ganum 이 회의 메모 사례로 가늠 연습하자`로 시작해도 됩니다. 에이전트가 입력을 확인한 뒤 첫 답을 기다립니다. 내 사례는 웹의 탭 저장소와 로컬의 사례별 파일에 각각 기록합니다. 기존 `#skill/hunchrun` 북마크와 `/hunchrun` 호출도 같은 연습을 엽니다. v4 세션은 기존 파일 경로에서 이어집니다. [로컬 명령과 세션 사용법](skills/ganum/SKILL.md)
+
+저장소 루트에서 웹 견본과 같은 회의 메모를 시작하는 명령입니다. 새 세션은 첫 예측과 이유를 기다립니다.
+
+```sh
+python3 -B skills/ganum/scripts/personal.py start --session .local/ganeum/meeting.json \
+  --request '회의 메모를 정리해 줘.' --allow '문서 요약' --allow '할 일 추출' \
+  --before '문서 요약' --after '할 일 추출'
+```
+
+원본의 첫 예측과 이유를 제출한 뒤, 다음 명령으로 ‘할 일 추출’을 뺀 짝문제를 만드세요.
+
+```sh
+python3 -B skills/ganum/scripts/personal.py pair --session .local/ganeum/meeting.json --remove '할 일 추출'
+```
+
+두 번째 답은 `submit-pair`로 제출합니다. 두 첫 이유와 판정을 다시 보려면 같은 작업 폴더에서 아래 명령을 실행하세요.
+
+```sh
+python3 -B skills/ganum/scripts/personal.py resume --session .local/ganeum/meeting.json
+```
 
 ## 검증 실행
 
@@ -66,9 +98,13 @@ python3 -B scripts/verify.py --whet-tests  # Whet 회귀 테스트 포함
 
 ```sh
 python3 -B skills/dint/tools/polish.py examples/dint/conservative-packet.json --body-only
+python3 -B skills/dint/tools/polish.py examples/dint/packet.json --keep C2 --body-only
 python3 -B skills/seme/scripts/model.py examples/seme/model.json ask short eligible spring
-python3 -B skills/submission-bundle/scripts/requirements.py propose --input examples/submission/notice.txt
+python3 -B skills/seme/scripts/review.py examples/seme/model.json inspect F4
+python3 -B skills/parcel/scripts/requirements.py propose --input examples/submission/notice.txt
 ```
+
+Dint에서 다음 교정에도 남길 표현은 `tools/pins.py`로 현재 문서에 고정할 수 있습니다. 작업실에서는 ‘이 문서에서 지킬 구절’에 입력하고 문맥을 골라 고정하세요. [로컬 호출과 재지정 방법](skills/dint/SKILL.md#이-문서에서-지킬-구절)
 
 **검증 범위.** 예제의 선택·호출·제출물은 합성 데이터입니다. Whet의 실제 모델 성능, 실제 PR 발행, 사람의 독립 검수는 이 실행에서 측정하지 않습니다. Dint는 사람이 쓴 느낌을 수치화하지 않으며 문장을 나누는 편집도 검토 대상으로 남길 수 있습니다. Seme는 입력한 관계로부터 근거를 추적합니다. 모델 작성자가 원문 속 ‘봄’을 ‘가을’로 잘못 연결한 반례는 구조 검사에서도 유효하게 나옵니다. [반례 재현 코드](examples/verify_field.py)
 
@@ -76,9 +112,13 @@ python3 -B skills/submission-bundle/scripts/requirements.py propose --input exam
 
 [Whet 구현](projects/whet/whet/) · [검증 방법과 성능 측정](docs/whet/) · [스킬 정의](skills/) · [작업실 화면](gallery/dist/) · [합성 예제](examples/)
 
-공개 브라우저 체험은 입력을 탭에서 처리합니다. Dint·Seme·제출 꾸러미는 첫 실행에 같은 사이트에서 Python 런타임을 내려받습니다. 로컬 서버 방식은 요청을 루프백 서버의 Python CLI로 처리합니다. 정적 사이트는 아래와 같이 별도 폴더에 빌드할 수 있습니다. [빌더](scripts/build_workshop.py) · [Pyodide](https://github.com/pyodide/pyodide/tree/0.27.7)
+공개 브라우저 체험은 입력을 탭에서 처리합니다. Dint·Seme·Parcel은 첫 실행에 같은 사이트에서 Python 런타임을 내려받습니다. 로컬 서버 방식은 요청을 루프백 서버의 Python CLI로 처리합니다. 정적 사이트는 아래와 같이 별도 폴더에 빌드할 수 있습니다. [빌더](scripts/build_workshop.py) · [Pyodide](https://github.com/pyodide/pyodide/tree/0.27.7)
 
 ```sh
 python3 -B scripts/build_workshop.py --output .local/site
 python3 -m http.server 8765 --bind 127.0.0.1 --directory .local/site
 ```
+
+### Dint와 Seme의 다음 구현
+
+[프로젝트 자기소개서와 한국어 윤문 · Dint PRD](docs/skills/dint-prd.ko.md)와 [업무 온톨로지 · Seme PRD](docs/skills/seme-prd.ko.md)에 사용자, 실행 예, 인수 기준, 세 단계의 개발 프롬프트가 있습니다. 제출 파일을 모으는 스킬의 호출명은 `$parcel`입니다.

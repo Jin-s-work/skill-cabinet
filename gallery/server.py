@@ -1,5 +1,9 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
+if __package__:
+ from .anmok_pages import PAGES
+else:
+ from anmok_pages import PAGES
 import json,sys,subprocess,uuid,re,hashlib,argparse
 S=Path(__file__).resolve().parent
 class Handler(SimpleHTTPRequestHandler):
@@ -7,8 +11,9 @@ class Handler(SimpleHTTPRequestHandler):
  def end_headers(self):
   self.send_header('Cache-Control','no-store');self.send_header('Content-Security-Policy',"default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'");super().end_headers()
  def do_GET(self):
-  if self.path.split('?', 1)[0]=='/anmok-reading.html':
-   body=(S.parent/'skills/anmok/examples/d-event/live/index.html').read_bytes()
+  render=PAGES.get(self.path.split('?', 1)[0].removeprefix('/'))
+  if render:
+   body=render().encode('utf-8')
    self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
    return
   return super().do_GET()
@@ -46,7 +51,7 @@ class Handler(SimpleHTTPRequestHandler):
     if event:edges.append(dict(zip(['s','p','o'],event['query']),basis='사건 조회; 지시 해소와 별개'))
     value=dict(tool='seme',question=question,exit=code,result=result,event=event,concepts=data['entities'],relations=data['predicates'],edges=edges,citations=cites,simulation=True,real_user_approvals=0)
    elif req['tool']=='submission':
-    code,result=call('submission-propose',[S.parent/'skills/submission-bundle/scripts/requirements.py','propose','--input',S.parent/'examples/submission/notice.txt'])
+    code,result=call('submission-propose',[S.parent/'skills/parcel/scripts/requirements.py','propose','--input',S.parent/'examples/submission/notice.txt'])
     value=dict(tool='submission',exit=code,requirements=result['requirements'])
    else:raise ValueError('unknown tool')
    (folder/'commands.json').write_text(json.dumps(commands,indent=2));payload=json.dumps(value,ensure_ascii=False).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)

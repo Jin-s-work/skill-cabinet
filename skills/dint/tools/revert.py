@@ -2,14 +2,12 @@
 import sys
 sys.dont_write_bytecode=True
 import argparse
-import copy
 import json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from tools.polish import assess,digest
+from tools.polish import apply_choices, assess, digest
 
 def revert(packet,result,change_id, *, local=False):
-    packet=copy.deepcopy(packet)
     if result!=packet['body'] or digest(result)!=packet['body_sha256']:raise ValueError('result/log digest mismatch')
     initial=assess(packet,local=local)
     if initial['exit']!=0:raise ValueError('original packet must pass before revert')
@@ -17,16 +15,9 @@ def revert(packet,result,change_id, *, local=False):
     if len(targets)!=1 or targets[0].get('state')=='reverted':raise ValueError('unknown/already reverted change')
     c=targets[0];a,b=c['position']['result_start'],c['position']['result_end']
     if result[a:b]!=c['after']:raise ValueError('result span mismatch')
-    packet['body']=result[:a]+c['before']+result[b:];c['state']='reverted'
-    offset=0
-    for c in packet['changes']:
-        text=c['before'] if c.get('state')=='reverted' else c['after'];p=c['position'];p['result_start']=p['draft_start']+offset;p['result_end']=p['result_start']+len(text);offset+=len(text)-len(c['before'])
-    for r in packet['rule_review']:
-        ids=[c['id'] for c in packet['changes'] if c.get('state')!='reverted' and r['rule_id'] in c['rule_ids']]
-        was=r['change_ids'];r['change_ids']=ids
-        if ids:r['status']='applied'
-        elif was:r['status']='reverted';r['reason']='작성자의 해당 변경 원복 요청. 원문 문장을 복원하고 보존 검사 재실행.'
-    packet['body_sha256']=digest(packet['body']);packet['reported_count']=len(packet['body']) if packet['count_spaces'] else len(''.join(packet['body'].split()))
+    selected = {item["id"] for item in packet["changes"]
+                if item["id"] != change_id and item.get("state") != "reverted"}
+    packet = apply_choices(packet, selected)
     verification=assess(packet,local=local)
     return {'body':packet['body'],'packet':packet,'exit':verification['exit'],'preservation':verification['preservation'],'validation':verification}
 

@@ -7,7 +7,7 @@
 .paper-note {display:block; position:absolute; width:112px; padding:10px 14px; font-size:.76rem; font-weight:730; border:1px solid #afa0db; border-radius:9px; text-align:left}
 .back-note {background:#c5b5f3; height:78px; transform:translate(-34px,-5px) rotate(-10deg)}
 .front-note {background:#fdfbff; height:86px; transform:translate(29px,5px) rotate(6deg); box-shadow:1px 4px 0 #ac9bce}
-.front-note b {display:block; font:650 2.65rem/1 Geist,sans-serif; color:#6a54a3}
+.front-note b {display:block; font:650 2.65rem/1 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif; color:#6a54a3}
 @media(min-width:901px){.card.live{grid-column:span 2}}
 .details:has(.bench) {max-width:950px}
 .details:has(.bench) .detail-head {margin:20px 0 24px}
@@ -27,7 +27,7 @@
 .score-panel h3 {font-size:.87rem; font-weight:650; letter-spacing:-.02em; color:var(--mute)}
 .score-line {display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:0 12px; margin-top:12px}
 .score-line > span:first-child {font-size:.86rem}
-.score-line strong {justify-self:end; font:650 1.65rem/1.1 Geist,Suit,sans-serif; letter-spacing:-.055em; font-variant-numeric:tabular-nums}
+.score-line strong {justify-self:end; font:650 1.65rem/1.1 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing:-.055em; font-variant-numeric:tabular-nums}
 .score-line small {font-size:.88rem; color:var(--mute)}
 .cells {display:grid; grid-column:1/-1; grid-auto-columns:1fr; grid-auto-flow:column; gap:3px; margin-top:5px}
 .cells i {border-radius:2px; height:7px; background:#dfe3ec}
@@ -107,3 +107,34 @@
  .progress-rail li small {margin-left:0}
 }
 .details h1:focus-visible,.details h2:focus-visible {outline:2px solid var(--blue); outline-offset:3px; border-radius:3px; width:fit-content}
+
+.personal-body {padding:var(--inner); overflow-wrap:anywhere}
+.personal-body h2 {margin-top:0}
+.personal form {display:grid; gap:1rem; margin-block:1.25rem}
+.personal form > label,.personal-pair label {display:grid; gap:.35rem; font-weight:650}
+.personal form small {font-weight:400}
+.personal form textarea,.personal-pair input,.personal-pair select {box-sizing:border-box; width:100%; min-width:0; padding:.65rem; font:inherit; border:1px solid #8793a6; border-radius:6px}
+.personal form button {justify-self:start}
+.personal-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem}
+.personal-comparison .feedback {min-width:0}
+.personal-comparison dl {grid-template-columns:minmax(0,1fr)}
+.personal-comparison dd {margin:0 0 .55rem}
+.personal-facts {display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem}
+.personal-facts dd {margin:0}
+.personal .first-reason,.personal blockquote {white-space:pre-wrap}
+@media(max-width:540px){.personal-pair,.personal-facts{grid-template-columns:1fr}.personal-facts dd{margin-bottom:.4rem}}
+
+.details:has(.personal) {max-width:62rem}
+.bench.personal {background:#fbfaf4;border:0;border-block:2px solid #263844;border-radius:0;color:#23343e}
+.personal .personal-pair {border-block:1px solid #bfcbc8;background:#eef3f0;padding:.9rem}
+.personal button.primary {background:#254d50;color:white;border-radius:.15rem}
+.personal form textarea,.personal form input {border-radius:2px}
+.personal #personal-example {border-color:#657c78;color:#244f4c}
+.personal .personal-body {padding:clamp(1rem,3vw,2rem)}
+.personal #personal-heading {font-size:clamp(1.7rem,3.4vw,2.65rem);letter-spacing:-.055em}
+.personal #personal-case {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.5rem;border-top:1px solid #bcc7c6;padding:1.1rem 0 0}
+.personal #personal-case .personal-pair,.personal #personal-input-message {grid-column:1/-1}
+.personal :is(input,textarea,select) {background:white;color:#213338;border-color:#819397;border-radius:2px}
+.personal .feedback {border-inline-start:3px solid #376677;background:#f0f4f2;border-radius:0}
+.personal :is(button,select,input,textarea):focus-visible {outline:3px solid #a95212;outline-offset:3px}
+@media(max-width:680px){.personal #personal-case {display:flex;flex-direction:column}.personal #personal-case button {align-self:flex-start}}

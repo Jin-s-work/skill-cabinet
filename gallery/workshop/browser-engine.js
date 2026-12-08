@@ -1,10 +1,11 @@
 // The Python engine is shared across runs in this tab and loaded on first use.
 window.runCabinetExample = (() => {
   const runtime = new URL('runtime/0.27.7/', document.baseURI).href;
-  const modules = {dint:['check', 'file_grammar', 'closed_grammar'], seme:['model'], submission:['requirements']};
+  const modules = {dint:['check', 'file_grammar', 'closed_grammar', 'pins', 'polish'], seme:['model','review','compare'], submission:['requirements']};
   let engine;
   async function textResource(path) {
-    const response = await fetch(path);
+    const url = path === 'engine/bridge.txt' ? path + '?v=parcel-download1' : path;
+    const response = await fetch(url);
     if (!response.ok) throw new Error('resource unavailable');
     return response.text();
   }
@@ -31,8 +32,12 @@ window.runCabinetExample = (() => {
       const path = '/cabinet/' + name + '.py';
       if (!py.FS.analyzePath(path).exists) py.FS.writeFile(path, await textResource('engine/' + name + '.txt'));
     }
-    const model = data.tool === 'seme' ? await textResource('examples/club.json') : 'null';
-    py.globals.set('request_json', JSON.stringify(data));
+    const {model: suppliedModel, ...request} = data;
+    let model = 'null';
+    if (request.tool === 'seme' && request.kind !== 'open_version') {
+      model = suppliedModel ? JSON.stringify(suppliedModel) : await textResource('examples/club.json');
+    }
+    py.globals.set('request_json', JSON.stringify(request));
     py.globals.set('model_json', model);
     try {
       return JSON.parse(py.runPython("json.dumps(run_example(json.loads(request_json), json.loads(model_json)), ensure_ascii=False)"));

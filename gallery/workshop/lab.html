@@ -1,15 +1,103 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js"></script><script src="hands-on.js" defer></script></head>
-<body><header><a href="./" class="brand">Skill Cabinet</a><a href="/play/">Royce의 작업실</a></header>
-<main class="lab"><nav aria-label="도구 전환"><a href="?skill=dint" data-tool="dint">Dint</a><a href="?skill=seme" data-tool="seme">Seme</a><a href="?skill=submission" data-tool="submission">제출 꾸러미</a></nav>
-<h1 id="title">예제 체험</h1><p class="lead" id="lead"></p>
-<div id="activity" hidden><form id="experiment">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>예제 체험 · Skill Cabinet</title><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="hands-on.css"><script defer src="browser-engine.js?v=parcel-download1"></script><script src="dint-selection.js" defer></script><script src="seme-compare.js" defer></script><script src="seme-review.js" defer></script><link rel="stylesheet" href="parcel-choice.css?v=1"><script src="parcel-example.js?v=download1" defer></script><script src="hands-on.js?v=parcel-members1" defer></script><link rel="stylesheet" href="workshop-layout.css?v=ganum1"></head>
+<body><header><a href="./#shelf" class="brand">Royce’s Workshop</a><a href="./#shelf">스킬 목록으로</a></header>
+<main class="lab"><nav aria-label="도구 전환"><a href="practice/index.html#skill/ganum/personal">Ganum</a><a href="anmok-before-after.html">안목</a><a href="?skill=dint" data-tool="dint">Dint</a><a href="?skill=seme" data-tool="seme">Seme</a><a href="?skill=parcel" data-tool="submission">Parcel</a></nav>
+<div class="lab-title"><h1 id="title">예제 체험</h1><p class="lead" id="lead"></p></div>
+<div id="activity" hidden>
+<section id="writing-desk" hidden aria-labelledby="writing-title">
+<div class="dint-links" id="writing-projects" role="group" aria-label="프로젝트 선택"></div>
+<div id="writing-picker"><label for="writing-example">읽어 볼 문항</label><select id="writing-example"></select></div>
+<fieldset id="writing-questions" hidden><legend>자기소개서 문항</legend></fieldset>
+<div class="manuscript"><div class="source-note"><h2 id="writing-source-label">프로젝트 메모</h2><p id="writing-note"></p></div>
+<div class="draft-page"><h2 id="writing-title"></h2><p id="writing-body"></p>
+<details><summary>이렇게 쓴 이유</summary><p id="writing-reason"></p></details></div></div>
+<details class="local-call"><summary>내 글로 Dint 호출하기</summary><p id="writing-call"></p></details>
+</section>
+<div id="dint-modes" role="group" aria-label="Dint 과업" hidden>
+<button type="button" value="select" aria-controls="dint-editor">수정 선택</button>
+<button type="button" value="compare" aria-controls="comparison">두 문장 대조</button>
+</div>
+<section id="dint-editor" aria-labelledby="dint-heading" hidden>
+<h2 id="dint-heading">내 표현으로 남길 문장</h2>
+<p>각 변경에서 쓸 문장을 고르세요. 선택할 때마다 전체 글을 다시 검사합니다.</p>
+<div class="dint-links" id="writing-documents" role="group" aria-label="수정할 글 선택" hidden></div>
+<p id="editing-document" hidden></p><div id="dint-rows"></div>
+<section id="dint-pins" aria-labelledby="pin-heading">
+<h3 id="pin-heading">이 문서에서 지킬 구절</h3>
+<details><summary>초안 읽기</summary><pre id="pin-draft"></pre></details>
+<form id="pin-search"><label for="pin-text">초안에서 고정할 구절</label>
+<input id="pin-text" type="text" placeholder="저는 빈칸부터 봅니다.">
+<button type="submit">위치 찾기</button></form>
+<p id="pin-message" role="status"></p><div id="pin-matches"></div>
+<ul id="pin-list" aria-label="고정한 구절"></ul>
+</section>
+
+<h3 id="dint-verdict" role="status"></h3>
+<p id="dint-note"></p>
+<details id="dint-preview" hidden><summary>선택한 본문 읽기 · 검토 중</summary><pre id="dint-preview-text"></pre></details>
+<button type="button" id="dint-retry" hidden>다시 검사</button>
+<button type="button" id="dint-copy" disabled>검증된 본문 복사</button>
+<span id="dint-feedback" role="status"></span>
+<pre id="dint-body" aria-label="검증된 본문" hidden></pre>
+</section>
+<details id="ontology-call" class="local-call" hidden><summary>내 업무 문서로 Seme 호출하기</summary>
+<p>“$seme 학과 운영 규정에서 학생·분반·과제의 관계를 모델로 만들어줘. 배정 여부와 실제 제출 여부를 각각 묻고, 인용할 근거가 없는 답도 보여줘.”</p></details>
+<section id="parcel-example" hidden aria-labelledby="parcel-heading">
+<p><a href="parcel-personal.html?v=members1">내 제출 안내와 폴더로 ZIP 만들기</a></p>
+<h2 id="parcel-heading">Pine 팀 제출 파일 고르기</h2>
+<p>발표 PDF 한 개와 팀원 명단 CSV 한 개를 <code>archive.zip</code>의 <code>final/</code>에 넣는 합성 과제입니다.</p>
+<p id="parcel-loading" role="status">예시 폴더를 여는 중입니다.</p><button id="parcel-retry" type="button" hidden>다시 열기</button>
+<div id="parcel-controls" hidden>
+<fieldset><legend>동명 발표본의 표지 비교</legend><div id="parcel-covers"></div></fieldset>
+<p id="parcel-pdf-status" role="status"></p>
+<h3>팀원 명단</h3><p id="parcel-roster-status" role="status"></p>
+<button id="parcel-add" type="button">예시 명단 가져오기</button>
+<div id="parcel-roster" hidden><p><code>additions/members.csv</code> → <code>members.csv</code></p>
+<pre id="parcel-csv"></pre><label><input type="checkbox" id="parcel-include"> 이 명단을 ZIP에 포함</label>
+<button type="button" id="parcel-remove">명단 다시 빼기</button></div>
+<h3>ZIP 파일 목록</h3><p id="parcel-status" role="status"></p>
+<button type="button" id="parcel-preview" disabled>선택한 파일 목록 확인</button>
+<div id="parcel-list" hidden></div>
+<a id="parcel-download" download hidden>선택한 파일 ZIP 내려받기</a></div>
+<p class="parcel-links"><a href="examples/parcel-example.zip" download>안내와 예시 폴더 받기</a> · <a href="parcel.zip?v=members1" download>Parcel 스킬 받기</a></p>
+</section>
+<div id="comparison"><form id="experiment">
 <section data-panel="dint" hidden>
-<label for="preset">비교할 예시</label><select id="preset"><option value="peer_credit">동료의 기여</option><option value="invented_number">성과 수치</option><option value="invented_ownership">제안한 일과 구현한 일</option></select>
+<label for="preset">비교할 예시</label><select id="preset"><option value="peer_credit">동료의 기여</option><option value="peer_paragraph">동료의 기여 · 전체 글</option><option value="invented_number">성과 수치</option><option value="invented_ownership">제안한 일과 구현한 일</option></select>
 <div class="pair"><label>경험 원문<textarea id="source" rows="3" maxlength="2000" required></textarea></label><label>다듬은 문장<textarea id="body" rows="3" maxlength="2000" required></textarea></label></div>
 </section>
-<section data-panel="seme" hidden><label for="question">동아리 기록에 물어볼 질문</label><select id="question"></select><details><summary>근거가 된 운영 메모 읽기</summary><pre id="memo"></pre></details></section>
-<section data-panel="submission" hidden><label for="notice">제출 안내문</label><textarea id="notice" rows="6" maxlength="4000" required></textarea><p>예시에서 명단 CSV 줄을 지우고 다시 분석해 보세요. 필요한 자료와 근거 줄이 함께 바뀝니다.</p></section>
+<section data-panel="seme" hidden>
+<label for="seme-sample">검토할 합성 모델</label>
+<select id="seme-sample"><optgroup label="소리엽서 동아리"><option value="club">소리엽서 · 운영 메모 원본</option><option value="pending">순서 등록 확인 전</option><option value="f4-fall">행사 연결 검토 연습</option><option value="conflict">서로 다른 운영 기록</option><option value="locator">근거 위치 정정 예시</option></optgroup><optgroup label="장비실"><option value="equipment">장비 예약·반납 장부</option><option value="equipment-mismatch">반납 장비 연결 정정</option><option value="equipment-locator">인수표 인용 위치 변경</option></optgroup></select>
+<p id="seme-task" hidden></p>
+<details id="equipment-versions" hidden><summary>장비 장부의 이전 버전 다시 열기</summary>
+<p><a id="equipment-base" download>이 연습의 기준 모델 받기</a></p>
+<label for="equipment-file">저장한 장비 모델 JSON 열기</label><input id="equipment-file" type="file" accept=".json,application/json">
+<p id="version-message" role="status">파일을 열면 이 탭에서 같은 질문으로 답과 근거를 다시 읽을 수 있습니다.</p></details>
+<details id="relation-book"><summary>관계 사전 펼치기</summary>
+<label for="relation-key">살펴볼 관계</label><select id="relation-key"></select>
+<div id="relation-description" role="status"></div></details>
+<label for="question">이 사례에 물어볼 질문</label><select id="question" aria-describedby="seme-question-id"></select><small id="seme-question-id"></small><details><summary>근거가 된 운영 메모 읽기</summary><pre id="memo"></pre></details></section>
+<section data-panel="submission" hidden><h2>내 안내에서 제출 항목 찾기</h2><label for="notice">제출 안내문</label><textarea id="notice" rows="6" maxlength="4000" required></textarea><p>예시에서 명단 CSV 줄을 지우고 다시 분석해 보세요. 필요한 자료와 근거 줄이 함께 바뀝니다.</p></section>
 <button type="submit" id="run">실행하기</button><p class="privacy">입력은 이 탭에서 처리됩니다. 처음 실행할 때 브라우저용 Python을 불러옵니다.</p></form>
-<p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title"></h2><p id="summary"></p><div id="evidence"></div><details><summary>실행 결과 JSON</summary><pre id="raw"></pre></details></section></div>
+<p id="progress" role="status" aria-live="polite"></p><section id="outcome" hidden aria-labelledby="result-title" tabindex="-1"><h2 id="result-title"></h2><p id="summary"></p><div id="evidence"></div><details><summary>실행 결과 JSON</summary><pre id="raw"></pre></details></section>
+
+<section id="seme-review" hidden aria-labelledby="review-heading">
+<h2 id="review-heading" tabindex="-1"></h2><p id="review-triple"></p><p id="review-citation"></p><p id="review-base"></p>
+<form id="review-form">
+<label for="review-decision">담당자 판단</label><select id="review-decision" required><option value="">판단 선택</option><option value="confirm">원문과 일치</option><option value="correct">연결 정정</option><option value="defer">검토 보류</option></select>
+<fieldset id="review-fields" hidden><legend>고칠 연결과 근거</legend>
+<label for="review-p">관계</label><select id="review-p"></select><label for="review-s">주어</label><select id="review-s"></select>
+<label for="review-o">대상</label><select id="review-o"></select><label for="review-source">기존 출처</label><select id="review-source"></select><p id="review-quote"></p></fieldset>
+<label for="review-reason">판단 사유</label><textarea required id="review-reason" rows="2"></textarea>
+<button type="submit" id="review-save">사본에 기록</button> <button type="button" id="review-close">편집 취소</button>
+<p role="status" id="review-message"></p></form></section>
+<section id="seme-history" hidden aria-label="이 탭의 검토 사본"><h2>이 탭의 검토 사본</h2>
+<ol id="review-log"></ol><button type="button" id="review-undo">마지막 검토 취소</button> <button type="button" id="review-download">검토 중 사본 저장</button></section>
+<section id="seme-compare" hidden aria-labelledby="compare-heading"><h2 id="compare-heading">등록 질문 전후 비교</h2>
+<button id="compare-preview" type="button">기존 모델과 후보 비교</button>
+<button id="compare-cancel" type="button">후보 취소</button><p id="compare-message" role="status"></p>
+<div id="compare-results" hidden><h3 id="compare-total"></h3><p id="compare-versions"></p><div id="compare-rows"></div>
+<button id="compare-confirm" type="button">검토한 버전을 새 파일로 확정</button></div></section>
+</div></div>
 <p id="startup" role="status">예제를 여는 중입니다.</p><footer><a id="source-link" href="https://github.com/Jin-s-work/skill-cabinet">소스 코드</a><a href="https://github.com/Jin-s-work/skill-cabinet/actions/workflows/verify.yml">공개 검증 결과</a></footer></main></body></html>

@@ -1,7 +1,7 @@
 :root {
   --ink:#192b36; --mute:#475a65; --blue:#234f9b; --rule:#d6ddd9; --paper:#f9faf6;
-  --display:Geist,Suit,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  font-family:Geist,Suit,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 body { word-break:keep-all; overflow-wrap:break-word }
 .wrap {width:min(1170px,calc(100% - 72px))}
@@ -41,7 +41,7 @@ body { word-break:keep-all; overflow-wrap:break-word }
 .practice-specimen .specimen-cap {border-color:#d2dbc9}
 .mini-path {display:flex; align-items:center; justify-content:space-between; gap:6px; padding-top:14px; font-weight:650; font-size:.85rem}
 .mini-path span {display:flex; align-items:center; gap:7px}
-.mini-path i {display:grid; place-items:center; width:24px;height:24px; border:1px solid #b4c3ac; border-radius:50%; font:500 .74rem Geist,sans-serif}
+.mini-path i {display:grid; place-items:center; width:24px;height:24px; border:1px solid #b4c3ac; border-radius:50%; font:500 .74rem -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif}
 .mini-path b {color:#667f67}
 .feature-link {margin-top:16px; font-weight:650; font-size:.92rem}
 .feature-link span {font-size:1.3rem; line-height:1}

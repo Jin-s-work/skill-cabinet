@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 시안 비교하기 · 물결서점</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202e28;background:#f8f6ef;font:1rem/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}.wrap{max-width:70rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem)}
+a{color:#24573c}h1,h2,h3,p{margin:0 0 .65rem}h1{font:clamp(2rem,5vw,3.5rem)/1.16 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, system-ui, "Noto Sans KR", "Malgun Gothic", sans-serif}h2{font-size:1.45rem}h3{font-size:1.16rem}
+.mast{border-bottom:1px solid #abb1a5}.mast .wrap{padding-block:.8rem;display:flex;justify-content:space-between;gap:1rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1rem 0}
+button{background:#254d38;color:white;border:1px solid #254d38;padding:.6rem 1rem;font:inherit;cursor:pointer}
+button.secondary{background:transparent;color:#254d38}button:hover{border-color:#946749}button:disabled{opacity:.6;cursor:default}
+:focus-visible,[tabindex="-1"]:focus{outline:3px solid #9b441c;outline-offset:3px}
+iframe{display:block;width:100%;height:65vh;height:65dvh;min-height:16rem;border:0;border-block:1px solid #939e91;background:#f8f6ef}
+#task .wrap{padding-block:.85rem}#task .actions{margin:.55rem 0 0}#task-progress{font-weight:650}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin-top:1.25rem}
+.card{min-width:0;padding:1rem 0;border-top:2px solid #526a58}dl{margin:.6rem 0}dt{color:#46584b;font-size:.9rem}dd{margin:0 0 .7rem}
+label{display:block}textarea{display:block;width:100%;max-width:48rem;margin:.35rem 0 .75rem;padding:.6rem;border:1px solid #778779;background:#fffefa;color:inherit;font:inherit;resize:vertical}
+fieldset{margin:1rem 0;padding:.75rem 1rem;border:1px solid #99a693}fieldset label{display:inline-block;margin:.25rem .8rem .25rem 0}
+#decision,#saved{border-top:1px solid #9aa797;padding-top:1.2rem;margin-top:1rem}
+@media(max-width:700px){#cards{grid-template-columns:1fr;gap:.5rem}.mast .wrap{font-size:.92rem}}
+</style>
+<link rel="stylesheet" href="workshop-layout.css?v=ganum1"></head>
+<body>
+<header class="mast"><div class="wrap"><strong>물결서점 · 시안 비교</strong><a href="anmok-reading.html#compare-start">서점 화면으로</a></div></header>
+<main>
+<section id="choose" class="wrap">
+<h1 tabindex="-1">같은 낭독회, 두 가지 길</h1>
+<p>12월 6일 그림책 『고양이가 우체국에 간 날』 낭독회에서 <strong>대기 신청</strong>을 찾아 선택해 보세요. 두 안에서 같은 과업을 합니다.</p>
+<h2>어느 안부터 볼까요?</h2>
+<div class="actions"><button data-start="A">A 일정안부터 시작</button><button data-start="B" class="secondary">B 읽을거리안부터 시작</button></div>
+</section>
+<section id="task" hidden>
+<div class="wrap">
+<h1 id="task-title" tabindex="-1"></h1>
+<p>12월 6일 『고양이가 우체국에 간 날』 낭독회의 대기 신청을 선택하세요.</p>
+<p id="task-progress" role="status"></p>
+<button class="secondary" data-review>안별 기록 보기</button> <small>시안 안에서는 Esc로 이동</small>
+</div>
+<div id="screens"></div>
+<div class="wrap"><button data-review>기록과 다음 단계로</button></div>
+</section>
+<section id="review" class="wrap" hidden>
+<h1 id="review-title" tabindex="-1">두 안의 관찰 기록</h1>
+<p id="order"></p>
+<div id="cards"></div>
+<form id="decision" hidden>
+<h2>어느 안을 채택할까요?</h2>
+<fieldset><legend>채택안</legend><label><input type="radio" name="pick" value="A" required> A 일정안</label><label><input type="radio" name="pick" value="B"> B 읽을거리안</label></fieldset>
+<label>관찰에 근거한 이유 한 문장<textarea name="reason" rows="2" required></textarea></label>
+<button>채택안과 근거 남기기</button>
+</form>
+<section id="saved" hidden><h2 tabindex="-1">남긴 결정</h2><p id="saved-text"></p>
+<div class="actions"><button id="edit-decision" class="secondary">결정 수정</button><button id="restart" class="secondary">새 비교 시작</button></div></section>
+</section>
+</main>
+<template id="original-A"><iframe title="A 일정안 낭독회" srcdoc="{{A}}"></iframe></template>
+<template id="original-B"><iframe title="B 읽을거리안 낭독회" srcdoc="{{B}}"></iframe></template>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = {A:'A 일정안', B:'B 읽을거리안'};
+const keys = Object.keys(names);
+const storageKey = 'anmok.r2-comparison.v1';
+const blankRun = () => ({status:'ready', first:'', last:'', closed:'', result:'', note:'', focus:''});
+const fresh = () => ({screen:'choose', current:null, order:[], runs:{A:blankRun(), B:blankRun()}, pick:'', reason:'', saved:false});
+function restore() {
+  try {
+    const data = JSON.parse(sessionStorage.getItem(storageKey));
+    if (data && ['choose','task','review'].includes(data.screen) && Array.isArray(data.order) &&
+        keys.every(k => data.runs[k] && ['ready','active','reached','stopped'].includes(data.runs[k].status)) &&
+        (data.screen === 'choose' || keys.includes(data.current))) return data;
+  } catch {}
+  return null;
+}
+let state = restore() || fresh();
+const frames = {};
+function persist() {
+  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+}
+function show(screen) {
+  state.screen = screen;
+  for (const id of ['choose','task','review']) $(id).hidden = id !== screen;
+  persist();
+}
+const progressText = {ready:'미실행', active:'진행 중 · 아직 미도달', reached:'R2 대기 신청 선택에 도달', stopped:'중단 · 미도달'};
+function taskProgress(run) {
+  $('task-progress').textContent = run.status === 'active' && run.closed
+    ? 'R6 대기 마감 확인 · R2 과업 진행 중' : progressText[run.status];
+}
+function focusSelector(el) {
+  if (el.id) return '#' + CSS.escape(el.id);
+  if (el.dataset.apply) return '[data-apply="' + CSS.escape(el.dataset.apply) + '"]';
+  if (el.matches('nav a')) return 'nav a[href="' + CSS.escape(el.getAttribute('href')) + '"]';
+  const article = el.closest('[data-event]');
+  if (article && el.matches('summary')) return '#' + CSS.escape(article.id) + ' summary';
+  return '';
+}
+function enterFrame(key) {
+  const doc = frames[key]?.contentDocument;
+  if (!doc?.querySelector('[data-event]')) return;
+  const selector = state.runs[key].focus;
+  const target = (selector && doc.querySelector(selector)) || doc.querySelector('h1');
+  if (!target.hasAttribute('tabindex') && !target.matches('a,button,summary')) target.tabIndex = -1;
+  target.focus();
+}
+function connectFrame(frame, key) {
+  const doc = frame.contentDocument;
+  const run = state.runs[key];
+  if (run.result) doc.getElementById('result-R2').textContent = run.result;
+  doc.addEventListener('focusin', event => {
+    if (state.screen !== 'task' || state.current !== key) return;
+    const selector = focusSelector(event.target);
+    if (selector) {run.focus = selector; persist();}
+  });
+  doc.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {event.preventDefault(); openReview();}
+  });
+  doc.addEventListener('click', event => {
+    const control = event.target.closest('nav a[href^="#"], button[data-apply], summary');
+    if (!control || !event.isTrusted || state.screen !== 'task' || state.current !== key) return;
+    const label = control.textContent.trim();
+    const article = control.closest('[data-event]');
+    const anchor = control.matches('a');
+    // A srcdoc inherits its host URL. Keep original fragment navigation inside this example.
+    if (anchor) {
+      const destination = doc.getElementById(control.hash.slice(1));
+      if (destination) {
+        event.preventDefault();
+        destination.tabIndex = -1;
+        destination.focus();
+        destination.scrollIntoView({block:'start'});
+      }
+    }
+    if (run.status !== 'active') return;
+    const action = article ? article.dataset.event + ' · ' + label : label + ' 이동';
+    if (!run.first) run.first = action;
+    run.last = action;
+    if (control.dataset.apply === 'R6' && control.getAttribute('aria-disabled') === 'true') {
+      run.closed = doc.getElementById(control.getAttribute('aria-describedby')).textContent.trim();
+    }
+    if (control.dataset.apply === 'R2' && control.getAttribute('aria-disabled') !== 'true') {
+      // The original example's click handler runs first and writes its own result.
+      const result = doc.getElementById('result-R2').textContent.trim();
+      if (result) { run.result = result; run.status = 'reached'; }
+    }
+    taskProgress(run);
+    persist();
+  });
+  if (state.screen === 'task' && state.current === key) enterFrame(key);
+}
+function openTask(key) {
+  const run = state.runs[key];
+  if (run.status === 'ready') {run.status='active'; state.order.push(key);}
+  state.current = key;
+  $('task-title').textContent = names[key];
+  taskProgress(run);
+  show('task');
+  for (const [other,frame] of Object.entries(frames)) frame.hidden = other !== key;
+  if (frames[key]) {enterFrame(key); return;}
+  const frame = $(`original-${key}`).content.firstElementChild.cloneNode(true);
+  frames[key] = frame;
+  frame.addEventListener('load', () => connectFrame(frame,key), {once:true});
+  $('screens').append(frame);
+}
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+function action(text, handler) {
+  const button = element('button',text);
+  button.type = 'button';
+  button.addEventListener('click',handler);
+  return button;
+}
+function buildCard(key) {
+  const run = state.runs[key];
+  const card = document.createElement('section');
+  card.className = 'card'; card.dataset.variant = key;
+  card.append(element('h2',names[key]),element('h3',progressText[run.status]));
+  if (run.status === 'ready') {
+    card.append(action(names[key]+' 시작',()=>openTask(key)));
+    return card;
+  }
+  const facts = document.createElement('dl');
+  for (const [title,value] of [['첫 유효 조작',run.first || '없음'],['마지막 조작',run.last || '없음'],['마감 시도',run.closed],['도달한 화면 안내',run.result]]) {
+    if (value) facts.append(element('dt',title),element('dd',value));
+  }
+  const label = element('label','중단·막힌 지점 메모');
+  const note = document.createElement('textarea');
+  note.id='note-'+key; note.rows=2; note.value=run.note;
+  note.addEventListener('input',()=>{run.note=note.value; persist();});
+  label.append(note);
+  card.append(facts,label);
+  const controls=document.createElement('div');
+  controls.className='actions';
+  if (run.status !== 'stopped') controls.append(action(names[key]+'으로 돌아가기',()=>openTask(key)));
+  if (run.status === 'active') {
+    const stop = action('이 안 중단하기',()=>{
+      run.status='stopped';openReview(key);
+    });
+    stop.className='secondary';
+    controls.append(stop);
+  }
+  if (controls.childElementCount) card.append(controls);
+  return card;
+}
+function openReview(focusKey) {
+  show('review');
+  $('order').textContent = '시작한 순서 · ' + state.order.map(k=>names[k]).join(' → ');
+  $('cards').replaceChildren(...keys.map(buildCard));
+  const terminal = keys.every(k=>['reached','stopped'].includes(state.runs[k].status));
+  $('decision').hidden = !terminal || state.saved;
+  $('saved').hidden = !state.saved;
+  if (state.saved) $('saved-text').textContent=names[state.pick]+' · '+state.reason;
+  const form=$('decision');
+  if (state.pick) form.elements.pick.value=state.pick;
+  form.elements.reason.value=state.reason;
+  if (focusKey) $('note-'+focusKey).focus();
+  else $('review-title').focus();
+}
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>openTask(b.dataset.start)));
+document.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>openReview()));
+$('decision').addEventListener('input',event=>{
+  event.target.setCustomValidity('');
+  state.pick=$('decision').elements.pick.value;
+  state.reason=$('decision').elements.reason.value;
+  persist();
+});
+$('decision').addEventListener('submit',event=>{
+  event.preventDefault();
+  const reason=event.target.elements.reason;
+  if (!reason.value.trim()) {reason.setCustomValidity('관찰한 이유 한 문장을 적어 주세요.');reason.reportValidity();return;}
+  state.pick=event.target.elements.pick.value; state.reason=reason.value.trim(); state.saved=true;
+  openReview();$('saved').querySelector('h2').focus();
+});
+$('edit-decision').addEventListener('click',()=>{
+  state.saved=false;openReview();$('decision').querySelector('input:checked').focus();
+});
+function clearComparisonView() {
+  for (const key of keys) {
+    frames[key]?.remove();
+    delete frames[key];
+  }
+  $('decision').reset();
+  $('decision').elements.reason.setCustomValidity('');
+}
+function showRestoredScreen() {
+  if (state.screen === 'task') openTask(state.current);
+  else if (state.screen === 'review') openReview();
+  else {
+    show('choose');
+    $('choose').querySelector('h1').focus();
+  }
+}
+$('restart').addEventListener('click',()=>{
+  clearComparisonView();
+  state = fresh();
+  showRestoredScreen();
+});
+// A second visit in this tab can update the record while this document is cached.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  const latest = restore();
+  if (!latest || JSON.stringify(latest) === JSON.stringify(state)) return;
+  clearComparisonView();
+  state = latest;
+  showRestoredScreen();
+});
+if (state.screen !== 'choose') showRestoredScreen();
+</script>
+</body></html>

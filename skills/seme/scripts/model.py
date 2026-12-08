@@ -31,6 +31,21 @@ def unique_keys(pairs):
     return result
 
 
+def questions_by_id(registry):
+    require(isinstance(registry, list) and registry, "등록 질문 목록이 비어 있습니다.")
+    questions = {}
+    for q in registry:
+        require(isinstance(q, dict) and string(q.get("id")) and string(q.get("label")),
+                "각 질문에 ID와 표시 문구가 필요합니다.")
+        key, kind, args = q["id"], q.get("kind"), q.get("args")
+        require(key not in questions, f"중복 질문 ID: {key}")
+        require(isinstance(args, list) and all(string(x) for x in args)
+                and ((kind == "ask" and len(args) == 3) or (kind == "resolve" and len(args) in (1, 2))),
+                f"질문 형식 오류: {key}")
+        questions[key] = q
+    return questions
+
+
 class Model:
     def __init__(self, raw):
         data = mapping(raw, "model")
@@ -48,10 +63,16 @@ class Model:
                         f"invalid type hierarchy at {kind}")
                 chain.add(current)
                 current = self.types[current]
+        self.predicate_labels = mapping(data.get("predicate_labels", {}), "predicate_labels")
+        for key, label in self.predicate_labels.items():
+            require(key in self.predicates and string(label), f"invalid predicate label: {key}")
         for key, entity in self.entities.items():
             labels = entity.get("labels")
             require(entity.get("type") in self.types and isinstance(labels, list)
                     and labels and all(string(label) for label in labels), f"invalid entity: {key}")
+            for label, source in mapping(entity.get("label_sources", {}), "label_sources").items():
+                require(label in labels and string(source) and source in self.sources,
+                        f"invalid label source: {key}/{label}")
         for key, signature in self.predicates.items():
             require(isinstance(signature, list) and len(signature) == 2
                     and all(t in self.types for t in signature), f"invalid signature: {key}")
@@ -99,7 +120,24 @@ class Model:
         entry = self.sources[source]
         return {"source": source, "locator": entry["locator"], "quote": entry["quote"]}
 
-    def resolve(self, label, source_id=None):
+    def fact_entry(self, key, fact):
+        source = fact["source"]
+        return {"id": key, "subject": fact["s"], "predicate": fact["p"], "object": fact["o"],
+                "value": fact["value"], "approved": self.approved(fact, key),
+                "fact_confirmed": fact["confirmed"], "source_confirmed": self.sources[source]["confirmed"],
+                "citation": self.cite(source)}
+
+    def describe(self, predicate):
+        require(predicate in self.predicates, "unknown predicate")
+        subject_type, object_type = self.predicates[predicate]
+        facts = [self.fact_entry(key, fact) for key, fact in self.facts.items() if fact["p"] == predicate]
+        rules = [{"id": key, "left": rule["left"], "right": rule["right"], "then": rule["then"],
+                  "approved": self.approved(rule, key), "citation": self.cite(rule["source"])}
+                 for key, rule in self.rules.items() if predicate in (rule["left"], rule["right"], rule["then"])]
+        return {"predicate": predicate, "subject_type": subject_type, "object_type": object_type,
+                "facts": facts, "rules": rules}
+
+    def resolve(self, label, source_id=None, *, explain=False):
         entities = [k for k, e in self.entities.items() if label in e["labels"]]
         evidence = []
         if source_id is not None:
@@ -109,9 +147,17 @@ class Model:
                 entities = [k for k in entities if k in source["mentions"]]
                 evidence.append(self.cite(source_id))
         status = "ambiguous" if len(entities) > 1 else "supported" if entities else "unknown"
-        return {"status": status, "candidates": entities, "evidence": evidence}
+        result = {"status": status, "candidates": entities, "evidence": evidence}
+        if explain:
+            origins = []
+            for key in entities:
+                source = self.entities[key].get("label_sources", {}).get(label)
+                if source and self.sources[source]["confirmed"]:
+                    origins.append({"entity": key, **self.cite(source)})
+            result["label_evidence"] = origins
+        return result
 
-    def ask(self, subject, predicate, obj):
+    def ask(self, subject, predicate, obj, *, explain=False):
         self.check_triple(subject, predicate, obj)
         evidence = []
 
@@ -119,7 +165,23 @@ class Model:
             citations = [self.cite(self.facts[f]["source"]) for f in fact_ids]
             if rule_id:
                 citations.append(self.cite(self.rules[rule_id]["source"]))
-            evidence.append({"value": value, "facts": fact_ids, "rule": rule_id, "sources": citations})
+            record = {"value": value, "facts": fact_ids, "rule": rule_id, "sources": citations}
+            if explain:
+                steps = []
+                for fact_id in fact_ids:
+                    fact = self.facts[fact_id]
+                    s, p, o = fact["s"], fact["p"], fact["o"]
+                    steps.append({"kind": "fact", "id": fact_id, "triple": [s, p, o], "value": fact["value"],
+                                  "labels": [self.entities[s]["labels"][0], self.predicate_labels.get(p, p),
+                                             self.entities[o]["labels"][0]], "citation": self.cite(fact["source"])})
+                if rule_id:
+                    rule = self.rules[rule_id]
+                    terms = [rule[k] for k in ("left", "right", "then")]
+                    steps.append({"kind": "rule", "id": rule_id, "predicates": terms,
+                                  "labels": [self.predicate_labels.get(p, p) for p in terms],
+                                  "citation": self.cite(rule["source"])})
+                record["steps"] = steps
+            evidence.append(record)
 
         for value, fact_ids in self.direct.get((subject, predicate, obj), {}).items():
             for fact_id in fact_ids:
@@ -132,12 +194,26 @@ class Model:
                     continue
                 right = self.direct.get((middle, rule["right"], obj), {})
                 if set(right) == {True}:
-                    proof(True, [left[True][0], right[True][0]], key)
+                    proof(True, [min(left[True]), min(right[True])], key)
 
         values = {p["value"] for p in evidence}
         status = "conflict" if len(values) > 1 else "supported" if values else "unknown"
-        return {"status": status, "value": next(iter(values)) if len(values) == 1 else None,
-                "query": [subject, predicate, obj], "proofs": evidence}
+        query = [subject, predicate, obj]
+        result = {"status": status, "value": next(iter(values)) if len(values) == 1 else None,
+                  "query": query, "proofs": evidence}
+        if explain:
+            pending = [self.fact_entry(key, f) for key, f in self.facts.items()
+                       if [f["s"], f["p"], f["o"]] == query and not self.approved(f, key)]
+            if pending:
+                result["pending_facts"] = pending
+        return result
+
+    def question(self, registry, question_id):
+        questions = questions_by_id(registry)
+        require(question_id in questions, f"미등록 질문 ID: {question_id}")
+        q = questions[question_id]
+        execute = self.resolve if q["kind"] == "resolve" else self.ask
+        return {"question_id": question_id, **execute(*q["args"], explain=True)}
 
 
 def main():
@@ -145,22 +221,33 @@ def main():
     parser.add_argument("model", type=Path)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validate")
+    commands.add_parser("describe").add_argument("predicate")
+    registered = commands.add_parser("question", help="run a registered question ID with cited relations")
+    registered.add_argument("registry", type=Path)
+    registered.add_argument("id")
     query = commands.add_parser("ask")
     for key in ("subject", "predicate", "object"):
         query.add_argument(key)
     sense = commands.add_parser("resolve")
     sense.add_argument("label")
     sense.add_argument("--source", help="ID of the context passage whose referents were reviewed")
+    for command in (query, sense):
+        command.add_argument("--explain", action="store_true", help="attach each relation or alias to its quoted source")
     args = parser.parse_args()
     try:
         model = Model(json.loads(args.model.read_text(encoding="utf8"), object_pairs_hook=unique_keys))
         if args.command == "validate":
             result = {"status": "valid", "types": len(model.types), "facts": len(model.facts),
                       "rules": len(model.rules)}
+        elif args.command == "describe":
+            result = model.describe(args.predicate)
+        elif args.command == "question":
+            registry = json.loads(args.registry.read_text(encoding="utf8"), object_pairs_hook=unique_keys)
+            result = model.question(registry, args.id)
         elif args.command == "ask":
-            result = model.ask(args.subject, args.predicate, args.object)
+            result = model.ask(args.subject, args.predicate, args.object, explain=args.explain)
         else:
-            result = model.resolve(args.label, args.source)
+            result = model.resolve(args.label, args.source, explain=args.explain)
     except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
         print(f"invalid model or query: {exc}", file=sys.stderr)
         return 2
