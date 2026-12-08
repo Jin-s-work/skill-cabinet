@@ -4,7 +4,7 @@ window.runCabinetExample = (() => {
   const modules = {dint:['check', 'file_grammar', 'closed_grammar', 'pins', 'polish'], seme:['model','review','compare'], submission:['requirements']};
   let engine;
   async function textResource(path) {
-    const versions = {'engine/bridge.txt':'reference1', 'engine/model.txt':'reference1', 'engine/polish.txt':'voice2', 'engine/check.txt':'work-noun1'};
+    const versions = {'engine/bridge.txt':'case1', 'engine/model.txt':'case1', 'engine/polish.txt':'voice2', 'engine/check.txt':'work-noun1'};
     const response = await fetch(versions[path] ? path + '?v=' + versions[path] : path);
     if (!response.ok) throw new Error('resource unavailable');
     return response.text();
@@ -34,7 +34,7 @@ window.runCabinetExample = (() => {
     }
     const {model: suppliedModel, ...request} = data;
     let model = 'null';
-    if (request.tool === 'seme' && request.kind !== 'open_version') {
+    if (request.tool === 'seme' && !['open_version','open_case'].includes(request.kind)) {
       model = suppliedModel ? JSON.stringify(suppliedModel) : await textResource('examples/club.json');
     }
     py.globals.set('request_json', JSON.stringify(request));

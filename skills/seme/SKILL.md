@@ -86,3 +86,9 @@ python3 -B skills/seme/scripts/compare.py "$case_dir/base.json" "$case_dir/revie
 [후임에게 넘기는 소리엽서 시연](examples/handoff.ko.md)에서 F4 정정 전후의 답, 담당자가 보류할 시점, 사본 취소와 옛 파일 재열기를 따라갈 수 있다.
 
 [장비 장부의 정정과 버전 재열기](examples/handoff.ko.md#장비-장부의-정정과-버전-재열기)는 창구 인수표의 장비 ID 한 곳을 고치는 예시다. 질문 ID `return-recorder`와 `return-camera`의 전후 판정, E7·E8 원문, 인용 위치만 달라진 경우를 확인한다. 작업실에서는 저장한 기준·확정 JSON을 다시 열어 같은 질문을 읽을 수 있다.
+
+새 장부를 작업실에서 읽을 때는 모델과 질문에 실제 원문 파일을 함께 건넨다. 원문 위치는 한 줄에 `위치ID | 원문 전체`로 적고, 모델에는 그 줄에서 그대로 인용한 구절을 둔다. 다음 명령으로 만든 파일을 작업실의 **내 사례 JSON 열기**에서 고른다. 답에서 인용을 열어 같은 ID의 앞뒤 문맥을 읽는다. 줄과 인용이 맞는지는 검사기가 확인하고, 기록의 의미와 사실 여부는 담당자가 판단한다.
+
+```sh
+python3 scripts/model.py model.json case questions.json memo.txt --title "내 작업일지" > case.json
+```

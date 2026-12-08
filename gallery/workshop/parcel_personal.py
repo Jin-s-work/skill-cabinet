@@ -30,7 +30,7 @@ def inspect(path):
     with INPUT.open('rb') as raw:
         result = candidates.inspect_stream(raw, path, pdf_cover)
         result['bytes'] = raw.seek(0, 2)
-        if result['format'] in ('TXT', 'MARKDOWN', 'CSV'):
+        if result['format'] in ('TXT', 'MARKDOWN'):
             raw.seek(0)
             result['preview'] = raw.read(640).decode('utf-8-sig', errors='replace')[:240]
     return result

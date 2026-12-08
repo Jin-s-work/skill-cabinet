@@ -141,6 +141,7 @@ def inspect_stream(raw,rel,pdf_reader):
     header=raw.read(32);digest=hashlib.sha256(header)
     for chunk in iter(lambda:raw.read(1024*1024),b''):digest.update(chunk)
     raw.seek(0)
+    csv_excerpt = []
     actual='UNKNOWN';cover='';body='';error=None;observation=None
     if header.startswith(b'%PDF-'):
         cover,body,error=pdf_reader(raw)
@@ -157,6 +158,8 @@ def inspect_stream(raw,rel,pdf_reader):
             if ext=='.csv':
                 count=0;width=None;valid=True
                 for row in csv.reader(text,strict=True):
+                    if count < 2:
+                        csv_excerpt.append(' · '.join(cell[:80] for cell in row[:6])[:240])
                     if width is None:width=len(row)
                     count+=1
                     if len(row)!=width or any('\x00' in cell for cell in row):valid=False
@@ -173,7 +176,8 @@ def inspect_stream(raw,rel,pdf_reader):
     title=next((line.strip() for line in cover.splitlines() if line.strip()),'')
     return {'path':rel,'format':actual,'declared_format':declared,'format_matches_extension':actual==declared and actual!='UNKNOWN',
             'format_verification':'local_parser' if actual=='PDF' else 'container_structure' if actual in ('PPTX','ZIP') else 'text_heuristic',
-            'sha256':digest.hexdigest(),'cover':cover,'title':title,'body':body,'parser_error':error,'text_observation':observation}
+            'sha256':digest.hexdigest(),'cover':cover,'title':title,'body':body,'parser_error':error,'text_observation':observation,
+            **({'preview':'\n'.join(csv_excerpt)} if actual=='CSV' else {})}
 
 
 def inspect_file(parent,name,rel,seen,fullpath):

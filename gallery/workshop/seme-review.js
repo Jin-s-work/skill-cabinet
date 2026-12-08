@@ -13,7 +13,9 @@ async function startSemeReview({read, invalidate, execute}) {
   const baselineKey = key => locatorBases.get(key) || key;
   let openRequest = 0;
   let fileId = '';
-  const domain = () => equipment() ? 'equipment' : 'club';
+  const caseKey = 'local-case';
+  const readOnly = () => sample.value === fileKey || sample.value === caseKey;
+  const domain = () => sample.value === caseKey ? caseKey : equipment() ? 'equipment' : 'club';
   const domains = {};
   function questionsFile(key) {
     return isEquipment(key) ? 'equipment-questions.json' : 'questions.json';
@@ -44,13 +46,13 @@ async function startSemeReview({read, invalidate, execute}) {
   const decisions = {confirm:'원문과 일치', correct:'연결 정정', defer:'검토 보류'};
   const label = key => model().entities[key].labels.join(' / ') + ' (' + key + ')';
   const relation = key => {
-    const name = model().predicate_labels?.[key] || names[key];
+    const name = model().predicate_labels?.[key] || (sample.value !== caseKey && names[key]);
     return name ? name + ' (' + key + ')' : key;
   };
   const cite = c => c.source + ' · ' + c.locator + ' · “' + c.quote + '”';
   const activeName = () => sample.selectedOptions[0].textContent;
   const version = () => {
-    if (sample.value === fileKey) return activeName() + ' · 읽기 전용';
+    if (readOnly()) return activeName() + ' · 읽기 전용';
     const log = model().seme_reviews || [];
     return activeName() + (log.length ? ' · 검토 사본 ' + log.length + '회 · ' + log.at(-1).fact_id : drafts.has(sample.value) ? ' · 수정 후보' : ' · 시작 모델');
   };
@@ -80,6 +82,7 @@ async function startSemeReview({read, invalidate, execute}) {
     description.textContent = '관계를 읽고 있습니다.';
     try {
       const option = relationKey.selectedOptions[0];
+      if (!option) { description.textContent = '등록된 관계와 개체가 없습니다.'; return; }
       const entity = option.dataset.entity;
       const r = await runCabinetExample({tool:'seme', model:active, kind:entity === undefined ? 'describe' : 'related', args:[entity ?? option.value]});
       if (request !== relationRequest || active !== model()) return;
@@ -116,7 +119,8 @@ async function startSemeReview({read, invalidate, execute}) {
   id('close-library').onclick = () => library.close();
   function displayHistory() {
     const priorEntity = relationKey.selectedOptions[0]?.dataset.entity;
-    const prior = model().predicates[relationKey.value] ? relationKey.value : equipment() ? 'returned' : 'partOf';
+    const prior = Object.hasOwn(model().predicates, relationKey.value) ? relationKey.value :
+      sample.value === caseKey ? Object.keys(model().predicates)[0] : equipment() ? 'returned' : 'partOf';
     const relations = document.createElement('optgroup'), entities = document.createElement('optgroup');
     relations.label = '관계별로 읽기';
     entities.label = '개체별로 읽기';
@@ -127,7 +131,7 @@ async function startSemeReview({read, invalidate, execute}) {
       entities.append(option);
     }
     relationKey.replaceChildren(relations, entities);
-    relationKey.value = prior;
+    if (prior !== undefined) relationKey.value = prior;
     if (priorEntity !== undefined && Object.hasOwn(model().entities, priorEntity)) {
       Array.from(entities.children).find(option => option.dataset.entity === priorEntity).selected = true;
     }
@@ -145,7 +149,7 @@ async function startSemeReview({read, invalidate, execute}) {
     const baseLink = id('equipment-base');
     baseLink.hidden = sample.value === fileKey;
     if (equipment() && !baseLink.hidden) baseLink.href = 'examples/' + baselineKey(sample.value) + '.json';
-    const log = sample.value === fileKey ? [] : model().seme_reviews || [];
+    const log = readOnly() ? [] : model().seme_reviews || [];
     history.hidden = !log.length;
     id('review-log').replaceChildren(...log.map(entry => {
       const format = fact => [fact.s, fact.p, fact.o, fact.source].join(' / ');
@@ -153,7 +157,7 @@ async function startSemeReview({read, invalidate, execute}) {
       return node('li', decisions[entry.decision] + ' · ' + entry.fact_id + ' · ' + change +
         ' · ' + entry.reason + ' · 기준 모델 SHA-256 ' + entry.base_model);
     }));
-    const lines = domains[domain()].memo.trimEnd().split('\n');
+    const lines = domains[domain()].memo.trimEnd().split(/\r\n|[\n\r]/);
     if (sample.value === 'conflict') lines.push(...extraMemo.trimEnd().split('\n'));
     const passage = id('memo');
     passage.replaceChildren();
@@ -170,7 +174,7 @@ async function startSemeReview({read, invalidate, execute}) {
     const firstLine = passage.querySelector('[data-quote]');
     id('memo-excerpt').textContent = firstLine?.dataset.quote || '';
     id('memo-position').textContent = firstLine ? firstLine.id.slice(5) : '';
-    id('memo-name').textContent = equipment() ? '장비실 예약 장부' : '소리엽서 운영 메모';
+    id('memo-name').textContent = sample.value === caseKey ? domains[caseKey].title : equipment() ? '장비실 예약 장부' : '소리엽서 운영 메모';
   }
 
   function options(select, entries, current) {
@@ -222,7 +226,7 @@ async function startSemeReview({read, invalidate, execute}) {
       row.append(quote);
     } else row.append(document.createTextNode(cite(citation)));
     const target = id('memo-' + citation.source);
-    if (!target || target.dataset.quote !== citation.quote) {
+    if (!target || !target.dataset.quote?.includes(citation.quote)) {
       if (actions) actions.append(node('small', citation.source + ' · ' + citation.locator));
       return;
     }
@@ -276,7 +280,7 @@ async function startSemeReview({read, invalidate, execute}) {
     }
     if (result.status === 'unknown' && !pending.length) {
       const [subject, predicate, obj] = result.query || [];
-      const needed = {played:'실제 재생 여부가 적힌 재생 기록', eligible:'후보 포함·제외 또는 행사의 순서 배정 기록',
+      const needed = sample.value === caseKey ? '‘' + relation(predicate) + '’ 여부를 적은 원문' : {played:'실제 재생 여부가 적힌 재생 기록', eligible:'후보 포함·제외 또는 행사의 순서 배정 기록',
         returned:'해당 장비의 반납 여부가 적힌 인수 기록'}[predicate] || '해당 관계를 확인할 운영 기록';
       evidence.append(node('p', subject ? label(subject) + ' · ' + label(obj) + '에 대해 ' + needed + '이 필요합니다.' : '이 표현이 나온 문장과 지시 대상이 필요합니다.'));
     }
@@ -294,7 +298,7 @@ async function startSemeReview({read, invalidate, execute}) {
         addCitation(row, step.citation, actions);
         if (step.kind === 'fact') {
           head.append(node('strong', step.labels.join(' → ')));
-          if (sample.value === fileKey) head.append(node('small', step.id));
+          if (readOnly()) head.append(node('small', step.id));
           else {
             const button = node('button', step.id + ' 검토');
             button.type = 'button';
@@ -370,7 +374,12 @@ async function startSemeReview({read, invalidate, execute}) {
   }
   function updateAddress() {
     const url = new URL(location.href);
-    if (sample.value === fileKey) return;
+    if (readOnly()) {
+      url.searchParams.delete('sample');
+      url.searchParams.delete('question');
+      window.history.replaceState(null, '', url);
+      return;
+    }
     url.searchParams.set('sample', sample.value);
     url.searchParams.set('question', question.value);
     window.history.replaceState(null, '', url);
@@ -379,6 +388,36 @@ async function startSemeReview({read, invalidate, execute}) {
     id('version-message').textContent = sample.value === fileKey ? '읽기 전용 · 모델 SHA-256 ' + fileId :
       '파일을 열면 이 탭에서 같은 질문으로 답과 근거를 다시 읽을 수 있습니다.';
   }
+  id('case-file').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    const ticket = ++openRequest;
+    const message = id('case-message');
+    message.textContent = '자료를 열고 있습니다.';
+    try {
+      const result = await runCabinetExample({tool:'seme', kind:'open_case', text:await file.text()});
+      if (ticket !== openRequest) return;
+      if (result.error) {
+        message.textContent = '사례 파일을 확인하세요. ' + result.error;
+        return;
+      }
+      let option = Array.from(sample.options).find(item => item.value === caseKey);
+      if (!option) { option = new Option('', caseKey); sample.add(option); }
+      option.textContent = result.title;
+      domains[caseKey] = {title:result.title, questions:result.questions, memo:result.memo};
+      models.set(caseKey, result.model);
+      sample.value = caseKey;
+      invalidate();
+      selectQuestions();
+      updateAddress();
+      displayHistory();
+      message.textContent = result.title + ' · 질문 ' + result.questions.length + '개를 열었습니다.';
+      await execute();
+    } catch {
+      if (ticket === openRequest) message.textContent = '자료를 열 수 없습니다. JSON 파일과 검사기 연결을 확인하세요.';
+    }
+  };
   id('equipment-file').onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
@@ -409,6 +448,7 @@ async function startSemeReview({read, invalidate, execute}) {
   };
   sample.onchange = () => {
     openRequest++;
+    id('case-message').textContent = '';
     versionMessage();
     selectQuestions();
     updateAddress();

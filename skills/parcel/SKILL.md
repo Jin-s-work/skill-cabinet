@@ -72,3 +72,5 @@ python3 -B scripts/candidates.py rescan --state /루트밖/상태.json
 한 요구사항에 후보가 여러 개면 해당 항목의 `aliases`에서 전체 SHA-256이 같은 경로들을, `same_name_different_content`에서 같은 파일명이지만 내용이 다른 경로들을 먼저 읽는다. 같은 내용도 제출할 경로를 직접 고른다. 같은 이름에 다른 내용이 있으면 표지나 원문을 본 뒤 선택한다.
 
 수량 슬롯은 requirements.py COUNT_PREFIX/COUNT_TAIL_ATOMS의 제한 허용문법이다. 미인식 수식은 quantity_unresolved이며 자연어 완전성을 주장하지 않는다. Stage3는 숨김 조상/심볼릭 링크·정규화 상태/출력 경계를 보수적으로 차단한다. 텍스트는 UTF8 전체·CSV 완전 레코드를 읽지만 의미/정확성 검증은 아니다. 환경의 pdftotext가 없으면 설치하지 않고 명시 보류한다. 큰 단일 CSV 필드/매우 큰 파일의 자원 한계, case-sensitive 볼륨 미실행 대조, FinderInfo-only 독립 시험 공백이 남는다. PDF 안내의 추출과 생성 지원을 구분한다. 생성은 텍스트 안내만 지원한다.
+
+동명 CSV 후보는 각 경로와 미리보기의 헤더·첫 데이터 행을 함께 읽는다. 값이 같거나 잘린 경우 원본을 열어 구분한다. ZIP을 만든 뒤에는 선택 경로 → ZIP 내부 경로와 압축을 푼 파일의 SHA-256을 확인한다. 선택을 바꾸면 새 계획으로 다시 묶는다.

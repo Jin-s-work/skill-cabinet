@@ -16,7 +16,7 @@
     const assets = ['requirements', 'candidates', 'bundle', 'parcel_personal'];
     await Promise.all(assets.concat('pypdf-6.21.4.zip').map(async name => {
       const pdf = name.endsWith('.zip');
-      const version = {candidates:'?v=groups1', requirements:'?v=members1', bundle:'?v=members1', parcel_personal:'?v=members1'};
+      const version = {candidates:'?v=csv1', requirements:'?v=members1', bundle:'?v=members1', parcel_personal:'?v=csv1'};
       const response = await fetch(pdf ? 'vendor/' + name : 'engine/' + name + '.txt' + (version[name] || ''));
       if (!response.ok) throw Error('asset');
       py.FS.writeFile('/parcel/' + name + (pdf ? '' : '.py'), new Uint8Array(await response.arrayBuffer()));

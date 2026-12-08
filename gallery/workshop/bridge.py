@@ -51,6 +51,14 @@ def run_example(request, model_data=None):
                 return undo(model_data)
             raise ValueError("unknown review action")
         from model import Model
+        if request["kind"] == "open_case":
+            import json
+            from model import case_bundle, unique_keys
+            try:
+                case = json.loads(request["text"], object_pairs_hook=unique_keys)
+                return case_bundle(case["title"], case["model"], case["questions"], case["memo"])
+            except (ValueError, KeyError, TypeError, AttributeError) as error:
+                return {"error": str(error)}
         if request["kind"] == "open_version":
             import json
             from model import unique_keys

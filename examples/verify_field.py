@@ -145,6 +145,16 @@ def knowledge(tmp):
         )
         results.append({"label":label,"command":cmd,"matches":matches,"result":data})
     cli = SKILLS / "seme/scripts/model.py"
+    memo = tmp / "excerpt-source.txt"
+    text = (S / "source.txt").read_text().replace("L1 | ", "L1 | 첫 기록. ")
+    memo.write_text(text)
+    args = (cli, S / "model.json", "case", S / "questions.json", memo, "--title", "기록 대조")
+    code, out, _ = run(*args)
+    assert code == 0 and json.loads(out)["memo"] == text
+    for invalid in (text.replace("L1 | ", "다른위치 | "), text + "\nL1 | 중복 위치"):
+        memo.write_text(invalid)
+        code, _, error = run(*args)
+        assert code == 2 and b"L1" in error
     equipment = S / "equipment/model.json"
     def related(entity):
         code, out, _ = run(cli, equipment, "related", entity)

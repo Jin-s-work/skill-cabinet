@@ -229,6 +229,25 @@ class Model:
         return {"question_id": question_id, **execute(*q["args"], explain=True)}
 
 
+def case_bundle(title, data, questions, memo):
+    """Bind registered questions and excerpts to a separately supplied source text."""
+    require(string(title), "자료 제목을 입력하세요.")
+    require(string(memo), "원문 메모가 필요합니다.")
+    model = Model(data)
+    for key in questions_by_id(questions):
+        model.question(questions, key)
+    passages = {}
+    for line in memo.splitlines():
+        key, separator, text = line.partition(" | ")
+        if separator:
+            require(string(key) and not any(ch.isspace() for ch in key), "원문의 위치 ID를 확인하세요.")
+            require(key not in passages, f"원문 위치가 겹칩니다: {key}")
+            passages[key] = text
+    for key, source in model.sources.items():
+        require(source["quote"] in passages.get(key, ""), f"원문 위치와 인용을 확인하세요: {key}")
+    return {"title": title.strip(), "model": data, "questions": questions, "memo": memo}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
@@ -236,6 +255,10 @@ def main():
     commands.add_parser("validate")
     commands.add_parser("related", help="list direct facts touching an entity ID").add_argument("entity")
     commands.add_parser("describe").add_argument("predicate")
+    bundle = commands.add_parser("case", help="package a model, questions and independent source text for the workshop")
+    bundle.add_argument("registry", type=Path)
+    bundle.add_argument("memo", type=Path)
+    bundle.add_argument("--title", required=True)
     registered = commands.add_parser("question", help="run a registered question ID with cited relations")
     registered.add_argument("registry", type=Path)
     registered.add_argument("id")
@@ -249,7 +272,8 @@ def main():
         command.add_argument("--explain", action="store_true", help="attach each relation or alias to its quoted source")
     args = parser.parse_args()
     try:
-        model = Model(json.loads(args.model.read_text(encoding="utf8"), object_pairs_hook=unique_keys))
+        data = json.loads(args.model.read_text(encoding="utf8"), object_pairs_hook=unique_keys)
+        model = Model(data)
         if args.command == "validate":
             result = {"status": "valid", "types": len(model.types), "facts": len(model.facts),
                       "rules": len(model.rules)}
@@ -257,6 +281,9 @@ def main():
             result = model.related(args.entity)
         elif args.command == "describe":
             result = model.describe(args.predicate)
+        elif args.command == "case":
+            registry = json.loads(args.registry.read_text(encoding="utf8"), object_pairs_hook=unique_keys)
+            result = case_bundle(args.title, data, registry, args.memo.read_text(encoding="utf8"))
         elif args.command == "question":
             registry = json.loads(args.registry.read_text(encoding="utf8"), object_pairs_hook=unique_keys)
             result = model.question(registry, args.id)

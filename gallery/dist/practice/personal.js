@@ -89,7 +89,7 @@ function personalComparison(original, paired, first, second, changedLabel) {
   const match = (c, a) => a.prediction === personalCategory(c) ? '일치' : '다름';
   const prior = personalCategory(original), next = personalCategory(paired);
   const reason = prior !== next
-    ? `변경 후 선택 ‘${original.after}’의 허용 여부가 바뀌어 판정이 ‘${prior}’ → ‘${next}’ 순으로 바뀌었습니다.`
+    ? `변경 후 선택 ‘${original.after}’의 허용 상태는 ${membership(original, original.after)} → ${membership(paired, paired.after)}, 판정은 ‘${prior}’ → ‘${next}’입니다.`
     : `‘${changedLabel}’을 바꿔도 변경 후 선택 ‘${original.after}’은 계속 ${membership(paired, paired.after)} 상태여서 ‘${prior}’ 판정이 유지됩니다.`;
   return `<p data-pair-effect>${esc(reason)}</p><table class="personal-comparison" aria-labelledby="personal-heading">
     <thead><tr><td></td>${column('원본', original)}${column('짝문제', paired)}</tr></thead>
