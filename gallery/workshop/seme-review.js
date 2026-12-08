@@ -69,13 +69,13 @@ async function startSemeReview({read, invalidate, execute}) {
     panel.hidden = true;
   }
 
-  const book = id('relation-book');
+  const library = id('seme-library');
   const relationKey = id('relation-key');
   const description = id('relation-description');
   let relationRequest = 0;
   async function describe() {
     const request = ++relationRequest;
-    if (!book.open) return;
+    if (!library.open) return;
     const active = model();
     description.textContent = '관계를 읽고 있습니다.';
     try {
@@ -98,11 +98,19 @@ async function startSemeReview({read, invalidate, execute}) {
           relation(rule.right) + ' → ' + relation(rule.then) + (rule.approved ? ' · 확인된 규칙' : ' · 확인 전 규칙')), quote);
       }
     } catch {
-      if (request === relationRequest) description.textContent = '관계를 읽지 못했습니다. 사전을 다시 펼쳐 주세요.';
+      if (request === relationRequest) description.textContent = '관계를 읽지 못했습니다. 자료집을 다시 열어 주세요.';
     }
   }
   relationKey.onchange = describe;
-  book.ontoggle = describe;
+  function openLibrary() {
+    if (!library.open) {
+      library.showModal();
+      library.scrollTop = 0;
+      describe();
+    }
+  }
+  id('open-library').onclick = openLibrary;
+  id('close-library').onclick = () => library.close();
   function displayHistory() {
     const prior = model().predicates[relationKey.value] ? relationKey.value : equipment() ? 'returned' : 'partOf';
     options(relationKey, Object.keys(model().predicates).map(key => [key, relation(key)]), prior);
@@ -142,6 +150,10 @@ async function startSemeReview({read, invalidate, execute}) {
       }
       passage.append(span, '\n');
     }
+    const firstLine = passage.querySelector('[data-quote]');
+    id('memo-excerpt').textContent = firstLine?.dataset.quote || '';
+    id('memo-position').textContent = firstLine ? firstLine.id.slice(5) : '';
+    id('memo-name').textContent = equipment() ? '장비실 예약 장부' : '소리엽서 운영 메모';
   }
 
   function options(select, entries, current) {
@@ -195,7 +207,7 @@ async function startSemeReview({read, invalidate, execute}) {
     link.href = '#' + target.id;
     link.onclick = event => {
       event.preventDefault();
-      target.closest('details').open = true;
+      openLibrary();
       target.focus();
     };
     row.append(' ', link);
@@ -321,6 +333,7 @@ async function startSemeReview({read, invalidate, execute}) {
       'equipment-mismatch':'return-recorder', 'equipment-locator':'return-camera', 'equipment-file':'return-camera'}[sample.value] || 'spring-eligible';
     const entries = questions().map(q => [q.id, q.label]);
     options(question, entries, entries.some(([key]) => key === requested) ? requested : initial);
+    id('current-question').textContent = question.selectedOptions[0]?.textContent || '';
     id('seme-question-id').textContent = '질문 ID · ' + question.value;
   }
   function updateAddress() {
@@ -370,6 +383,7 @@ async function startSemeReview({read, invalidate, execute}) {
     displayHistory();
   };
   question.onchange = () => {
+    id('current-question').textContent = question.selectedOptions[0]?.textContent || '';
     id('seme-question-id').textContent = '질문 ID · ' + question.value;
     updateAddress();
   };

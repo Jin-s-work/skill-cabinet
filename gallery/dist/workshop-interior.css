@@ -51,11 +51,6 @@ body:has(> workshop-header) .lab {padding-bottom: 2rem;}
 .lab #experiment #question {font-size: 1.12rem; margin: .55rem 0;}
 .lab #seme-question-id {margin: .8rem 0;}
 .lab .model-references > details summary {min-height: 44px; text-decoration: none;}
-.lab #parcel-controls .packing-row {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem 1.4rem; align-items: center; border-top: 1px solid #cacbc8; padding: 1.15rem 0; max-width: 44rem;}
-.lab #parcel-controls .packing-row :is(h3,p) {margin: 0;}
-.lab #parcel-controls .packing-row p {margin-top: .35rem;}
-.lab #parcel-controls #parcel-add {color: #174f76; background: transparent; border: 1px solid #a7b1b6;}
-.lab #parcel-controls #parcel-preview:disabled {color: #575c60; background: transparent; border: 1px dashed #acaeab; opacity: 1; cursor: default;}
 .lab #parcel-roster:not([hidden]) {max-width: 44rem; margin-bottom: 1rem;}
 .lab footer, .lab .local-call {max-width: var(--studio-width);}
 @media (max-width: 44rem) {
@@ -63,8 +58,6 @@ body:has(> workshop-header) .lab {padding-bottom: 2rem;}
   .ws-bar nav.ws-skills {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;} .ws-skills a {width:100%; min-width:0; min-height:44px; white-space:nowrap; padding-inline:0;}
   body:has(> workshop-header) :is(.lab-title,.anmok-intro,#details .detail-head) {grid-template-columns: 1fr; gap: .8rem;}
   .lab .word-options {grid-template-columns: 1fr; gap: .1rem;}
-  .lab #parcel-controls .packing-row {grid-template-columns: 1fr;}
-  .packing-row button {justify-self: start;}
 }
 @media (prefers-reduced-motion:no-preference) {
   @view-transition {navigation:auto;}
@@ -85,3 +78,92 @@ main:has(.anmok-intro) figure[hidden] {display:none;}
 }
 
 @media(max-width:23rem) { .ws-skills a {font-size:.88rem;} }
+
+/* Task controls share a touch target; page content supplies the hierarchy. */
+body:has(> workshop-header) :is(.lab-title, .anmok-intro, #details .detail-head) { border-bottom:0; }
+body:has(> workshop-header) .lab footer {border:0; padding-block:2rem; justify-content:flex-start; gap:1.25rem;}
+body[data-tool] .lab button:not(#dint-modes button), body:has(#workspace) #workspace button,
+.ganum-interior #details .primary, .anmok-intro .entry-primary {border-radius:.85rem;}
+body[data-tool] .lab :is(select,textarea,input[type=text]), body:has(#workspace) :is(textarea,input[type=text]) {border-radius:.7rem;}
+body[data-tool] .lab button {font-weight:600;}
+.lab button:focus-visible, .ganum-interior #details :focus-visible {outline:3px solid #206387; outline-offset:3px;}
+/* Ganum: one short worksheet, with the sample alongside its introduction. */
+.ganum-interior #details > .lab-nav {gap:1.1rem; border:0; padding:0; margin:0 0 1.25rem;}
+.ganum-interior #details > .lab-nav a {color:#495860; font-weight:500; text-decoration:none;}
+.ganum-interior #details > .lab-nav a[aria-current] {color:#232b2d; font-weight:700;}
+.ganum-interior #details > .lab-nav a:hover {text-decoration:underline;}
+.ganum-interior #details .personal {border:0; margin:0; background:transparent;}
+.ganum-interior .personal .personal-body {border:0; padding:0;}
+.ganum-interior .personal-body:has(#personal-case) {display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.3fr); gap:clamp(2rem,5vw,4.5rem); align-items:start;}
+.case-intro h2 {font-size:clamp(1.65rem,3vw,2.45rem); line-height:1.25; letter-spacing:-.035em;}
+.case-intro p {max-width:21em; margin:.7rem 0 .5rem; line-height:1.65;}
+.ganum-interior #personal-example, .lab #open-library, .lab #parcel-controls #parcel-add, .lab #parcel-remove {
+  display:inline-flex; align-items:center; width:fit-content; min-height:44px; padding:.25rem .05rem; margin:0; border:0; box-shadow:none;
+  background:transparent; color:#235777; font-weight:580; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.24em;
+}
+.lab #parcel-controls #parcel-add[hidden] {display:none;}
+.ganum-interior .personal #personal-case {display:grid; grid-template-columns:minmax(0,1fr); margin:0; border:0; padding:0; gap:1.25rem;}
+.ganum-interior #personal-case > label {display:block; color:#2a3233;}
+.ganum-interior #personal-case label small {margin-left:.45rem; color:#586363; font-size:.8rem;}
+.ganum-interior #personal-case .personal-pair {padding:0; margin:0; border:0; gap:.85rem;}
+.ganum-interior #personal-case :is(input,textarea) {width:100%; min-width:0; min-height:46px; border:1px solid #969f9c; border-radius:.8rem; padding:.65rem .85rem; margin:.4rem 0 0; line-height:1.5; font-weight:400;}
+.ganum-interior #personal-case textarea {display:block; resize:vertical; min-height:4.6rem;}
+.ganum-interior #personal-case ::placeholder {color:#68716e;}
+.ganum-interior .personal #personal-case button.primary, .lab #run, .lab #parcel-controls #parcel-preview, .lab #parcel-download {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.2rem; width:fit-content;
+  border:0; border-radius:1.6rem; background:#233d48; color:#fff; font-weight:600; text-decoration:none;
+}
+.ganum-interior .personal + .privacy {margin-top:2.2rem;}
+/* Seme: the chosen question faces a passage from the currently selected record. */
+body[data-tool=seme] #experiment {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr); gap:0 clamp(2rem,6vw,5rem); align-items:start; padding:0; border:0;}
+.lab #experiment section[data-panel=seme] {grid-area:1/1; width:100%; margin:.6rem 0 .8rem;}
+.lab #experiment .model-picker {gap:.4rem .65rem; margin:0 0 1.15rem;}
+.lab #experiment .model-picker select {min-height:44px; border:1px solid #a8afaa; border-radius:.65rem; font-size:.93rem; background:#fff;}
+.lab #current-question {font-size:clamp(1.5rem,2.7vw,2.2rem); line-height:1.35; font-weight:630; letter-spacing:-.035em; max-width:20em; margin:0 0 .25rem; word-break:keep-all;}
+.lab #experiment label.question-choice {display:inline-flex; align-items:center; gap:.45rem; position:relative; min-height:44px; font-size:.94rem; font-weight:540; color:#275977; text-decoration:underline; text-underline-offset:.22em;}
+.lab #experiment label.question-choice select {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.question-choice:focus-within {outline:3px solid #206387; outline-offset:3px;}
+body[data-tool=seme] #run {grid-area:2/1; margin:0; justify-self:start;}
+body[data-tool=seme] #experiment .privacy {grid-area:3/1; margin:.8rem 0 0; font-size:.84rem;}
+.lab .memo-excerpt {grid-column:2; grid-row:1/span 3; padding:.6rem 0 0; margin:.5rem 0 0; align-self:start;}
+.lab .memo-excerpt h2 {font-size:1rem; color:#514d40; margin:0 0 .7rem; font-weight:620;}
+.lab .memo-excerpt blockquote {font-weight:500; font-family:inherit; font-size:clamp(1.08rem,1.8vw,1.4rem); line-height:1.65; letter-spacing:-.015em; margin:0; border:0; padding:0; color:#363b35; word-break:keep-all;}
+.lab #memo-position {margin-left:.35rem; font-size:.8rem; color:#686659; font-weight:500;}
+.lab #open-library {margin-top:.65rem;}
+body[data-tool=seme] .model-references {display:block; border:0; margin:1rem 0; padding:0;}
+.lab #seme-library {background:#fcfbf8; color:#282c2c; border:0; border-radius:1.25rem; width:min(45rem,calc(100vw - 2rem)); max-height:82dvh; padding:0 clamp(1rem,4vw,2.4rem) 1.4rem; box-shadow:0 12px 50px #21262230;}
+.lab #seme-library::backdrop {background:rgb(30 34 32 / 35%);}
+.library-bar {position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; padding:.8rem 0; background:#fcfbf8;}
+.lab .library-bar h2 {margin:0; font-size:1.4rem;}
+.lab #close-library {background:#e8e9e4; color:#262d29; min-height:44px; padding:.4rem .95rem;}
+.lab #seme-library :is(section,#relation-book,#ontology-call) {border:0; margin:1.5rem 0; padding:0; background:transparent;}
+.lab #seme-library h3 {margin:0 0 .45rem;}
+.lab #seme-library #memo {font:inherit; line-height:1.75; white-space:pre-wrap; word-break:keep-all;}
+.lab #seme-library #memo span {scroll-margin-top:5rem;}
+/* Parcel: real archive paths stay beside the selection they describe. */
+.lab #parcel-example {border:0;}
+.lab #parcel-example #parcel-manifest {max-width:44rem; margin:2rem 0 0; padding:0; border:0;}
+.lab #parcel-manifest #manifest-title {font-size:clamp(1.3rem,2.4vw,1.65rem); margin:0 0 1.1rem; letter-spacing:-.025em;}
+.lab .manifest-file {display:grid; grid-template-columns:minmax(10rem,.9fr) minmax(0,1.3fr); align-items:baseline; gap:.25rem 1rem; margin:0 0 1rem;}
+.lab .manifest-file > code {font-size:.93rem; color:#293b3d; background:transparent; padding:0; overflow-wrap:anywhere;}
+.lab .manifest-file p {margin:0; line-height:1.6;}
+.lab #parcel-manifest :is(#parcel-pdf-status,#parcel-roster-status) {padding:0; border:0; background:transparent;}
+.lab #parcel-manifest #parcel-status:empty {display:none;}
+.lab #parcel-controls #parcel-preview[hidden], .lab #parcel-download[hidden] {display:none;}
+.lab #parcel-example .parcel-links {margin:1.2rem 0; border:0; padding:0;}
+.lab #parcel-covers label {border-radius:.8rem;}
+.lab #parcel-covers a {font-size:.9rem; color:#4c6065;}
+@media (max-width:46rem) {
+  .ganum-interior .personal-body:has(#personal-case), body[data-tool=seme] #experiment {display:flex; flex-direction:column; gap:0;}
+  .ganum-interior .case-intro {margin:0 0 1rem;}
+  .ganum-interior #personal-case {width:100%;}
+  .lab .memo-excerpt {width:100%; margin-top:1.6rem;}
+  .lab .manifest-file {display:block; margin:1.2rem 0;}
+  .lab .manifest-file > code {display:block; margin:0 0 .25rem;}
+}
+@media(max-width:24rem){.ganum-interior #personal-case .personal-pair {grid-template-columns:1fr;}}
+@media(forced-colors:active){.lab #experiment label.question-choice {display:block;} .lab #experiment label.question-choice select {position:static;width:100%;height:auto;opacity:1;}}
+
+
+.ganum-interior:has(.workshop-resources) > .footer {display:none;}
+.ganum-interior .workshop-resources {border:0;}

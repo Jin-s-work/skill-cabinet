@@ -263,6 +263,11 @@ def verify(root, ganeum_only=False, anmok_only=False):
             answer = evaluate()
             assert answer['status'] == 'supported' and answer['value'] is True
             assert {'L2','L3','L7'} == {s['source'] for p in answer['proofs'] for s in p['sources']}
+            assert js("return document.querySelector('#memo-excerpt').textContent === document.querySelector('#memo-L1').dataset.quote")
+            js("document.querySelector('#evidence a[href*=memo-L2]').click()")
+            assert js("return document.querySelector('#seme-library').open && document.activeElement.id === 'memo-L2'")
+            js("document.querySelector('#close-library').click()")
+            assert not js("return document.querySelector('#seme-library').open")
             edit('#question','spring-played')
             assert evaluate()['status'] == 'unknown'
             open_tool('submission')

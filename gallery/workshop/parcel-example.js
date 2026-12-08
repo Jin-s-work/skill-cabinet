@@ -38,16 +38,17 @@ function startParcelExample() {
     ++revision;
     clearResult();
     const mismatch = selected?.unfavorable.join(' · ');
-    get('pdf-status').textContent = !selected ? '두 폴더의 파일명이 같습니다. 표지의 팀명을 확인해 하나를 고르세요.' :
+    get('pdf-status').textContent = !selected ? '두 표지에서 Pine 팀 발표본을 골라 주세요.' :
       mismatch ? mismatch + ' · Pine 팀 발표본을 다시 골라 주세요.' : selected.path + ' 선택 · 표지 팀명 Pine';
-    get('roster-status').textContent = !roster ? '필수 파일 members.csv가 폴더에 없습니다.' :
+    get('roster-status').textContent = !roster ? '팀원 명단이 빠져 있습니다.' :
       include.checked ? 'members.csv를 ZIP에 포함하도록 선택했습니다.' : 'members.csv를 보완했습니다. 내용을 확인하고 포함 여부를 선택하세요.';
     get('roster').hidden = !roster;
     get('add').hidden = !!roster;
     const blocked = !selected ? '발표본을 선택하세요.' : mismatch ? '발표본의 팀명이 안내와 다릅니다.' :
       !roster ? '필수 명단을 보완하세요.' : !include.checked ? '보완한 명단을 포함할지 확인하세요.' : '';
     preview.disabled = !!blocked;
-    get('status').textContent = blocked || '두 파일을 골랐습니다. ZIP 안의 경로를 확인할 수 있습니다.';
+    preview.hidden = !!blocked;
+    get('status').textContent = blocked ? '' : '두 파일을 골랐습니다. ZIP 안의 경로를 확인하세요.';
   }
 
   function cover(candidate) {
@@ -89,6 +90,9 @@ function startParcelExample() {
       csv = example.supplemented.items.find(item => item.name === 'members.csv').candidates[0];
       zip = example.zip;
       pdfName = pdf.name;
+      get('zip-name').textContent = zip.name;
+      get('pdf-path').textContent = zip.prefix + '/' + pdfName;
+      get('csv-path').textContent = zip.prefix + '/' + csv.path;
       if (!zip?.prefix || !zip.name || !csv || !pdf.candidates.length) throw Error();
       get('covers').replaceChildren(...pdf.candidates.map(cover));
       include.checked = false;
